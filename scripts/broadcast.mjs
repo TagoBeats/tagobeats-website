@@ -18,7 +18,12 @@
 //
 // Options:
 //   --segment <all|tagopitch|tagoclip>   default: all
-//   --exclude <segment>                  e.g. --segment tagopitch --exclude tagoclip
+//   --exclude <segment[,segment]>        e.g. --segment tagopitch --exclude tagoclip
+//   --exclude-file <path>                text file, one address per line (e.g. buyers), subtracted too
+//   --sample <n>                         random sample of n recipients instead of everyone
+//   --seed <text>                        seed for --sample, default "<template id>". Same seed + same
+//                                        pool = same picks, so a dry run shows exactly who gets it and
+//                                        a re-run after a crash continues with the same people.
 //   --test <email>                       send only to this address, ignore the list
 //   --to <a@x.com,b@y.com>               send to exactly these addresses instead of a segment
 //                                        (unsub, bounced and the sent log still apply)
@@ -75,6 +80,23 @@ const testTo = flag('test')
 const toList = flag('to')
 const replyTo = template.replyTo || 'plugins@robinbusse.dev'
 const limit = flag('limit') ? Number(flag('limit')) : null
+const excludeFile = flag('exclude-file')
+const sampleSize = flag('sample') ? Number(flag('sample')) : null
+const seed = flag('seed', template.id)
+
+// Small seeded PRNG (mulberry32 over an FNV-1a hash of the seed), so --sample is
+// reproducible without a dependency.
+function seededRandom(text) {
+  let h = 2166136261
+  for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
+  let a = h >>> 0
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0
+    let t = Math.imul(a ^ (a >>> 15), 1 | a)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -94,16 +116,36 @@ if (testTo) {
   recipients = [testTo.toLowerCase()]
 } else {
   const sourceKey = segment === 'all' ? 'tago:contacts' : `tago:contacts:${segment}`
-  const [segmentMembers, unsub, bounced, alreadySent, excluded] = await upstash([
+  const excludeSegments = exclude ? exclude.split(',').map((s) => s.trim()).filter(Boolean) : []
+  const [segmentMembers, unsub, bounced, alreadySent, ...excludedSets] = await upstash([
     ['SMEMBERS', sourceKey],
     ['SMEMBERS', 'tago:unsub'],
     ['SMEMBERS', 'tago:bounced'],
     ['SMEMBERS', `tago:sent:${template.id}`],
-    ['SMEMBERS', exclude ? `tago:contacts:${exclude}` : 'tago:__none__'],
+    ...excludeSegments.map((s) => ['SMEMBERS', `tago:contacts:${s}`]),
   ])
+  const fileExcluded = excludeFile
+    ? readFileSync(excludeFile, 'utf8').split('\n').map((e) => e.trim().toLowerCase()).filter(Boolean)
+    : []
+  const excluded = [...excludedSets.flat(), ...fileExcluded]
   const source = toList ? toList.split(',').map((e) => e.trim().toLowerCase()).filter(Boolean) : segmentMembers
-  const skip = new Set([...unsub, ...bounced, ...alreadySent, ...excluded])
+  // The sent log is applied AFTER sampling (see below), so the sample does not
+  // change when a run is repeated after a crash.
+  const skip = new Set([...unsub, ...bounced, ...excluded])
   recipients = source.filter((e) => !skip.has(e)).sort()
+  const poolSize = recipients.length
+  if (sampleSize) {
+    const rand = seededRandom(seed)
+    // Fisher-Yates over the sorted pool, then take the first n.
+    for (let i = recipients.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1))
+      ;[recipients[i], recipients[j]] = [recipients[j], recipients[i]]
+    }
+    recipients = recipients.slice(0, sampleSize).sort()
+    console.log(`Sample: ${recipients.length} of ${poolSize} (seed "${seed}")`)
+  }
+  const sentSet = new Set(alreadySent)
+  recipients = recipients.filter((e) => !sentSet.has(e))
   // Resend rejects a whole batch with 422 if one address has non-ASCII
   // characters (19.10.2026: one address cost 64 recipients their mail).
   const nonAscii = recipients.filter((e) => /[^\x00-\x7F]/.test(e))
@@ -113,7 +155,7 @@ if (testTo) {
   }
   console.log(
     `${toList ? 'Explicit --to list' : `Segment "${segment}"`}: ${source.length} · unsub ${unsub.length} · bounced ${bounced.length} · ` +
-      `already sent ${alreadySent.length}${exclude ? ` · excluded "${exclude}" ${excluded.length}` : ''} ` +
+      `already sent ${alreadySent.length}${excluded.length ? ` · excluded ${excluded.length} (${[exclude, excludeFile].filter(Boolean).join(' + ')})` : ''} ` +
       `-> ${recipients.length} recipients`,
   )
   if (limit) {

@@ -68,6 +68,16 @@ body { margin: 0; background:#12100E; color:#ECE7DE; font-family:'Archivo',sans-
 .tb-eyebrow { font-family:'Space Mono',monospace; font-size:12px; font-weight:400; letter-spacing:0.3em; color:#00FDDC; text-transform:uppercase; }
 .tb-card { background:#1A1815; border:1px solid rgba(236,231,222,0.08); border-radius:10px; }
 
+/* FAQ, same pattern as tagoclip-pro.html */
+.tb-faq { border-top:1px solid rgba(236,231,222,0.1); }
+.tb-faq details { border-bottom:1px solid rgba(236,231,222,0.1); }
+.tb-faq summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:20px; padding:22px 0; font-size:17px; font-weight:700; color:#F2EEE6; }
+.tb-faq summary::-webkit-details-marker { display:none; }
+.tb-faq summary::after { content:'+'; font-family:'Space Mono',monospace; font-weight:400; font-size:18px; color:#00FDDC; transition:transform .2s; flex:0 0 auto; }
+.tb-faq details[open] summary::after { transform:rotate(45deg); }
+.tb-faq p { margin:0 0 22px; max-width:700px; font-size:15px; line-height:1.7; color:rgba(236,231,222,0.6); }
+.tb-faq a { color:#00FDDC; text-decoration:none; }
+
 .tb-ab-chip { font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.12em; padding:9px 16px; border-radius:2px; border:1px solid rgba(236,231,222,0.18); background:transparent; color:rgba(236,231,222,0.55); cursor:pointer; transition:color .2s, border-color .2s, background .2s; }
 .tb-ab-chip[data-active="1"] { color:#0A0908; background:#00FDDC; border-color:#00FDDC; font-weight:700; }
 .tb-play-btn { width:52px; height:52px; flex:0 0 52px; border-radius:50%; border:1px solid rgba(0,253,220,0.5); background:rgba(0,253,220,0.08); color:#00FDDC; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s, transform .2s; }
@@ -367,6 +377,29 @@ body::before { content:''; position:fixed; top:0; left:0; right:0; z-index:59; h
       </div>
       <p style="margin:26px 0 0; font-size:14px; line-height:1.7; color:rgba(236,231,222,0.5);">Curious how the clone was built? Read the full write-up: <a href="https://robinbusse.dev/writing/tagoclip" style="color:#00FDDC; text-decoration:none;">Building TagoClip →</a></p>
       <p style="margin:14px 0 0; font-size:12px; line-height:1.6; color:rgba(236,231,222,0.35);">FL Studio and Fruity Soft Clipper are trademarks of Image-Line. TagoClip is an independent product and not affiliated with Image-Line.</p>
+    </section>
+
+    <!-- FAQ: answers the generic searches Search Console showed (fl/fruity soft clipper, free download) -->
+    <section aria-label="FAQ" style="max-width:1100px; margin:clamp(56px,10vh,100px) auto 0;">
+      <h2 class="tb-eyebrow" style="margin:0 0 22px;">FAQ</h2>
+      <div class="tb-faq">
+        <details>
+          <summary>Is this a free alternative to the Fruity Soft Clipper?</summary>
+          <p>Yes. The FL mode is the Fruity Soft Clipper curve from FL Studio, measured and cloned down to float noise. You get the same clip in any DAW, plus oversampling, delta listening and mono low end on top.</p>
+        </details>
+        <details>
+          <summary>Do I need FL Studio?</summary>
+          <p>No. It runs in any DAW that loads AU, VST3 or AAX (Pro Tools) on macOS 11 or newer, and VST3 on Windows.</p>
+        </details>
+        <details>
+          <summary>Is it really free?</summary>
+          <p>Yes. No trial, no time limit. Leave your email and the download link lands in your inbox.</p>
+        </details>
+        <details>
+          <summary>What does TagoClip Pro add?</summary>
+          <p>ADAA up to 4x against aliasing, a true peak ceiling as the very last stage, and level-matched auto gain, in a new interface. <a href="/tagoclip-pro?utm_source=tagoclip-page&amp;utm_medium=site&amp;utm_campaign=faq">See TagoClip Pro →</a></p>
+        </details>
+      </div>
     </section>
 
     <div style="max-width:1100px; margin:clamp(48px,8vh,72px) auto 0; display:flex; gap:26px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em;">

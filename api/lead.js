@@ -30,6 +30,12 @@ const PRODUCTS = {
   },
 }
 
+// Feedback survey (tagobeats.com/feedback), linked from every download mail.
+function surveyUrl(product) {
+  const key = product.name.toLowerCase().replace(/\s+/g, '-')
+  return `https://tagobeats.com/feedback?utm_source=download-mail&utm_medium=email&utm_campaign=survey&utm_content=${key}`
+}
+
 function downloadEmail(product, unsubUrl) {
   const text = [
     `Hey, thanks for grabbing ${product.name}.`,
@@ -50,6 +56,9 @@ function downloadEmail(product, unsubUrl) {
     ] : []),
     'If anything acts up, just reply to this mail. And if it runs fine, tell me anyway:',
     'CPU load, your DAW and OS, whatever felt off. Every reply reaches me.',
+    '',
+    'Got 2 minutes? Tell me how you make beats, and you get a one-time 15 % code for TagoClip Pro and the next Tago plugin:',
+    surveyUrl(product),
     '',
     'Robin (TagoBeats)',
     'https://tagobeats.com',
@@ -127,7 +136,8 @@ function downloadEmail(product, unsubUrl) {
 
         <tr><td style="padding:22px 4px 0;">
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#8A857C;">
-            If anything acts up, just reply to this mail. And if it runs fine, tell me anyway: CPU load, your DAW and OS, whatever felt off. Every reply reaches me.<br>
+            If anything acts up, just reply to this mail. And if it runs fine, tell me anyway: CPU load, your DAW and OS, whatever felt off. Every reply reaches me.<br><br>
+            <span style="color:#B5AFA4;">Got 2 minutes? <a href="${surveyUrl(product)}" style="color:#00FDDC;text-decoration:none;font-weight:bold;">Tell me how you make beats</a> and get a one-time 15&nbsp;% code for TagoClip Pro and the next Tago plugin.</span><br><br>
             Robin (TagoBeats) &middot; <a href="https://tagobeats.com" style="color:#00FDDC;text-decoration:none;">tagobeats.com</a><br>
             <span style="color:#6A655C;">Just here for the download? <a href="${unsubUrl}" style="color:#8A857C;text-decoration:underline;">Unsubscribe</a> from future plugin drops.</span>
           </div>

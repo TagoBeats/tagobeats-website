@@ -20,6 +20,7 @@ const RESEND_API = 'https://api.resend.com'
 
 const FROM = 'Robin from TagoBeats <plugins@robinbusse.dev>'
 const PAGE = 'https://tagobeats.com/tagoclip-pro'
+const SURVEY = 'https://tagobeats.com/feedback?utm_source=trial-end-mail&utm_medium=email&utm_campaign=survey'
 // End of the Moonbase "Launch price" discount, same date as js/tagoclip-pro-cta.js.
 const INTRO_END = Date.parse('2026-12-05T08:00:00Z')
 const DAY = 86400000
@@ -135,8 +136,10 @@ function endingMail(unsubUrl, saleOn) {
       : `If it earned its spot in your chain, you can keep it here: ${link(PAGE, 'Get TagoClip Pro')}`,
     'One payment, no subscription, 3 activations. Already bought it? Then ignore this one, and thanks.',
     'And if it didn\'t click for you, I\'d really like to know why. Just hit reply.',
+    `Got 2 minutes? ${link(SURVEY, 'Tell me how you make beats')} and get a one-time 15 % code for TagoClip Pro and the next Tago plugin.`,
   ]
-  const textLines = lines.map((l) => l.replace(/<a [^>]*>([^<]*)<\/a>/g, `$1: ${PAGE}`))
+  // Plain-text version: every link becomes "label: url" with its own target.
+  const textLines = lines.map((l) => l.replace(/<a href="([^"]*)"[^>]*>([^<]*)<\/a>/g, '$2: $1'))
   return {
     subject: 'Your TagoClip Pro trial ends soon',
     text: [...textLines, '', 'Robin (TagoBeats)', '', `Unsubscribe: ${unsubUrl}`].join('\n\n'),

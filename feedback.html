@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Tell me how you work, get 15 % off | TagoBeats</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Two minutes about how you make beats and mix. Every answer gets a one-time 15 % code for TagoClip Pro and the next Tago plugin.">
+<link rel="canonical" href="https://tagobeats.com/feedback">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="robots" content="noindex, follow">
+<style>
+@font-face { font-family:'Archivo'; font-style:normal; font-weight:400; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
+@font-face { font-family:'Archivo'; font-style:normal; font-weight:700; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
+@font-face { font-family:'Archivo'; font-style:normal; font-weight:800; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
+@font-face { font-family:'Space Mono'; font-style:normal; font-weight:400; font-display:swap; src:url("fonts/archivo-4bbe479d.woff2") format('woff2'); }
+* { box-sizing:border-box; }
+body { margin:0; background:#12100E; color:#ECE7DE; font-family:'Archivo',sans-serif; -webkit-font-smoothing:antialiased; }
+main { max-width:680px; margin:0 auto; padding:120px 24px 96px; }
+.kicker { font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.3em; color:#00FDDC; text-transform:uppercase; margin:0 0 16px; }
+h1 { margin:0 0 18px; font-size:clamp(30px,5vw,44px); font-weight:800; letter-spacing:-0.03em; line-height:1.08; color:#F2EEE6; }
+.lead { margin:0 0 44px; font-size:16px; line-height:1.7; color:rgba(236,231,222,0.72); }
+a { color:#00FDDC; text-decoration:none; }
+nav { position:fixed; top:0; left:0; right:0; z-index:5; display:flex; align-items:center; justify-content:space-between; padding:24px; background:linear-gradient(180deg, rgba(18,16,14,0.95), transparent); }
+nav a { display:flex; align-items:center; gap:11px; color:#ECE7DE; }
+
+.q { margin:0 0 34px; }
+.q label.t, .q .t { display:block; margin:0 0 6px; font-size:16px; font-weight:700; color:#F2EEE6; line-height:1.4; }
+.q .h { margin:0 0 12px; font-size:13.5px; line-height:1.55; color:rgba(236,231,222,0.5); }
+.num { font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.2em; color:#00FDDC; display:block; margin-bottom:8px; }
+textarea, input[type=email] { width:100%; padding:13px 14px; border-radius:4px; border:1px solid rgba(236,231,222,0.14); background:#0E0D0C; color:#ECE7DE; font:15px/1.5 'Archivo',system-ui,sans-serif; }
+textarea { min-height:104px; resize:vertical; }
+textarea:focus, input[type=email]:focus { outline:none; border-color:rgba(0,253,220,0.6); }
+::placeholder { color:rgba(236,231,222,0.3); }
+
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chips label { position:relative; cursor:pointer; }
+.chips input { position:absolute; opacity:0; pointer-events:none; }
+.chips span { display:block; padding:9px 14px; border-radius:999px; border:1px solid rgba(236,231,222,0.16); font-size:14px; color:rgba(236,231,222,0.72); transition:border-color .15s, color .15s, background .15s; }
+.chips label:hover span { border-color:rgba(236,231,222,0.35); }
+.chips input:checked + span { border-color:#00FDDC; color:#00FDDC; background:rgba(0,253,220,0.07); }
+.chips input:focus-visible + span { outline:2px solid #00FDDC; outline-offset:3px; }
+
+.divider { height:1px; background:rgba(236,231,222,0.1); margin:44px 0 36px; }
+.check { display:flex; gap:12px; align-items:flex-start; margin:16px 0 0; font-size:14px; line-height:1.55; color:rgba(236,231,222,0.72); cursor:pointer; }
+.check input { margin:3px 0 0; accent-color:#00FDDC; width:16px; height:16px; flex:none; }
+.hp { position:absolute !important; left:-9999px !important; width:1px; height:1px; opacity:0; }
+
+.send { margin-top:28px; width:100%; padding:17px; border:0; border-radius:3px; background:#00FDDC; color:#0A0908; font:800 14px/1 'Archivo',system-ui,sans-serif; letter-spacing:0.12em; cursor:pointer; }
+.send[disabled] { opacity:.5; cursor:default; }
+.msg { margin:14px 0 0; min-height:1.5em; font-family:'Space Mono',monospace; font-size:12px; line-height:1.6; letter-spacing:0.04em; color:rgba(236,231,222,0.62); }
+.msg.err { color:#ECE7DE; }
+.small { margin-top:22px; font-size:12.5px; line-height:1.6; color:rgba(236,231,222,0.4); }
+
+.done { display:none; }
+.sent .done { display:block; }
+.sent form { display:none; }
+.done h2 { margin:0 0 14px; font-size:28px; font-weight:800; letter-spacing:-0.02em; color:#F2EEE6; }
+.done p { margin:0 0 12px; font-size:16px; line-height:1.7; color:rgba(236,231,222,0.72); }
+</style>
+<style>
+:focus-visible { outline: 2px solid #00FDDC !important; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/"><span style="width:8px; height:8px; border-radius:50%; background:#00FDDC; display:block;"></span><span style="font-weight:700; font-size:15px; letter-spacing:0.18em;">TAGOBEATS</span></a>
+  <a href="/" style="font-size:13px; letter-spacing:0.14em; font-weight:600; color:rgba(236,231,222,0.7);">HOME</a>
+</nav>
+<main id="tb-survey">
+  <p class="kicker">Feedback</p>
+  <h1>Tell me how you work.<br>Get 15 % off.</h1>
+  <p class="lead">I build the Tago plugins alone, and I'd rather build what you actually need than guess. Two minutes, no right answers. As a thanks you get a one-time 15 % code for TagoClip Pro, and it works on the next Tago plugin too.</p>
+
+  <form id="tb-survey-form" novalidate>
+    <div class="q">
+      <span class="num">01</span>
+      <label class="t" for="slowTask">What's the last thing in a beat or mix that took you way longer than it should have?</label>
+      <p class="h">The last time it happened, not in general. What were you doing, and how did you get it done in the end?</p>
+      <textarea id="slowTask" name="slowTask" maxlength="2000"></textarea>
+    </div>
+
+    <div class="q">
+      <span class="num">02</span>
+      <label class="t" for="flip">Last time you flipped a sample: how did the chops end up in your arrangement?</label>
+      <p class="h">Step by step, in your DAW. Skip it if you don't work with samples.</p>
+      <textarea id="flip" name="flip" maxlength="2000"></textarea>
+    </div>
+
+    <div class="q">
+      <span class="num">03</span>
+      <label class="t" for="lastBuy">What's the last plugin you actually paid for, and what made you buy it?</label>
+      <textarea id="lastBuy" name="lastBuy" maxlength="2000" style="min-height:80px"></textarea>
+    </div>
+
+    <div class="q">
+      <span class="t">Which DAW do you mostly use?</span>
+      <div class="chips" role="radiogroup">
+        <label><input type="radio" name="daw" value="fl"><span>FL Studio</span></label>
+        <label><input type="radio" name="daw" value="ableton"><span>Ableton</span></label>
+        <label><input type="radio" name="daw" value="logic"><span>Logic</span></label>
+        <label><input type="radio" name="daw" value="protools"><span>Pro Tools</span></label>
+        <label><input type="radio" name="daw" value="studioone"><span>Studio One</span></label>
+        <label><input type="radio" name="daw" value="reaper"><span>Reaper</span></label>
+        <label><input type="radio" name="daw" value="other"><span>Other</span></label>
+      </div>
+    </div>
+
+    <div class="q">
+      <span class="t">Which Tago plugins do you use?</span>
+      <div class="chips">
+        <label><input type="checkbox" name="plugins" value="tagoclip"><span>TagoClip</span></label>
+        <label><input type="checkbox" name="plugins" value="tagoclip-pro"><span>TagoClip Pro</span></label>
+        <label><input type="checkbox" name="plugins" value="tagopitch"><span>TagoPitch</span></label>
+        <label><input type="checkbox" name="plugins" value="none"><span>None yet</span></label>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="t" for="wish">Anything you wish one of the plugins did? <span style="font-weight:400; color:rgba(236,231,222,0.45);">(optional)</span></label>
+      <textarea id="wish" name="wish" maxlength="2000" style="min-height:80px"></textarea>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="q" style="margin-bottom:0">
+      <label class="t" for="email">Where should the code go?</label>
+      <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+      <label class="check"><input type="checkbox" name="mayReply" checked> It's fine if Robin replies with a follow-up question about my answers.</label>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </div>
+
+    <button type="submit" class="send">SEND AND GET MY CODE</button>
+    <p class="msg" aria-live="polite"></p>
+    <p class="small">One code per email address, valid once. Your address is only used for the code and, if you allow it, one reply from me. It does not go on any mailing list. Details in the <a href="/privacy">privacy policy</a>.</p>
+  </form>
+
+  <div class="done" aria-live="polite">
+    <p class="kicker">Thanks</p>
+    <h2>Got it. Your code is on its way.</h2>
+    <p class="done-text">Check your inbox in a minute (and the spam folder, just in case). I read every answer myself.</p>
+    <p><a href="/tagoclip-pro">Have a look at TagoClip Pro &rarr;</a></p>
+  </div>
+</main>
+
+<script>
+// Event delegation on the document, the same pattern as the other forms on
+// this site, so it keeps working if the page is ever moved into the dc-runtime.
+(function () {
+  "use strict";
+  var MIN_OPEN = 60;
+  var src = new URLSearchParams(location.search).get("utm_source") || document.referrer.replace(/^https?:\/\//, "").split("/")[0] || "direct";
+
+  document.addEventListener("submit", function (e) {
+    var form = e.target;
+    if (!form || form.id !== "tb-survey-form") return;
+    e.preventDefault();
+    var msg = form.querySelector(".msg");
+    var send = form.querySelector(".send");
+    msg.className = "msg";
+
+    var open = (form.slowTask.value + form.flip.value + form.lastBuy.value).replace(/\s+/g, " ").trim();
+    if (open.length < MIN_OPEN) {
+      msg.className = "msg err";
+      msg.textContent = "Tell me a bit more in one of the first three questions, two sentences are plenty.";
+      form.slowTask.focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim())) {
+      msg.className = "msg err";
+      msg.textContent = "That email address looks off. The code goes there.";
+      form.email.focus();
+      return;
+    }
+
+    var daw = form.querySelector('input[name="daw"]:checked');
+    var plugins = Array.prototype.map.call(form.querySelectorAll('input[name="plugins"]:checked'), function (i) { return i.value; });
+
+    send.disabled = true;
+    msg.textContent = "Sending...";
+    fetch("/api/survey", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        slowTask: form.slowTask.value,
+        flip: form.flip.value,
+        lastBuy: form.lastBuy.value,
+        wish: form.wish.value,
+        daw: daw ? daw.value : "",
+        plugins: plugins,
+        email: form.email.value,
+        mayReply: form.mayReply.checked,
+        website: form.website.value,
+        src: src
+      })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; });
+    }).then(function (res) {
+      if (!res.ok) throw new Error(res.d.error || "Could not send.");
+      var main = document.getElementById("tb-survey");
+      var text = main.querySelector(".done-text");
+      if (res.d.repeat) text.textContent = "You already got a code with this address, so I sent the same one again. Thanks for the extra answers, I read them all.";
+      else if (res.d.mailed === false) text.textContent = "Your answers arrived. The code mail had a hiccup, I'll send it to you by hand.";
+      main.classList.add("sent");
+      window.scrollTo(0, 0);
+    }).catch(function (err) {
+      msg.className = "msg err";
+      msg.textContent = (err && err.message) || "Could not send. Mail info@tagobeats.com instead.";
+      send.disabled = false;
+    });
+  });
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

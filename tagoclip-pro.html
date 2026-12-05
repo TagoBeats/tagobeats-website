@@ -379,7 +379,7 @@ body { margin: 0; background:var(--bg); color:var(--text); font-family:'Archivo'
     <div style="display:flex; align-items:center; gap:clamp(18px,3vw,40px);">
       <a href="/tagoclip" class="tb-hide-mobile" style="text-decoration:none; color:rgba(236,231,222,0.7); font-size:13px; letter-spacing:0.14em; font-weight:600;">TAGOCLIP FREE</a>
       <a href="/" style="text-decoration:none; color:rgba(236,231,222,0.7); font-size:13px; letter-spacing:0.18em; font-weight:600;">HOME</a>
-      <a href="https://tagobeats.moonbase.sh/" data-tb-store="buy" class="tb-cta tb-navbuy" data-moonbase-if="!product.tagoclip-pro.owned">BUY · <span data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price>$29</span></a>
+      <a href="https://tagobeats.moonbase.sh/" data-tb-store="buy" class="tb-cta tb-navbuy" data-moonbase-if="!product.tagoclip-pro.owned">BUY · <span data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price>$49</span></a>
     </div>
   </nav>
 
@@ -401,12 +401,12 @@ body { margin: 0; background:var(--bg); color:var(--text); font-family:'Archivo'
           <div id="tb-herobuy" class="tb-herobuy">
             <!-- Sale badge. "−40%" is static text: 20 off 49 is 40.8 %, so it
                  understates. Change it if the Moonbase discount changes. -->
-            <div class="tb-sale" data-tb-intro>
+            <div class="tb-sale" hidden data-tb-intro>
               <span class="tb-sale-tag">−40%</span>
               <span class="tb-sale-text">LAUNCH PRICE<span aria-hidden="true">·</span><b data-tb-days>ENDS DEC 4</b></span>
             </div>
             <div class="tb-herobuy-btns" data-moonbase-if="!product.tagoclip-pro.owned">
-              <a href="https://tagobeats.moonbase.sh/" data-tb-store="buy" class="tb-cta tb-btn tb-shine">BUY FOR <span data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price>$29</span><s data-tb-intro data-tb-was data-moonbase-render="product.tagoclip-pro.original_price">$49</s><span aria-hidden="true" style="font-size:17px; line-height:1;">→</span></a>
+              <a href="https://tagobeats.moonbase.sh/" data-tb-store="buy" class="tb-cta tb-btn tb-shine">BUY FOR <span data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price>$49</span><s hidden data-tb-intro data-tb-was data-moonbase-render="product.tagoclip-pro.original_price">$49</s><span aria-hidden="true" style="font-size:17px; line-height:1;">→</span></a>
               <a href="https://tagobeats.moonbase.sh/" data-tb-store="trial" class="tb-cta-ghost tb-btn-ghost">TRY&nbsp;<span class="tb-hide-xs">7 DAYS&nbsp;</span>FREE</a>
             </div>
             <div class="tb-herobuy-btns" hidden data-moonbase-if="product.tagoclip-pro.owned">
@@ -443,14 +443,14 @@ body { margin: 0; background:var(--bg); color:var(--text); font-family:'Archivo'
                script above moonbase.js puts the regular price back once the
                intro period is over. -->
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
-            <span class="tb-sale" data-tb-intro><span class="tb-sale-tag">−40%</span><span class="tb-sale-text">LAUNCH PRICE</span></span>
-            <span hidden data-tb-regular style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--faint);">PERPETUAL LICENSE</span>
+            <span class="tb-sale" hidden data-tb-intro><span class="tb-sale-tag">−40%</span><span class="tb-sale-text">LAUNCH PRICE</span></span>
+            <span data-tb-regular style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--faint);">PERPETUAL LICENSE</span>
           </div>
           <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:8px;">
-            <span data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price style="font-size:58px; font-weight:800; letter-spacing:-0.04em; line-height:1; color:var(--hi);">$29</span>
-            <s class="tb-was" data-tb-intro data-tb-was data-moonbase-render="product.tagoclip-pro.original_price">$49</s>
+            <span data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price style="font-size:58px; font-weight:800; letter-spacing:-0.04em; line-height:1; color:var(--hi);">$49</span>
+            <s class="tb-was" hidden data-tb-intro data-tb-was data-moonbase-render="product.tagoclip-pro.original_price">$49</s>
           </div>
-          <div class="tb-save" data-tb-intro>YOU SAVE 40% · <b data-tb-days>ENDS DEC 4</b></div>
+          <div class="tb-save" hidden data-tb-intro>YOU SAVE 40% · <b data-tb-days>ENDS DEC 4</b></div>
           <div style="height:22px;"></div>
           <div data-moonbase-if="!product.tagoclip-pro.owned">
             <a href="https://tagobeats.moonbase.sh/" data-tb-store="buy" class="tb-cta" style="text-decoration:none; color:var(--deep); background:var(--acc); font-weight:800; font-size:14px; letter-spacing:0.12em; padding:18px 24px; border-radius:3px; display:flex; align-items:center; justify-content:center; gap:12px;">
@@ -785,11 +785,11 @@ body { margin: 0; background:var(--bg); color:var(--text); font-family:'Archivo'
       </div>
       <div class="tb-final-buy">
         <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:6px;">
-          <span data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price style="font-size:clamp(48px,5vw,64px); font-weight:800; letter-spacing:-0.04em; line-height:1; color:var(--hi);">$29</span>
-          <s data-tb-intro data-tb-was data-moonbase-render="product.tagoclip-pro.original_price" style="font-family:var(--mono); font-size:16px; color:var(--faint);">$49</s>
+          <span data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price style="font-size:clamp(48px,5vw,64px); font-weight:800; letter-spacing:-0.04em; line-height:1; color:var(--hi);">$49</span>
+          <s hidden data-tb-intro data-tb-was data-moonbase-render="product.tagoclip-pro.original_price" style="font-family:var(--mono); font-size:16px; color:var(--faint);">$49</s>
         </div>
         <div class="tb-note" style="margin:0 0 20px;">
-          <span class="tb-sale" data-tb-intro><span class="tb-sale-tag">−40%</span><span class="tb-sale-text">LAUNCH PRICE<span aria-hidden="true">·</span><b data-tb-days>ENDS DEC 4</b></span></span>
+          <span class="tb-sale" hidden data-tb-intro><span class="tb-sale-tag">−40%</span><span class="tb-sale-text">LAUNCH PRICE<span aria-hidden="true">·</span><b data-tb-days>ENDS DEC 4</b></span></span>
           <span>PERPETUAL LICENSE</span>
         </div>
         <div data-moonbase-if="!product.tagoclip-pro.owned" style="display:grid; gap:10px;">
@@ -824,15 +824,16 @@ body { margin: 0; background:var(--bg); color:var(--text); font-family:'Archivo'
 <div class="tb-sticky" data-moonbase-if="!product.tagoclip-pro.owned">
   <div class="tb-sticky-info">
     <span>TAGOCLIP PRO</span>
-    <span class="tb-sticky-price"><b data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price>$29</b><s data-tb-intro data-tb-was data-moonbase-render="product.tagoclip-pro.original_price">$49</s></span>
-    <span class="tb-live" data-tb-intro><span class="tb-sale-tag">−40%</span><b data-tb-days>ENDS DEC 4</b></span>
+    <span class="tb-sticky-price"><b data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price>$49</b><s hidden data-tb-intro data-tb-was data-moonbase-render="product.tagoclip-pro.original_price">$49</s></span>
+    <span class="tb-live" hidden data-tb-intro><span class="tb-sale-tag">−40%</span><b data-tb-days>ENDS DEC 4</b></span>
   </div>
   <a href="https://tagobeats.moonbase.sh/" data-tb-store="buy" class="tb-cta tb-btn tb-shine">BUY NOW <span aria-hidden="true" style="font-size:16px; line-height:1;">→</span></a>
 </div>
 
 <script>
-// The markup above shows the launch price ([data-tb-intro] visible,
-// [data-tb-regular] hidden, $29). It used to hang on Moonbase's
+// The markup above shows the regular price ([data-tb-intro] hidden,
+// [data-tb-regular] visible, $49) since the launch sale ended on
+// 2026-12-05 08:00 UTC; this script only turns the sale on before that. It used to hang on Moonbase's
 // data-moonbase-if, which hides such elements until the storefront data is
 // in and then shows them: badge and strikethrough popped in seconds after
 // the first paint and pushed the page down (CLS 0.146). Now the page decides
@@ -844,7 +845,7 @@ body { margin: 0; background:var(--bg); color:var(--text); font-family:'Archivo'
     document.querySelectorAll("[data-tb-intro]").forEach(function (el) { el.hidden = !on; });
     document.querySelectorAll("[data-tb-regular]").forEach(function (el) { el.hidden = on; });
   };
-  if (!intro) window.tbSetIntro(false);
+  if (intro) window.tbSetIntro(true);
   // Same number format Moonbase renders a moment later ("$29" for en-US,
   // "29 $" for de-DE), so the text keeps its width and no button wraps late.
   // Locale undefined on purpose: Moonbase formats with the browser default too.

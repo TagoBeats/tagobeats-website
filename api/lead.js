@@ -1,5 +1,11 @@
 const RESEND_API = 'https://api.resend.com'
 
+// Same persona as api/trial.js: personal sender, replies land in the inbox.
+const FROM = 'Robin from TagoBeats <plugins@robinbusse.dev>'
+const REPLY_TO = 'info@tagobeats.com'
+const DAY = 86400000
+const SEQ_TTL = 10 * 86400
+
 // One entry per plugin; the page posts its key as `source`.
 const PRODUCTS = {
   tagopitch: {
@@ -19,14 +25,7 @@ const PRODUCTS = {
     win: 'https://github.com/TagoBeats/TagoClip/releases/download/v1.2.0/TagoClip-v1.2.0-Windows-VST3.zip',
     macInstallText: 'open the .dmg, then run the .pkg inside and pick the formats you want',
     macInstallHtml: 'open the .dmg, then run the .pkg inside and pick the formats you want (AU + VST3 + AAX, notarized).',
-    // Pro hint in the download mail (Robin, 14.11.2026). Only for TagoClip,
-    // whose users are the natural audience for the paid version.
-    upsell: {
-      title: 'Want to see what you\'re cutting?',
-      body: 'TagoClip Pro is the same Fruity curve on a modern engine, plus a live waveform that marks every peak it takes off, a true peak ceiling and auto gain. Try it free for 7 days, no account.',
-      cta: 'TRY TAGOCLIP PRO FREE',
-      url: 'https://tagobeats.com/tagoclip-pro?utm_source=download-mail&utm_medium=email&utm_campaign=tagoclip-free',
-    },
+    preheader: 'Direct links for macOS (AU, VST3, AAX) and Windows (VST3), plus quick install notes.',
   },
 }
 
@@ -37,7 +36,7 @@ function surveyUrl(product) {
 }
 
 function downloadEmail(product, unsubUrl) {
-  const text = [
+  const legacyText = [
     `Hey, thanks for grabbing ${product.name}.`,
     '',
     `macOS installer (AU + VST3 + AAX, notarized): ${product.mac}`,
@@ -49,11 +48,6 @@ function downloadEmail(product, unsubUrl) {
     'runtime, which ships with Windows 11. If the plugin loads but its window stays black, that',
     'is the piece that is missing on either system.',
     '',
-    ...(product.upsell ? [
-      `${product.upsell.title} ${product.upsell.body}`,
-      `${product.upsell.url}`,
-      '',
-    ] : []),
     'If anything acts up, just reply to this mail. And if it runs fine, tell me anyway:',
     'CPU load, your DAW and OS, whatever felt off. Every reply reaches me.',
     '',
@@ -63,8 +57,33 @@ function downloadEmail(product, unsubUrl) {
     'Robin (TagoBeats)',
     'https://tagobeats.com',
     '',
-    `Only want the download and no future plugin drops? Unsubscribe: ${unsubUrl}`,
+    `Just here for the download? Unsubscribe from future mails: ${unsubUrl}`,
   ].join('\n')
+
+  // Day 0 body for TagoClip (Gate-Text v2 draft, 06.12.2026). TagoPitch keeps
+  // the older wording above.
+  const tagoclipText = [
+    'Hey, thanks for grabbing TagoClip.',
+    '',
+    'Here are your downloads:',
+    '',
+    `macOS installer (AU, VST3, AAX, notarized): ${product.mac}`,
+    `Windows VST3 (zip): ${product.win}`,
+    '',
+    'Install:',
+    'macOS: open the .dmg, run the .pkg inside and pick the formats you want. Needs macOS 11 (Big Sur) or newer.',
+    'Windows: unzip and drop TagoClip.vst3 into C:\\Program Files\\Common Files\\VST3. The interface uses the Edge WebView2 runtime, which ships with Windows 11. If the plugin loads with a black window, that is the piece that is missing.',
+    '',
+    'If anything acts up, just reply to this mail. And if it runs fine, tell me anyway: CPU load, your DAW and OS, whatever felt off. Every reply reaches me directly.',
+    '',
+    `Got 2 minutes? Tell me how you make beats and get a one-time 15% code for TagoClip Pro and the next Tago plugin: ${surveyUrl(product)}`,
+    '',
+    'Robin (TagoBeats)',
+    'https://tagobeats.com',
+    '',
+    `Just here for the download? Unsubscribe from future mails: ${unsubUrl}`,
+  ].join('\n')
+  const text = product.name === 'TagoClip' ? tagoclipText : legacyText
 
   // Dark-mode-proof: color-scheme meta pins Apple Mail/Outlook, and every
   // background is doubled as a single-color linear-gradient because Gmail's
@@ -84,6 +103,7 @@ function downloadEmail(product, unsubUrl) {
     </style>
   </head>
   <body class="tb-bg" style="margin:0;padding:0;background-color:#0A0908;background-image:linear-gradient(#0A0908,#0A0908);">
+  ${product.preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#0A0908;">${product.preheader}</div>` : ''}
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="tb-bg" bgcolor="#0A0908" style="background-color:#0A0908;background-image:linear-gradient(#0A0908,#0A0908);">
     <tr><td align="center" style="padding:32px 16px;">
       <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;width:100%;">
@@ -122,14 +142,6 @@ function downloadEmail(product, unsubUrl) {
                   </div>
                 </td></tr>
               </table>
-              ${product.upsell ? `
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px;">
-                <tr><td style="border-top:1px solid #2A2723;padding-top:20px;">
-                  <div style="font-family:'Courier New',Courier,monospace;font-size:11px;letter-spacing:2px;color:#00FDDC;padding-bottom:8px;">TAGOCLIP PRO</div>
-                  <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#B5AFA4;padding-bottom:16px;"><span style="color:#F2EEE6;font-weight:bold;">${product.upsell.title}</span> ${product.upsell.body}</div>
-                  <a href="${product.upsell.url}" style="display:block;background-color:#26231F;background-image:linear-gradient(#26231F,#26231F);color:#00FDDC;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:1.5px;text-decoration:none;text-align:center;padding:14px 20px;border-radius:3px;border:1px solid #3A362F;">${product.upsell.cta} &nbsp;&rarr;</a>
-                </td></tr>
-              </table>` : ''}
             </td></tr>
           </table>
         </td></tr>
@@ -139,7 +151,7 @@ function downloadEmail(product, unsubUrl) {
             If anything acts up, just reply to this mail. And if it runs fine, tell me anyway: CPU load, your DAW and OS, whatever felt off. Every reply reaches me.<br><br>
             <span style="color:#B5AFA4;">Got 2 minutes? <a href="${surveyUrl(product)}" style="color:#00FDDC;text-decoration:none;font-weight:bold;">Tell me how you make beats</a> and get a one-time 15&nbsp;% code for TagoClip Pro and the next Tago plugin.</span><br><br>
             Robin (TagoBeats) &middot; <a href="https://tagobeats.com" style="color:#00FDDC;text-decoration:none;">tagobeats.com</a><br>
-            <span style="color:#6A655C;">Just here for the download? <a href="${unsubUrl}" style="color:#8A857C;text-decoration:underline;">Unsubscribe</a> from future plugin drops.</span>
+            <span style="color:#6A655C;">Just here for the download? <a href="${unsubUrl}" style="color:#8A857C;text-decoration:underline;">Unsubscribe</a> from future mails.</span>
           </div>
         </td></tr>
 
@@ -150,6 +162,234 @@ function downloadEmail(product, unsubUrl) {
   </html>`
 
   return { subject: `Your ${product.name} download`, text, html }
+}
+
+// ---------------------------------------------------------------------------
+// Welcome sequence (TagoClip only): Day 3 tip, Day 7 Pro trial invite.
+// Scheduled up front via Resend scheduled_at, the same pattern as api/trial.js.
+// The Resend IDs are kept in Upstash (tago:seq:<email>, JSON, 10 day TTL) so
+// api/unsubscribe.js can cancel them.
+
+const UNSUB_HEADERS = (unsubUrl) => ({
+  'List-Unsubscribe': `<${unsubUrl}>, <mailto:plugins@robinbusse.dev?subject=unsubscribe>`,
+  'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+})
+
+const PRO_TRIAL_URL = 'https://tagobeats.com/tagoclip-pro?utm_source=welcome-seq&utm_medium=email&utm_campaign=day7-trial'
+
+// Plain brand shell for text-led mails: paragraphs are pre-escaped HTML.
+function simpleHtml({ preheader, paragraphs, cta, unsubUrl }) {
+  const p = (t) => `<div style="padding-bottom:16px;">${t}</div>`
+  return `<!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="dark">
+    <meta name="supported-color-schemes" content="dark">
+    <style>
+      :root { color-scheme: dark; supported-color-schemes: dark; }
+      @media (prefers-color-scheme: dark) {
+        body, .tb-bg { background-color: #0A0908 !important; }
+        .tb-card { background-color: #1A1815 !important; }
+      }
+    </style>
+  </head>
+  <body class="tb-bg" style="margin:0;padding:0;background-color:#0A0908;background-image:linear-gradient(#0A0908,#0A0908);">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#0A0908;">${preheader}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="tb-bg" bgcolor="#0A0908" style="background-color:#0A0908;background-image:linear-gradient(#0A0908,#0A0908);">
+    <tr><td align="center" style="padding:32px 16px;">
+      <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;width:100%;">
+
+        <tr><td style="padding:0 4px 18px;">
+          <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background-color:#00FDDC;background-image:linear-gradient(#00FDDC,#00FDDC);"></span>
+          <span style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;letter-spacing:3px;color:#ECE7DE;">&nbsp;TAGOBEATS</span>
+        </td></tr>
+
+        <tr><td class="tb-card" bgcolor="#1A1815" style="background-color:#1A1815;background-image:linear-gradient(#1A1815,#1A1815);border:1px solid #2A2723;border-radius:10px;padding:28px 32px 16px;">
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;color:#B5AFA4;">
+            ${paragraphs.map(p).join('\n            ')}
+          </div>${cta ? `
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:4px 0 20px;">
+            <a href="${cta.url}" style="display:block;background-color:#00FDDC;background-image:linear-gradient(#00FDDC,#00FDDC);color:#0A0908;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:1.5px;text-decoration:none;text-align:center;padding:16px 20px;border-radius:3px;">${cta.label} &nbsp;&rarr;</a>
+          </td></tr></table>` : ''}
+        </td></tr>
+
+        <tr><td style="padding:22px 4px 0;">
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#8A857C;">
+            Robin (TagoBeats) &middot; <a href="https://tagobeats.com" style="color:#00FDDC;text-decoration:none;">tagobeats.com</a><br>
+            <span style="color:#6A655C;"><a href="${unsubUrl}" style="color:#8A857C;text-decoration:underline;">Unsubscribe</a></span>
+          </div>
+        </td></tr>
+
+      </table>
+    </td></tr>
+  </table>
+  </body>
+  </html>`
+}
+
+function day3Email(unsubUrl) {
+  const text = [
+    'Hey, Robin here.',
+    '',
+    'One thing in TagoClip that is easy to miss: Oversampling loads set to Off on purpose.',
+    '',
+    'When I measured the Fruity Soft Clipper, I wanted the default to be a 1:1 match. The original has no oversampling, so when you push it hard, it aliases. On a dark 808 by itself you barely notice it, sometimes it even feels raw in a good way.',
+    '',
+    'On a full drum bus or bright hats and snares, that aliasing turns harsh pretty fast. Try this next time you put TagoClip on drums:',
+    '',
+    '1. Push Drive until the GR readout in the top left of the scope starts taking off a few dB on the peaks.',
+    '2. Click DELTA. Now you only hear what gets clipped away. If it is mostly sharp transient ticks, you are in a good spot. If the whole snare body or kick thump is sitting in there, back Drive off a bit.',
+    '3. Click Oversampling to 4x or 8x and toggle back to Off while listening to the top end. Same curve, noticeably cleaner highs.',
+    '',
+    'Leave it Off whenever you want the exact FL grit, flip it on when the top end gets brittle.',
+    '',
+    'How has TagoClip been running in your DAW so far? Just hit reply if anything feels off.',
+    '',
+    'Robin (TagoBeats)',
+    'https://tagobeats.com',
+    '',
+    `Unsubscribe: ${unsubUrl}`,
+  ].join('\n')
+  const html = simpleHtml({
+    preheader: 'Default is Off on purpose. Here is when to flip it to 4x or 8x, and how to check with DELTA.',
+    unsubUrl,
+    paragraphs: [
+      'Hey, Robin here.',
+      'One thing in TagoClip that is easy to miss: Oversampling loads set to Off on purpose.',
+      'When I measured the Fruity Soft Clipper, I wanted the default to be a 1:1 match. The original has no oversampling, so when you push it hard, it aliases. On a dark 808 by itself you barely notice it, sometimes it even feels raw in a good way.',
+      'On a full drum bus or bright hats and snares, that aliasing turns harsh pretty fast. Try this next time you put TagoClip on drums:',
+      `<span style="color:#ECE7DE;">1.</span> Push Drive until the GR readout in the top left of the scope starts taking off a few dB on the peaks.<br><br>
+            <span style="color:#ECE7DE;">2.</span> Click DELTA. Now you only hear what gets clipped away. If it is mostly sharp transient ticks, you are in a good spot. If the whole snare body or kick thump is sitting in there, back Drive off a bit.<br><br>
+            <span style="color:#ECE7DE;">3.</span> Click Oversampling to 4x or 8x and toggle back to Off while listening to the top end. Same curve, noticeably cleaner highs.`,
+      'Leave it Off whenever you want the exact FL grit, flip it on when the top end gets brittle.',
+      'How has TagoClip been running in your DAW so far? Just hit reply if anything feels off.',
+    ],
+  })
+  return { subject: 'Why Oversampling starts off in TagoClip', text, html }
+}
+
+function day7Email(unsubUrl) {
+  const text = [
+    'Hey, Robin here.',
+    '',
+    'You grabbed TagoClip about a week ago. Quick note up front: TagoClip itself stays free, nothing changes there.',
+    '',
+    'If you have been using it on drums or a master bus and ever wished you could actually see what it is cutting, I built TagoClip Pro for that. It runs the same FL curve on a newer engine, with four additions Free does not have:',
+    '',
+    'Live waveform. Shows your signal in real time and marks every clipped peak in red, so you see what gets shaved off instead of guessing from a transfer curve.',
+    '',
+    'ADAA up to 4x. Anti-aliased clipping that measures cleaner than the 8x oversampling in TagoClip Free, at about half the processing load.',
+    '',
+    'True peak ceiling. Sits as the very last stage after mix and output, so nothing slips past it.',
+    '',
+    'Auto gain. Takes back the level Drive adds, so you compare the actual clipping and not just extra loudness.',
+    '',
+    'You can try the full version free for 7 days, no account and no card. Install it, open it in your DAW and click Start 7-day trial:',
+    '',
+    `TRY TAGOCLIP PRO FREE: ${PRO_TRIAL_URL}`,
+    '',
+    'If you want to keep it afterwards, it is $49 / \u20ac49 once (no subscription, 3 activations). Runs on macOS (AU, VST3, AAX) and Windows (VST3).',
+    '',
+    'Questions about Free vs Pro? Just hit reply.',
+    '',
+    'Robin (TagoBeats)',
+    'https://tagobeats.com',
+    '',
+    `Unsubscribe: ${unsubUrl}`,
+  ].join('\n')
+  const b = (t) => `<span style="color:#ECE7DE;font-weight:bold;">${t}</span>`
+  const html = simpleHtml({
+    preheader: 'Same FL curve, plus live waveform, true peak ceiling and auto gain. Free 7-day trial, no account.',
+    unsubUrl,
+    cta: { url: PRO_TRIAL_URL, label: 'TRY TAGOCLIP PRO FREE' },
+    paragraphs: [
+      'Hey, Robin here.',
+      'You grabbed TagoClip about a week ago. Quick note up front: TagoClip itself stays free, nothing changes there.',
+      'If you have been using it on drums or a master bus and ever wished you could actually see what it is cutting, I built TagoClip Pro for that. It runs the same FL curve on a newer engine, with four additions Free does not have:',
+      `${b('Live waveform.')} Shows your signal in real time and marks every clipped peak in red, so you see what gets shaved off instead of guessing from a transfer curve.`,
+      `${b('ADAA up to 4x.')} Anti-aliased clipping that measures cleaner than the 8x oversampling in TagoClip Free, at about half the processing load.`,
+      `${b('True peak ceiling.')} Sits as the very last stage after mix and output, so nothing slips past it.`,
+      `${b('Auto gain.')} Takes back the level Drive adds, so you compare the actual clipping and not just extra loudness.`,
+      'You can try the full version free for 7 days, no account and no card. Install it, open it in your DAW and click Start 7-day trial:',
+    ],
+  })
+  // The closing paragraphs come after the button, so append them to the card.
+  const tail = ['If you want to keep it afterwards, it is $49 / &euro;49 once (no subscription, 3 activations). Runs on macOS (AU, VST3, AAX) and Windows (VST3).', 'Questions about Free vs Pro? Just hit reply.']
+  const tailHtml = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;color:#B5AFA4;">${tail.map((t) => `<div style="padding-bottom:16px;">${t}</div>`).join('')}</div>`
+  return {
+    subject: 'Want to try TagoClip Pro for a week?',
+    text,
+    html: html.replace('</td></tr>\n\n        <tr><td style="padding:22px 4px 0;">', `${tailHtml}\n        </td></tr>\n\n        <tr><td style="padding:22px 4px 0;">`),
+  }
+}
+
+async function redis(commands) {
+  const url = process.env.UPSTASH_REDIS_REST_URL
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN
+  if (!url || !token) return null
+  const r = await fetch(`${url}/pipeline`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(commands),
+  })
+  if (!r.ok) throw new Error(`Upstash ${r.status}`)
+  return r.json()
+}
+
+// Schedules Day 3 (+ Day 7 unless the address already trials Pro) and stores
+// the Resend IDs. Never throws: the download mail has already gone out.
+async function scheduleSequence(email, auth, unsubUrl, now) {
+  try {
+    const key = `tago:seq:${email}`
+    const guards = await redis([
+      ['SISMEMBER', 'tago:unsub', email],
+      ['SISMEMBER', 'tago:contacts:tagoclip-pro-trial', email],
+    ])
+    // No Upstash means no place to keep the IDs, so nothing could be cancelled
+    // on unsubscribe. Better no sequence than one we cannot stop.
+    if (!guards) return
+    if (guards[0] && guards[0].result === 1) return // unsubscribed earlier
+    const trialing = !!(guards[1] && guards[1].result === 1)
+
+    // Claim atomically: a repeat download or a double submit gets null here
+    // and skips, so there is never a second sequence for one address.
+    const claim = await redis([['SET', key, 'pending', 'EX', SEQ_TTL, 'NX']])
+    if (!claim || !claim[0] || claim[0].result !== 'OK') return
+
+    const mails = [{ day: 3, ...day3Email(unsubUrl) }]
+    if (!trialing) mails.push({ day: 7, ...day7Email(unsubUrl) })
+
+    const ids = []
+    await Promise.all(mails.map(async (m) => {
+      try {
+        const r = await fetch(`${RESEND_API}/emails`, {
+          method: 'POST',
+          headers: auth,
+          body: JSON.stringify({
+            from: FROM,
+            to: [email],
+            reply_to: REPLY_TO,
+            subject: m.subject,
+            text: m.text,
+            html: m.html,
+            scheduled_at: new Date(now + m.day * DAY).toISOString(),
+            headers: UNSUB_HEADERS(unsubUrl),
+          }),
+        })
+        const data = await r.json().catch(() => ({}))
+        if (r.ok && data && data.id) ids.push(data.id)
+        else console.error('[lead] Resend schedule error', m.day, r.status, data)
+      } catch (err) {
+        console.error('[lead] Resend schedule failed', m.day, err)
+      }
+    }))
+
+    if (ids.length) await redis([['SET', key, JSON.stringify({ ids, at: new Date(now).toISOString() }), 'EX', SEQ_TTL]])
+    else await redis([['DEL', key]])
+  } catch (err) {
+    console.error('[lead] sequence scheduling failed', err)
+  }
 }
 
 // Own contact store, independent of Resend's Audience.
@@ -166,6 +406,8 @@ function downloadEmail(product, unsubUrl) {
 //   tago:first_seen          HASH  email -> ISO timestamp of first download
 //   tago:last_seen           HASH  email -> ISO timestamp of latest download
 //   tago:unsub               SET   opt-outs, written by api/unsubscribe.js
+//   tago:consent:v2          SET   addresses that signed up under the Gate-Text v2 wording
+//   tago:seq:<email>         STRING JSON {ids:[...]} of scheduled Day 3/7 mails, TTL 10 days
 async function storeContact(email, productKey) {
   const url = process.env.UPSTASH_REDIS_REST_URL
   const token = process.env.UPSTASH_REDIS_REST_TOKEN
@@ -185,6 +427,7 @@ async function storeContact(email, productKey) {
       body: JSON.stringify([
         ['SADD', 'tago:contacts', email],
         ['SADD', `tago:contacts:${productKey}`, email],
+        ['SADD', 'tago:consent:v2', email],
         ['HSETNX', 'tago:first_seen', email, now],
         ['HSET', 'tago:last_seen', email, now],
       ]),
@@ -262,16 +505,13 @@ module.exports = async function handler(req, res) {
       method: 'POST',
       headers: auth,
       body: JSON.stringify({
-        from: 'TagoBeats <plugins@robinbusse.dev>',
+        from: FROM,
         to: [email],
-        reply_to: 'plugins@robinbusse.dev',
+        reply_to: REPLY_TO,
         subject,
         text,
         html,
-        headers: {
-          'List-Unsubscribe': `<${unsubUrl}>, <mailto:plugins@robinbusse.dev?subject=unsubscribe>`,
-          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
-        },
+        headers: UNSUB_HEADERS(unsubUrl),
       }),
     })
 
@@ -279,6 +519,13 @@ module.exports = async function handler(req, res) {
       const data = await sendRes.json().catch(() => ({}))
       console.error('[lead] Resend send error', sendRes.status, data)
       return res.status(502).json({ error: 'Could not send the download mail' })
+    }
+
+    // 3. Day 3 and Day 7 follow-ups, TagoClip only. Day 0 above always goes
+    //    out because the person asked for the download; the guards live in
+    //    scheduleSequence.
+    if (productKey === 'tagoclip') {
+      await scheduleSequence(email, auth, unsubUrl, Date.now())
     }
 
     return res.status(200).json({ ok: true })

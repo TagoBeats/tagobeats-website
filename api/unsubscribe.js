@@ -66,11 +66,55 @@ async function markUnsubscribedResend(email) {
   return true
 }
 
+// Welcome-sequence mails (Day 3/7) are scheduled at Resend up front, so the
+// opt-out has to cancel them there. api/lead.js keeps their IDs in
+// tago:seq:<email>. Everything here is best effort: a failure is logged and
+// never changes the answer the person gets.
+async function cancelScheduledMails(email) {
+  const url = process.env.UPSTASH_REDIS_REST_URL
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN
+  const apiKey = process.env.RESEND_API_KEY
+  if (!url || !token) return
+  const key = `tago:seq:${email}`
+  try {
+    const call = async (commands) => {
+      const r = await fetch(`${url}/pipeline`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(commands),
+      })
+      if (!r.ok) throw new Error(`Upstash ${r.status}`)
+      return r.json()
+    }
+    const got = await call([['GET', key]])
+    const raw = got && got[0] && got[0].result
+    let ids = []
+    try { ids = (JSON.parse(raw) || {}).ids || [] } catch { /* missing or 'pending' */ }
+    if (apiKey) {
+      await Promise.all(ids.map(async (id) => {
+        try {
+          const r = await fetch(`${RESEND_API}/emails/${encodeURIComponent(id)}/cancel`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+          })
+          if (!r.ok) console.error('[unsubscribe] Resend cancel error', id, r.status, await r.text().catch(() => ''))
+        } catch (err) {
+          console.error('[unsubscribe] Resend cancel failed', id, err)
+        }
+      }))
+    }
+    await call([['DEL', key]])
+  } catch (err) {
+    console.error('[unsubscribe] could not cancel scheduled mails', err)
+  }
+}
+
 async function markUnsubscribed(email) {
   const [own, resend] = await Promise.all([
     markUnsubscribedOwnStore(email),
     markUnsubscribedResend(email),
   ])
+  await cancelScheduledMails(email)
   // Only report failure if the opt-out landed nowhere. One store being down
   // must not tell someone their unsubscribe did not work when it did.
   return own || resend

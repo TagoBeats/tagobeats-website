@@ -1,4 +1,4 @@
-const RESEND_API = 'https://api.resend.com'
+const { RESEND_API, TIMEOUT_MS, redis, cancelStored } = require('./_seq')
 
 // One-click + manual unsubscribe for the Tago plugins mailing list.
 //
@@ -17,25 +17,12 @@ const RESEND_API = 'https://api.resend.com'
 // tago:unsub from every send.
 
 async function markUnsubscribedOwnStore(email) {
-  const url = process.env.UPSTASH_REDIS_REST_URL
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN
-  if (!url || !token) {
-    console.log(`[unsubscribe] (no Upstash creds) ${email}`)
-    return true
-  }
   try {
-    const res = await fetch(`${url}/pipeline`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify([
-        ['SADD', 'tago:unsub', email],
-        ['HSET', 'tago:unsub_at', email, new Date().toISOString()],
-      ]),
-    })
-    if (!res.ok) {
-      console.error('[unsubscribe] Upstash error', res.status, await res.text().catch(() => ''))
-      return false
-    }
+    const out = await redis([
+      ['SADD', 'tago:unsub', email],
+      ['HSET', 'tago:unsub_at', email, new Date().toISOString()],
+    ])
+    if (!out) console.log(`[unsubscribe] (no Upstash creds) ${email}`)
     return true
   } catch (err) {
     console.error('[unsubscribe] Upstash request failed', err)
@@ -57,6 +44,7 @@ async function markUnsubscribedResend(email) {
     method: 'PATCH',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ unsubscribed: true }),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
   })
   if (!res.ok && res.status !== 404) {
     const data = await res.json().catch(() => ({}))
@@ -68,42 +56,12 @@ async function markUnsubscribedResend(email) {
 
 // Welcome-sequence mails (Day 3/7) are scheduled at Resend up front, so the
 // opt-out has to cancel them there. api/lead.js keeps their IDs in
-// tago:seq:<email>. Everything here is best effort: a failure is logged and
+// tago:seq:<email>; the cancel logic lives in api/_seq.js (failed IDs stay in
+// the key, 'pending' is left to lead.js). Best effort: a failure is logged and
 // never changes the answer the person gets.
 async function cancelScheduledMails(email) {
-  const url = process.env.UPSTASH_REDIS_REST_URL
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN
-  const apiKey = process.env.RESEND_API_KEY
-  if (!url || !token) return
-  const key = `tago:seq:${email}`
   try {
-    const call = async (commands) => {
-      const r = await fetch(`${url}/pipeline`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify(commands),
-      })
-      if (!r.ok) throw new Error(`Upstash ${r.status}`)
-      return r.json()
-    }
-    const got = await call([['GET', key]])
-    const raw = got && got[0] && got[0].result
-    let ids = []
-    try { ids = (JSON.parse(raw) || {}).ids || [] } catch { /* missing or 'pending' */ }
-    if (apiKey) {
-      await Promise.all(ids.map(async (id) => {
-        try {
-          const r = await fetch(`${RESEND_API}/emails/${encodeURIComponent(id)}/cancel`, {
-            method: 'POST',
-            headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-          })
-          if (!r.ok) console.error('[unsubscribe] Resend cancel error', id, r.status, await r.text().catch(() => ''))
-        } catch (err) {
-          console.error('[unsubscribe] Resend cancel failed', id, err)
-        }
-      }))
-    }
-    await call([['DEL', key]])
+    await cancelStored(email)
   } catch (err) {
     console.error('[unsubscribe] could not cancel scheduled mails', err)
   }
@@ -118,6 +76,12 @@ async function markUnsubscribed(email) {
   // Only report failure if the opt-out landed nowhere. One store being down
   // must not tell someone their unsubscribe did not work when it did.
   return own || resend
+}
+
+const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/
+
+function esc(t) {
+  return String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 }
 
 function page(body) {
@@ -135,11 +99,12 @@ function page(body) {
 
 module.exports = async function handler(req, res) {
   const email = String((req.query && req.query.e) || '').trim().toLowerCase()
-  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+  const valid = EMAIL_RE.test(email)
 
   // Gmail/Apple one-click: POST, no UI expected. Always 200 so the client
   // never reports the unsubscribe as failed.
   if (req.method === 'POST') {
+    res.setHeader('Cache-Control', 'no-store')
     if (valid) await markUnsubscribed(email).catch(() => {})
     return res.status(200).json({ ok: true })
   }
@@ -149,6 +114,7 @@ module.exports = async function handler(req, res) {
   }
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
+  res.setHeader('Cache-Control', 'no-store')
   if (!valid) {
     return res.status(400).send(page('<h1>Invalid link</h1><p>This unsubscribe link is malformed.</p>'))
   }
@@ -156,5 +122,5 @@ module.exports = async function handler(req, res) {
   if (!ok) {
     return res.status(502).send(page(`<h1>Something went wrong</h1><p>Couldn't unsubscribe right now. Reply to any mail and I'll remove you by hand. &mdash; Robin</p>`))
   }
-  return res.status(200).send(page(`<h1>You're unsubscribed</h1><p>${email} won't get any more Tago plugin mails. Changed your mind? Just grab a plugin again on <a href="https://tagobeats.com">tagobeats.com</a>.</p>`))
+  return res.status(200).send(page(`<h1>You're unsubscribed</h1><p>${esc(email)} won't get any more Tago plugin mails.</p>`))
 }

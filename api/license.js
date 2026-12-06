@@ -71,6 +71,8 @@ module.exports = async function handler(req, res) {
   const fingerprint = keyFingerprint(rawPublicKey(privateKey))
 
   if (req.method === 'GET') {
+    // Keeps the 5 minute CDN cache the vercel.json catch-all used to give /api.
+    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate, s-maxage=300')
     return res.status(200).json({
       ok: true,
       fingerprint,

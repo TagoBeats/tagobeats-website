@@ -151,6 +151,8 @@ async function storeContact(email) {
 
 module.exports = async function handler(req, res) {
   if (req.method === 'GET') {
+    // Keeps the 5 minute CDN cache the vercel.json catch-all used to give /api.
+    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate, s-maxage=300')
     // Preview is free, no gate: the page needs titles + URLs to let people
     // play loops before picking any, same as the audio already public on the
     // demo pages.

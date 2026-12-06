@@ -56,7 +56,7 @@
       ]
     },
     {
-      "source": "/((?!uploads_opt|fonts|js).*)",
+      "source": "/((?!api|uploads_opt|fonts|js).*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate, s-maxage=300" }
       ]

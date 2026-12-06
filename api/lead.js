@@ -289,7 +289,7 @@ function day7Email(unsubUrl) {
     '',
     `TRY TAGOCLIP PRO FREE: ${PRO_TRIAL_URL}`,
     '',
-    'If you want to keep it afterwards, it is $49 / \u20ac49 once (no subscription, 3 activations). Runs on macOS (AU, VST3, AAX) and Windows (VST3).',
+    'Runs on macOS (AU, VST3, AAX) and Windows (VST3).',
     '',
     'Questions about Free vs Pro? Just hit reply.',
     '',
@@ -315,7 +315,7 @@ function day7Email(unsubUrl) {
     ],
   })
   // The closing paragraphs come after the button, so append them to the card.
-  const tail = ['If you want to keep it afterwards, it is $49 / &euro;49 once (no subscription, 3 activations). Runs on macOS (AU, VST3, AAX) and Windows (VST3).', 'Questions about Free vs Pro? Just hit reply.']
+  const tail = ['Runs on macOS (AU, VST3, AAX) and Windows (VST3).', 'Questions about Free vs Pro? Just hit reply.']
   const tailHtml = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;color:#B5AFA4;">${tail.map((t) => `<div style="padding-bottom:16px;">${t}</div>`).join('')}</div>`
   return {
     subject: 'Want to try TagoClip Pro for a week?',

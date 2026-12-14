@@ -229,7 +229,7 @@ function day7Email(unsubUrl) {
     cta: { url: PRO_TRIAL_URL, label: 'TRY TAGOCLIP PRO FREE' },
     after: ['Runs on macOS (AU, VST3, AAX) and Windows (VST3).', 'Questions about Free vs Pro? Just hit reply.'],
   })
-  return { subject: 'Want to try TagoClip Pro for a week?', text, html }
+  return { subject: "Hope you're enjoying TagoClip", text, html }
 }
 
 const TAGOCLIP_URL = 'https://tagobeats.com/tagoclip?utm_source=welcome-seq&utm_medium=email&utm_campaign=pitch-day7-clip'

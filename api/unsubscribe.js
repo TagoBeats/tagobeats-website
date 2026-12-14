@@ -54,7 +54,7 @@ async function markUnsubscribedResend(email) {
   return true
 }
 
-// Welcome-sequence mails (Day 3/7) are scheduled at Resend up front, so the
+// The Day 7 follow-up mails are scheduled at Resend up front, so the
 // opt-out has to cancel them there. api/lead.js keeps their IDs in
 // tago:seq:<email>; the cancel logic lives in api/_seq.js (failed IDs stay in
 // the key, 'pending' is left to lead.js). Best effort: a failure is logged and

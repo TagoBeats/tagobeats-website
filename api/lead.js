@@ -1,10 +1,12 @@
-const { RESEND_API, SEQ_TTL, redis, resendFetch, cancelIds, wrapHtml } = require('./_seq')
+const { RESEND_API, SEQ_TTL, redis, resendFetch, cancelIds, cancelStored, wrapHtml } = require('./_seq')
 
 // Same persona as api/trial.js: personal sender, replies land in the inbox.
 const FROM = 'Robin from TagoBeats <plugins@robinbusse.dev>'
 const REPLY_TO = 'info@tagobeats.com'
 const DAY = 86400000
-const SENT_SET = 'tago:seq:tagoclip:sent'
+// One repeat guard per sequence: tago:seq:tagoclip:sent, tago:seq:tagopitch:sent
+const sentSetFor = (productKey) => `tago:seq:${productKey}:sent`
+const CLIP_SET = 'tago:contacts:tagoclip'
 const TRIAL_SET = 'tago:contacts:tagoclip-pro-trial'
 
 // One entry per plugin; the page posts its key as `source`.
@@ -166,7 +168,9 @@ function downloadEmail(product, unsubUrl) {
 }
 
 // ---------------------------------------------------------------------------
-// Welcome sequence (TagoClip only): Day 3 tip, Day 7 Pro trial invite.
+// One follow-up mail a week after the download (merged 14.12.2026, no Day 3):
+// TagoClip gets the Oversampling tip plus the Pro trial invite, TagoPitch gets
+// a short pointer to the free TagoClip.
 // Scheduled up front via Resend scheduled_at, the same pattern as api/trial.js.
 // The Resend IDs are kept in Upstash (tago:seq:<email>, JSON, 10 day TTL) so
 // api/unsubscribe.js and api/trial.js can cancel them. Shared helpers: api/_seq.js.
@@ -178,51 +182,15 @@ const UNSUB_HEADERS = (unsubUrl) => ({
 
 const PRO_TRIAL_URL = 'https://tagobeats.com/tagoclip-pro?utm_source=welcome-seq&utm_medium=email&utm_campaign=day7-trial'
 
-function day3Email(unsubUrl) {
-  const text = [
-    'Hey, Robin here.',
-    '',
-    'One thing in TagoClip that is easy to miss: Oversampling loads set to Off on purpose.',
-    '',
-    'When I measured the Fruity Soft Clipper, I wanted the default to be a 1:1 match. The original has no oversampling, so when you push it hard, it aliases. On a dark 808 by itself you barely notice it, sometimes it even feels raw in a good way.',
-    '',
-    'On a full drum bus or bright hats and snares, that aliasing turns harsh pretty fast. Try this next time you put TagoClip on drums:',
-    '',
-    '1. Push Drive until the GR readout in the top left of the scope starts taking off a few dB on the peaks.',
-    '2. Click DELTA. Now you only hear what gets clipped away. If it is mostly sharp transient ticks, you are in a good spot. If the whole snare body or kick thump is sitting in there, back Drive off a bit.',
-    '3. Click Oversampling to 4x or 8x and toggle back to Off while listening to the top end. Same curve, noticeably cleaner highs.',
-    '',
-    'Leave it Off whenever you want the exact FL grit, flip it on when the top end gets brittle.',
-    '',
-    'How has TagoClip been running in your DAW so far? Just hit reply if anything feels off.',
-    '',
-    'Robin (TagoBeats)',
-    'https://tagobeats.com',
-    '',
-    `Unsubscribe: ${unsubUrl}`,
-  ].join('\n')
-  const n = (i) => `<span style="color:#ECE7DE;">${i}.</span>`
-  const html = wrapHtml([
-    'Hey, Robin here.',
-    'One thing in TagoClip that is easy to miss: Oversampling loads set to Off on purpose.',
-    'When I measured the Fruity Soft Clipper, I wanted the default to be a 1:1 match. The original has no oversampling, so when you push it hard, it aliases. On a dark 808 by itself you barely notice it, sometimes it even feels raw in a good way.',
-    'On a full drum bus or bright hats and snares, that aliasing turns harsh pretty fast. Try this next time you put TagoClip on drums:',
-    `${n(1)} Push Drive until the GR readout in the top left of the scope starts taking off a few dB on the peaks.`,
-    `${n(2)} Click DELTA. Now you only hear what gets clipped away. If it is mostly sharp transient ticks, you are in a good spot. If the whole snare body or kick thump is sitting in there, back Drive off a bit.`,
-    `${n(3)} Click Oversampling to 4x or 8x and toggle back to Off while listening to the top end. Same curve, noticeably cleaner highs.`,
-    'Leave it Off whenever you want the exact FL grit, flip it on when the top end gets brittle.',
-    'How has TagoClip been running in your DAW so far? Just hit reply if anything feels off.',
-  ], unsubUrl, { preheader: 'Default is Off on purpose. Here is when to flip it to 4x or 8x, and how to check with DELTA.' })
-  return { subject: 'Why Oversampling starts off in TagoClip', text, html }
-}
-
 function day7Email(unsubUrl) {
   const text = [
     'Hey, Robin here.',
     '',
     'You grabbed TagoClip about a week ago. Quick note up front: TagoClip itself stays free, nothing changes there.',
     '',
-    'If you have been using it on drums or a master bus and ever wished you could actually see what it is cutting, I built TagoClip Pro for that. It runs the same FL curve on a newer engine, with four additions Free does not have:',
+    'One thing that is easy to miss: Oversampling is Off by default on purpose, because that is what matches the Fruity Soft Clipper 1:1. On a full drum bus or bright hats it can get harsh though. Try this: push Drive until it clips a few dB, hit DELTA to hear only what gets clipped away, then switch Oversampling to 4x or 8x and listen to the top end. Same curve, cleaner highs.',
+    '',
+    'If you like how that sounds and ever wished you could see what it is cutting, I built TagoClip Pro for that. It runs the same FL curve on a newer engine, with four additions Free does not have:',
     '',
     'Live waveform. Shows your signal in real time and marks every clipped peak in red, so you see what gets shaved off instead of guessing from a transfer curve.',
     '',
@@ -249,7 +217,8 @@ function day7Email(unsubUrl) {
   const html = wrapHtml([
     'Hey, Robin here.',
     'You grabbed TagoClip about a week ago. Quick note up front: TagoClip itself stays free, nothing changes there.',
-    'If you have been using it on drums or a master bus and ever wished you could actually see what it is cutting, I built TagoClip Pro for that. It runs the same FL curve on a newer engine, with four additions Free does not have:',
+    'One thing that is easy to miss: Oversampling is Off by default on purpose, because that is what matches the Fruity Soft Clipper 1:1. On a full drum bus or bright hats it can get harsh though. Try this: push Drive until it clips a few dB, hit DELTA to hear only what gets clipped away, then switch Oversampling to 4x or 8x and listen to the top end. Same curve, cleaner highs.',
+    'If you like how that sounds and ever wished you could see what it is cutting, I built TagoClip Pro for that. It runs the same FL curve on a newer engine, with four additions Free does not have:',
     `${b('Live waveform.')} Shows your signal in real time and marks every clipped peak in red, so you see what gets shaved off instead of guessing from a transfer curve.`,
     `${b('ADAA up to 4x.')} Anti-aliased clipping that measures cleaner than the 8x oversampling in TagoClip Free, at about half the processing load.`,
     `${b('True peak ceiling.')} Sits as the very last stage after mix and output, so nothing slips past it.`,
@@ -263,29 +232,67 @@ function day7Email(unsubUrl) {
   return { subject: 'Want to try TagoClip Pro for a week?', text, html }
 }
 
-// Schedules Day 3 and Day 7 and stores the Resend IDs. Never throws: the
+const TAGOCLIP_URL = 'https://tagobeats.com/tagoclip?utm_source=welcome-seq&utm_medium=email&utm_campaign=pitch-day7-clip'
+
+// TagoPitch downloaders, one week later: a short pointer to the free TagoClip.
+function pitchCrossEmail(unsubUrl) {
+  const text = [
+    'Hey, Robin here.',
+    '',
+    'You grabbed TagoPitch about a week ago, I hope you are having fun with it. If anything feels off, just hit reply.',
+    '',
+    'I also made a free clipper called TagoClip. I measured the Fruity Soft Clipper and set the default to match it 1:1, plus a DELTA button so you can hear exactly what gets clipped away. It is free too, if you want to check it out :)',
+    '',
+    `GET TAGOCLIP FREE: ${TAGOCLIP_URL}`,
+    '',
+    'Robin (TagoBeats)',
+    'https://tagobeats.com',
+    '',
+    `Unsubscribe: ${unsubUrl}`,
+  ].join('\n')
+  const html = wrapHtml([
+    'Hey, Robin here.',
+    'You grabbed TagoPitch about a week ago, I hope you are having fun with it. If anything feels off, just hit reply.',
+    'I also made a free clipper called TagoClip. I measured the Fruity Soft Clipper and set the default to match it 1:1, plus a DELTA button so you can hear exactly what gets clipped away. It is free too, if you want to check it out :)',
+  ], unsubUrl, {
+    preheader: 'Same maker, also free: a clipper that matches the Fruity Soft Clipper, with a DELTA button.',
+    cta: { url: TAGOCLIP_URL, label: 'GET TAGOCLIP FREE' },
+  })
+  return { subject: 'Have you tried TagoClip yet?', text, html }
+}
+
+// Schedules the Day 7 mail and stores the Resend IDs. Never throws: the
 // download mail has already gone out. Guards come from readGuards().
 //   - unsubscribed or trial contact: no sequence at all
-//   - SADD tago:seq:tagoclip:sent is the permanent repeat guard (1 = first time)
+//   - TagoPitch only: someone who already has TagoClip gets no pointer to it
+//   - SADD tago:seq:<product>:sent is the permanent repeat guard (1 = first time)
 //   - tago:seq:<email> holds 'pending' while scheduling, then the cancellable IDs
 //   - after scheduling the opt-out and trial lists are checked again, and the
 //     fresh IDs are cancelled right away if someone got there first
-async function scheduleSequence(email, auth, apiKey, unsubUrl, now, guards) {
+async function scheduleSequence(email, productKey, auth, apiKey, unsubUrl, now, guards) {
   const key = `tago:seq:${email}`
+  const sentSet = sentSetFor(productKey)
   let claimed = false
   try {
     // No Upstash (or a failed guard read) means no place to keep the IDs, so
     // nothing could be cancelled later. Better no sequence than one we cannot stop.
     if (!guards.ok || guards.unsub || guards.trial) return
+    if (productKey === 'tagopitch' && guards.hasClip) return
+    // Someone who downloads TagoClip after TagoPitch no longer needs the pointer
+    // to TagoClip. It sits under the same key, so cancel it before claiming.
+    if (productKey === 'tagoclip') {
+      const seen = await redis([['SISMEMBER', sentSet, email]])
+      if (seen && seen[0].result !== 1) await cancelStored(email) // a repeat TagoClip download keeps its own Day 7
+    }
 
     const claim = await redis([
-      ['SADD', SENT_SET, email],
+      ['SADD', sentSet, email],
       ['SET', key, 'pending', 'EX', SEQ_TTL, 'NX'],
     ])
     if (!claim || claim[0].result !== 1) return // repeat download: never a second sequence
     claimed = true
 
-    const mails = [{ day: 3, ...day3Email(unsubUrl) }, { day: 7, ...day7Email(unsubUrl) }]
+    const mails = [{ day: 7, ...(productKey === 'tagoclip' ? day7Email(unsubUrl) : pitchCrossEmail(unsubUrl)) }]
     const ids = []
     const byDay = {}
     await Promise.all(mails.map(async (m) => {
@@ -314,7 +321,7 @@ async function scheduleSequence(email, auth, apiKey, unsubUrl, now, guards) {
 
     if (!ids.length) {
       // Nothing got scheduled: release the guard so a later download can retry.
-      await redis([['SREM', SENT_SET, email], ['DEL', key]])
+      await redis([['SREM', sentSet, email], ['DEL', key]])
       claimed = false
       return
     }
@@ -348,7 +355,7 @@ async function scheduleSequence(email, auth, apiKey, unsubUrl, now, guards) {
   } catch (err) {
     console.error('[lead] sequence scheduling failed', err)
     // Claimed but nothing scheduled and nothing stored: let a later download retry.
-    if (claimed) await redis([['SREM', SENT_SET, email], ['DEL', key]]).catch(() => {})
+    if (claimed) await redis([['SREM', sentSet, email], ['DEL', key]]).catch(() => {})
   }
 }
 
@@ -360,12 +367,13 @@ async function readGuards(email) {
     const out = await redis([
       ['SISMEMBER', 'tago:unsub', email],
       ['SISMEMBER', TRIAL_SET, email],
+      ['SISMEMBER', CLIP_SET, email],
     ])
-    if (!out) return { ok: false, failed: false, unsub: false, trial: false } // no Upstash creds
-    return { ok: true, failed: false, unsub: out[0].result === 1, trial: out[1].result === 1 }
+    if (!out) return { ok: false, failed: false, unsub: false, trial: false, hasClip: false } // no Upstash creds
+    return { ok: true, failed: false, unsub: out[0].result === 1, trial: out[1].result === 1, hasClip: out[2].result === 1 }
   } catch (err) {
     console.error('[lead] guard read failed', err)
-    return { ok: false, failed: true, unsub: false, trial: false }
+    return { ok: false, failed: true, unsub: false, trial: false, hasClip: false }
   }
 }
 
@@ -384,8 +392,8 @@ async function readGuards(email) {
 //   tago:last_seen           HASH  email -> ISO timestamp of latest download
 //   tago:unsub               SET   opt-outs, written by api/unsubscribe.js
 //   tago:consent:v2          SET   addresses that signed up under the Gate-Text v2 wording
-//   tago:seq:<email>         STRING JSON {ids, day3, day7} of cancellable Day 3/7 mails, TTL 10 days
-//   tago:seq:tagoclip:sent   SET    permanent repeat guard for the Day 3/7 sequence
+//   tago:seq:<email>         STRING JSON {ids, day7} of the cancellable Day 7 mail, TTL 10 days
+//   tago:seq:<product>:sent  SET    permanent repeat guard for the Day 7 mail (tagoclip, tagopitch)
 // holdConsent: the address is on tago:unsub (or that could not be checked), so a
 // re-download must not record consent v2 and thereby revive the opt-out.
 async function storeContact(email, productKey, holdConsent) {
@@ -508,11 +516,11 @@ module.exports = async function handler(req, res) {
       return res.status(502).json({ error: 'Could not send the download mail' })
     }
 
-    // 3. Day 3 and Day 7 follow-ups, TagoClip only. Day 0 above always goes
-    //    out because the person asked for the download; the guards live in
-    //    scheduleSequence.
-    if (productKey === 'tagoclip') {
-      await scheduleSequence(email, auth, apiKey, unsubUrl, Date.now(), guards)
+    // 3. One follow-up a week later (TagoClip: tip plus Pro trial, TagoPitch:
+    //    pointer to TagoClip). Day 0 above always goes out because the person
+    //    asked for the download; the guards live in scheduleSequence.
+    if (productKey === 'tagoclip' || productKey === 'tagopitch') {
+      await scheduleSequence(email, productKey, auth, apiKey, unsubUrl, Date.now(), guards)
     }
 
     return res.status(200).json({ ok: true })

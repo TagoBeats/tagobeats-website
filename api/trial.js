@@ -158,7 +158,7 @@ module.exports = async function handler(req, res) {
     console.error('[trial] Upstash failed', err)
   }
 
-  // A pending TagoClip welcome sequence (Day 3/7 from api/lead.js) must not
+  // A pending follow-up mail (Day 7 from api/lead.js) must not
   // run next to the trial mails. Best effort, never breaks the trial answer.
   // lead.js re-checks the trial segment after scheduling, which covers the
   // case where its IDs are not stored yet.

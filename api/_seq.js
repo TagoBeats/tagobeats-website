@@ -1,12 +1,12 @@
-// Shared helpers for the TagoClip welcome sequence (api/lead.js schedules,
+// Shared helpers for the one-week follow-up mail, TagoClip and TagoPitch (api/lead.js schedules,
 // api/unsubscribe.js and api/trial.js cancel). The leading underscore keeps
 // Vercel from exposing this file as a route, same as api/_license.js.
 //
 // Upstash layout used here:
-//   tago:seq:<email>         STRING JSON {ids, day3, day7, at} of cancellable
+//   tago:seq:<email>         STRING JSON {ids, day7, at} of the cancellable
 //                            scheduled Resend mails (TTL 10 days), or the
 //                            placeholder 'pending' while lead.js is scheduling
-//   tago:seq:tagoclip:sent   SET    permanent repeat guard, one entry per address
+//   tago:seq:<product>:sent  SET    permanent repeat guard, one entry per address
 
 const RESEND_API = 'https://api.resend.com'
 const TIMEOUT_MS = 4000
@@ -92,7 +92,7 @@ async function cancelStored(email) {
   }
 }
 
-// Mail shell shared by the trial mails and the Day 3/7 welcome mails.
+// Mail shell shared by the trial mails and the Day 7 follow-up mails.
 // Gmail iOS dark mode inverts text and border colours but leaves gradient
 // backgrounds alone. So every background and the card frame is a gradient,
 // never a plain colour or a border, and every text block sits in g(), two

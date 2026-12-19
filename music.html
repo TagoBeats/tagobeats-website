@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>TagoBeats Beat Catalog | Stream, Preview & License Beats</title>
+<script>document.documentElement.classList.add('js');</script>
+<title>TagoBeats Beat Catalog | Stream, Preview &amp; License Beats</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Browse and license the full TagoBeats beat catalog: original hip-hop, trap and cinematic instrumentals. Stream, preview and buy directly via BeatStars.">
@@ -59,163 +60,601 @@
 }
 </script>
 <style>
-/* latin */
-@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("fonts/archivo-3babba83.woff2") format('woff2');
+/* First-paint ground: warm obsidian ink, zero white flash. */
+html, body { background: #12100E; color: #ECE7DE; }
+
+@font-face { font-family:'Archivo'; font-style:normal; font-weight:300; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
+@font-face { font-family:'Archivo'; font-style:normal; font-weight:400; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
+@font-face { font-family:'Archivo'; font-style:normal; font-weight:600; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
+@font-face { font-family:'Archivo'; font-style:normal; font-weight:700; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
+@font-face { font-family:'Archivo'; font-style:normal; font-weight:800; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
+@font-face { font-family:'Martian Mono'; font-style:normal; font-weight:100 800; font-display:swap; src:url("fonts/martian-mono-var.woff2") format('woff2'); }
+
+:root {
+  --acc: #00FDDC;
+  --acc-rgb: 0, 253, 220;
+  --bg: #12100E;
+  --deep: #0A0908;
+  --surface: #1A1815;
+  --hi: #F2EEE6;
+  --text: #ECE7DE;
+  --dim: rgba(236, 231, 222, 0.64);
+  --faint: rgba(236, 231, 222, 0.42);
+  --hair: rgba(236, 231, 222, 0.11);
+  --mono: 'Martian Mono', ui-monospace, monospace;
+  --sans: 'Archivo', sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --pad-x: clamp(20px, 5.5vw, 108px);
 }
-@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/archivo-3babba83.woff2") format('woff2');
+
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
-@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("fonts/archivo-3babba83.woff2") format('woff2');
+::selection { background: var(--acc); color: var(--deep); }
+:focus-visible { outline: 2px solid var(--acc) !important; outline-offset: 3px; }
+
+@keyframes tb-fog {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, -3%, 0) scale(1.08); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
 }
-@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("fonts/archivo-3babba83.woff2") format('woff2');
+.tb-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
-@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
+.tb-bg-fog {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+.tb-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- Top Navigation ---------- */
+.tb-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(18px, 2.4vw, 28px) var(--pad-x);
+  background: linear-gradient(180deg, rgba(18, 16, 14, 0.97) 0%, rgba(18, 16, 14, 0.82) 58%, transparent 100%);
+}
+.tb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--hi);
+}
+.tb-brand svg { width: 22px; height: 22px; display: block; flex: none; }
+.tb-brand span { font-weight: 800; font-size: 14px; letter-spacing: 0.16em; }
+.tb-nav-links { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); }
+.tb-nav-links a {
+  text-decoration: none;
+  color: rgba(236, 231, 222, 0.72);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+.tb-nav-links a:hover { color: var(--hi); }
+.tb-nav-links a.tb-nav-cta {
+  color: var(--deep);
+  background: var(--acc);
+  font-family: var(--sans);
   font-weight: 800;
-  font-display: swap;
-  src: url("fonts/archivo-3babba83.woff2") format('woff2');
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  padding: 9px 18px;
+  border-radius: 999px;
+  transition: transform 0.2s var(--ease-out);
 }
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
+.tb-nav-links a.tb-nav-cta:hover { color: var(--deep); transform: translateY(-1px); }
+.tb-menu-btn {
+  display: none;
+  background: none;
+  border: 1px solid var(--hair);
+  color: var(--hi);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* Mobile Drawer */
+.tb-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(12, 11, 9, 0.98);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px var(--pad-x);
+  gap: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.tb-drawer.is-open { opacity: 1; pointer-events: auto; }
+.tb-drawer__close {
+  position: absolute;
+  top: 20px;
+  right: var(--pad-x);
+  background: none;
+  border: 1px solid var(--hair);
+  color: var(--hi);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.tb-drawer a {
+  text-decoration: none;
+  color: var(--hi);
+  font-size: clamp(28px, 8vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.tb-drawer a:hover { color: var(--acc); }
+
+/* ---------- Page Container & Shared Chrome ---------- */
+.tb-wrap {
+  position: relative;
+  z-index: 3;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: clamp(104px, 13vh, 144px) var(--pad-x) 0;
+}
+.tb-eyebrow {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11px;
   font-weight: 400;
-  font-display: swap;
-  src: url("fonts/archivo-4bbe479d.woff2") format('woff2');
+  letter-spacing: 0.22em;
+  color: var(--acc);
+  text-transform: uppercase;
 }
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
+.tb-header {
+  margin-bottom: clamp(26px, 3.6vh, 38px);
+}
+.tb-header h1 {
+  margin: 12px 0 12px;
+  font-size: clamp(36px, 5.4vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+  color: var(--hi);
+}
+.tb-header h1 span { color: var(--acc); }
+.tb-header p {
+  margin: 0;
+  max-width: 600px;
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--dim);
+}
+
+.tb-player-frame {
+  border: 1px solid var(--hair);
+  border-radius: 24px;
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 36px 90px -36px rgba(0, 0, 0, 0.92);
+}
+.tb-player-frame iframe {
+  display: block;
+  width: 100%;
+  border: none;
+  background: var(--surface);
+}
+
+.tb-sec {
+  margin-top: clamp(56px, 8vh, 92px);
+}
+.tb-sec-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: clamp(22px, 3.4vh, 32px);
+}
+.tb-sec-head-row h2 {
+  margin: 10px 0 0;
+  font-size: clamp(28px, 3.8vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+  color: var(--hi);
+}
+.tb-sec-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+.tb-lede {
+  margin: 0 0 28px;
+  max-width: 640px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--dim);
+}
+
+.tb-tracks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 36px;
+  border-top: 1px solid var(--hair);
+}
+.tb-tracks li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.tb-tracks a {
+  text-decoration: none;
+  color: var(--hi);
+  font-size: 16px;
   font-weight: 700;
-  font-display: swap;
-  src: url("fonts/archivo-83c0c00d.woff2") format('woff2');
+  transition: color 0.2s ease;
+}
+.tb-tracks a:hover { color: var(--acc); }
+.tb-tracks span {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+  white-space: nowrap;
 }
 
-@keyframes tb-fog { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(4%,-3%,0) scale(1.08); } 100% { transform: translate3d(0,0,0) scale(1); } }
+.tb-license-card {
+  margin-top: clamp(44px, 6vh, 68px);
+  padding: clamp(24px, 3.4vw, 36px);
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(30, 27, 23, 0.86), rgba(20, 18, 16, 0.94));
+  border: 1px solid var(--hair);
+}
+.tb-license-card h2 {
+  margin: 10px 0 12px;
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--hi);
+}
+.tb-license-card p {
+  margin: 0;
+  max-width: 680px;
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--dim);
+}
+.tb-license-card a {
+  color: var(--acc);
+  text-decoration: none;
+  font-weight: 600;
+}
+.tb-license-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-::selection { background:#00FDDC; color:#0A0908; }
-body { margin: 0; background:#12100E; color:#ECE7DE; font-family:'Archivo',sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+.tb-also {
+  margin-top: clamp(24px, 3.6vh, 36px);
+  padding: clamp(24px, 3.2vw, 34px);
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(30, 27, 23, 0.86), rgba(18, 16, 14, 0.94));
+  border: 1px solid var(--hair);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+}
+.tb-also__copy h2 {
+  margin: 8px 0 8px;
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--hi);
+}
+.tb-also__copy p {
+  margin: 0;
+  max-width: 520px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+.tb-also__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: var(--sans);
+  color: var(--deep);
+  background: var(--acc);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  padding: 14px 22px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: transform 0.22s var(--ease-out);
+  box-shadow: 0 18px 42px -18px rgba(var(--acc-rgb), 0.5);
+}
+.tb-btn:hover { transform: translateY(-2px); }
+.tb-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--hi);
+  background: rgba(10, 9, 8, 0.5);
+  border: 1px solid rgba(236, 231, 222, 0.2);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  padding: 13px 18px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.tb-btn-ghost:hover { border-color: var(--acc); color: var(--acc); }
 
-.tb-cta { position: relative; overflow: hidden; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; box-shadow: 0 22px 50px -20px rgba(0,253,220,0.55), 0 10px 26px -12px rgba(0,0,0,0.55); }
-.tb-cta::before { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,.6), transparent); transform: skewX(-20deg); transition: left .65s ease; pointer-events: none; }
-.tb-cta:hover { transform: translateY(-3px) scale(1.03); }
-.tb-cta:hover::before { left: 130%; }
+/* ---------- Subtle Footer ---------- */
+.tb-footer {
+  position: relative;
+  z-index: 3;
+  max-width: 1220px;
+  margin: clamp(64px, 9vh, 108px) auto 0;
+  padding: 28px var(--pad-x) 52px;
+  border-top: 1px solid var(--hair);
+}
+.tb-footer__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.tb-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+.tb-footer__brand svg { width: 16px; height: 16px; display: block; flex: none; }
+.tb-footer-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+}
+.tb-footer-links a { color: var(--dim); text-decoration: none; transition: color 0.2s ease; }
+.tb-footer-links a:hover { color: var(--acc); }
+.tb-footer__legal {
+  margin: 18px 0 0;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: rgba(236, 231, 222, 0.28);
+}
 
-.tb-player-frame { border: 1px solid rgba(236,231,222,0.12); border-radius: 10px; background: #1A1815; overflow: hidden; box-shadow: 0 30px 70px -30px rgba(0,0,0,0.7); }
-.tb-player-frame iframe { display: block; width: 100%; border: none; background: #1A1815; }
-
-.tb-menu-btn { display:flex; align-items:center; gap:12px; background:none; border:none; color:#ECE7DE; cursor:pointer; font-family:inherit; padding:8px 0; }
-
-@media (max-width: 640px) {
-  .tb-hide-mobile { display:none !important; }
+@media (max-width: 767px) {
+  .tb-nav-links { display: none; }
+  .tb-menu-btn { display: inline-flex; }
+  .tb-tracks { grid-template-columns: 1fr; }
+  .tb-footer { padding-bottom: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tb-bg-fog, .tb-btn, .tb-btn-ghost { animation: none !important; transition: none !important; }
 }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
-<style>
-/* a11y: visible keyboard focus everywhere (WCAG 2.4.7). !important beats inline outline:none on inputs. */
-:focus-visible { outline: 2px solid #00FDDC !important; outline-offset: 3px; }
-/* a11y: honor the OS "reduce motion" setting. No animation here uses fill-mode, so none restores the static look. */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  html { scroll-behavior: auto !important; }
-}
-</style>
 </head>
 <body>
 
-<div style="position:relative;">
+<div class="tb-bg" aria-hidden="true">
+  <div class="tb-bg-fog" style="width:78vw; height:78vw; left:-18%; top:-16%; background:radial-gradient(circle at 50% 50%, rgba(0,253,220,0.08) 0%, rgba(0,253,220,0.045) 22%, rgba(0,253,220,0.02) 42%, transparent 62%); animation:tb-fog 34s ease-in-out infinite;"></div>
+  <div class="tb-bg-fog" style="width:68vw; height:68vw; right:-18%; top:42%; background:radial-gradient(circle at 50% 50%, rgba(0,210,196,0.07) 0%, rgba(0,210,196,0.04) 22%, rgba(0,210,196,0.018) 42%, transparent 62%); animation:tb-fog 41s ease-in-out infinite reverse;"></div>
+</div>
+<div class="tb-grain" aria-hidden="true"></div>
 
-  <div style="position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;">
-    <div style="position:absolute; width:82vw; height:82vw; left:-16%; top:-14%; background:radial-gradient(circle at 50% 50%, rgba(0,253,220,0.075) 0%, rgba(0,253,220,0.05) 22%, rgba(0,253,220,0.025) 42%, transparent 62%); animation:tb-fog 34s ease-in-out infinite; will-change:transform;"></div>
-    <div style="position:absolute; width:72vw; height:72vw; right:-18%; top:38%; background:radial-gradient(circle at 50% 50%, rgba(0,210,196,0.06) 0%, rgba(0,210,196,0.04) 22%, rgba(0,210,196,0.02) 42%, transparent 62%); animation:tb-fog 41s ease-in-out infinite reverse; will-change:transform;"></div>
-    <div style="position:absolute; width:66vw; height:66vw; left:8%; bottom:-22%; background:radial-gradient(circle at 50% 50%, rgba(0,253,220,0.05) 0%, rgba(0,253,220,0.035) 22%, rgba(0,253,220,0.018) 42%, transparent 62%); animation:tb-fog 27s ease-in-out infinite reverse; will-change:transform;"></div>
+<!-- Top Navigation -->
+<nav class="tb-nav" aria-label="Main navigation">
+  <a href="/" class="tb-brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="6" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.75"/>
+      <rect x="25" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="1"/>
+      <rect x="44" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.75"/>
+      <rect x="6" y="25" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+      <rect x="25" y="25" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.88"/>
+      <rect x="44" y="25" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+      <rect x="6" y="44" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+      <rect x="25" y="44" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.7"/>
+      <rect x="44" y="44" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+    </svg>
+    <span>TAGOBEATS</span>
+  </a>
+
+  <div class="tb-nav-links">
+    <a href="/">HOME</a>
+    <a href="/tagoclip">TAGOCLIP FREE</a>
+    <a href="/tagopitch">TAGOPITCH</a>
+    <a href="/loops">LOOPS</a>
+    <a href="/tagoclip-pro?utm_source=music-page&amp;utm_medium=site&amp;utm_campaign=nav" class="tb-nav-cta">TAGOCLIP PRO</a>
   </div>
 
-  <nav style="position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:clamp(20px,3vw,34px) clamp(24px,6vw,120px); background:linear-gradient(180deg, rgba(18,16,14,0.9), transparent);">
-    <a href="/" style="display:flex; align-items:center; gap:11px; text-decoration:none; color:#ECE7DE;">
-      <span style="width:8px; height:8px; border-radius:50%; background:#00FDDC; display:block;"></span>
-      <span style="font-weight:700; font-size:15px; letter-spacing:0.18em;">TAGOBEATS</span>
-    </a>
-    <div style="display:flex; align-items:center; gap:clamp(18px,3vw,40px);">
-      <a href="/#tb-about" class="tb-hide-mobile" style="text-decoration:none; color:rgba(236,231,222,0.7); font-size:13px; letter-spacing:0.14em; font-weight:600;">ABOUT</a>
-      <a href="/#tb-contact" class="tb-hide-mobile" style="text-decoration:none; color:rgba(236,231,222,0.7); font-size:13px; letter-spacing:0.14em; font-weight:600;">CONTACT</a>
-      <a href="/" class="tb-menu-btn">
-        <span style="font-size:13px; letter-spacing:0.18em; font-weight:600;">HOME</span>
-      </a>
+  <button type="button" id="tb-menu-btn" class="tb-menu-btn" aria-expanded="false" aria-controls="tb-drawer">MENU</button>
+</nav>
+
+<!-- Mobile Drawer -->
+<div id="tb-drawer" class="tb-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <button type="button" id="tb-drawer-close" class="tb-drawer__close">CLOSE</button>
+  <a href="/">Home</a>
+  <a href="/tagoclip">TagoClip Free</a>
+  <a href="/tagopitch">TagoPitch</a>
+  <a href="/loops">Loops</a>
+  <a href="/tagoclip-pro?utm_source=music-page&amp;utm_medium=site&amp;utm_campaign=nav">TagoClip Pro</a>
+</div>
+
+<main class="tb-wrap">
+  <header class="tb-header">
+    <p class="tb-eyebrow">TB Catalog · Full Store</p>
+    <h1>Beats &amp; <span>Instrumentals.</span></h1>
+    <p>Original hip-hop, trap and cinematic instrumentals produced and mixed by Robin Busse in Leipzig. Stream below and license directly on BeatStars.</p>
+  </header>
+
+  <div class="tb-player-frame">
+    <iframe
+      src="https://player.beatstars.com/?storeId=152587"
+      width="100%"
+      height="800"
+      loading="lazy"
+      title="TagoBeats BeatStars Player"
+      allow="autoplay; encrypted-media"
+    ></iframe>
+  </div>
+
+  <section class="tb-sec" aria-label="Beat catalog overview">
+    <div class="tb-sec-head-row">
+      <div>
+        <p class="tb-eyebrow">Sound Selection</p>
+        <h2>Ten highlights from the store.</h2>
+      </div>
+      <span class="tb-sec-meta">UNTAGGED WAV · TRACKOUTS · EXCLUSIVES</span>
     </div>
-  </nav>
 
-  <main style="position:relative; z-index:1; padding:clamp(100px,14vh,150px) clamp(20px,6vw,120px) clamp(40px,7vh,80px); min-height:100vh; display:flex; flex-direction:column; justify-content:center;">
+    <p class="tb-lede">
+      A hand-picked selection from the TagoBeats catalog. Every beat can be previewed in the player above and licensed instantly on BeatStars, from streaming-ready lease licenses to exclusive rights with full trackouts.
+    </p>
 
-    <h1 style="margin:0 0 clamp(16px,2.5vh,26px); text-align:center; font-family:'Space Mono',monospace; font-size:12px; font-weight:400; letter-spacing:0.3em; color:#00FDDC; text-transform:uppercase;">TB Catalog · Full Store</h1>
+    <ul class="tb-tracks">
+      <li><a href="https://www.beatstars.com/tagobeats">Die Inside</a><span>140 BPM · D#m</span></li>
+      <li><a href="https://www.beatstars.com/tagobeats">Outro</a><span>130 BPM · Dm</span></li>
+      <li><a href="https://www.beatstars.com/tagobeats">WWST</a><span>155 BPM · Cm</span></li>
+      <li><a href="https://www.beatstars.com/tagobeats">Senior Pluto</a><span>145 BPM · Gm</span></li>
+      <li><a href="https://www.beatstars.com/tagobeats">Clam</a><span>140 BPM · Gm</span></li>
+      <li><a href="https://www.beatstars.com/tagobeats">Blessing</a><span>160 BPM · Am</span></li>
+      <li><a href="https://www.beatstars.com/tagobeats">Inu Yasha</a><span>149 BPM · Gm</span></li>
+      <li><a href="https://www.beatstars.com/tagobeats">Spider</a><span>160 BPM · Fm</span></li>
+      <li><a href="https://www.beatstars.com/tagobeats">Ambition</a><span>150 BPM · Fm</span></li>
+      <li><a href="https://www.beatstars.com/tagobeats">High Tech</a><span>94 BPM · Am</span></li>
+    </ul>
 
-    <div class="tb-player-frame" style="width:100%; max-width:1100px; margin:0 auto;">
-      <iframe
-        src="https://player.beatstars.com/?storeId=152587"
-        width="100%"
-        height="800"
-        loading="lazy"
-        title="TagoBeats BeatStars Player"
-        allow="autoplay; encrypted-media"
-      ></iframe>
+    <div class="tb-license-card">
+      <p class="tb-eyebrow">How licensing works</p>
+      <h2>Simple, instant delivery.</h2>
+      <p>
+        Licensing a TagoBeats instrumental takes a few minutes: pick a beat in the player, choose a license tier on BeatStars and check out there. Lease licenses cover streaming releases and come with untagged WAV and MP3 files, higher tiers add trackout stems, and exclusive rights take the beat off the market entirely. For custom production or questions about a specific beat, reach out at <a href="mailto:music@tagobeats.com">music@tagobeats.com</a>.
+      </p>
     </div>
 
-    <section aria-label="Beat catalog overview" style="width:100%; max-width:1100px; margin:clamp(40px,7vh,72px) auto 0;">
-      <h2 style="margin:0 0 14px; font-family:'Space Mono',monospace; font-size:12px; font-weight:400; letter-spacing:0.3em; color:#00FDDC; text-transform:uppercase;">Sound Selection</h2>
-      <p style="margin:0 0 26px; max-width:640px; font-size:15px; line-height:1.7; color:rgba(236,231,222,0.7);">
-        A hand-picked selection from the TagoBeats catalog: original hip-hop, trap and cinematic
-        instrumentals, produced and mixed by Robin Busse in Leipzig. Every beat can be previewed in
-        the player above and licensed instantly on BeatStars, from streaming-ready lease licenses to
-        exclusive rights with full trackouts.
-      </p>
-      <ul style="list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px 24px;">
-        <li style="padding:10px 0; border-bottom:1px solid rgba(236,231,222,0.1);"><a href="https://www.beatstars.com/tagobeats" style="text-decoration:none; color:#ECE7DE; font-weight:600;">Die Inside</a> <span style="font-family:'Space Mono',monospace; font-size:11px; color:rgba(236,231,222,0.45);">140 BPM · D#m</span></li>
-        <li style="padding:10px 0; border-bottom:1px solid rgba(236,231,222,0.1);"><a href="https://www.beatstars.com/tagobeats" style="text-decoration:none; color:#ECE7DE; font-weight:600;">Outro</a> <span style="font-family:'Space Mono',monospace; font-size:11px; color:rgba(236,231,222,0.45);">130 BPM · Dm</span></li>
-        <li style="padding:10px 0; border-bottom:1px solid rgba(236,231,222,0.1);"><a href="https://www.beatstars.com/tagobeats" style="text-decoration:none; color:#ECE7DE; font-weight:600;">WWST</a> <span style="font-family:'Space Mono',monospace; font-size:11px; color:rgba(236,231,222,0.45);">155 BPM · Cm</span></li>
-        <li style="padding:10px 0; border-bottom:1px solid rgba(236,231,222,0.1);"><a href="https://www.beatstars.com/tagobeats" style="text-decoration:none; color:#ECE7DE; font-weight:600;">Senior Pluto</a> <span style="font-family:'Space Mono',monospace; font-size:11px; color:rgba(236,231,222,0.45);">145 BPM · Gm</span></li>
-        <li style="padding:10px 0; border-bottom:1px solid rgba(236,231,222,0.1);"><a href="https://www.beatstars.com/tagobeats" style="text-decoration:none; color:#ECE7DE; font-weight:600;">Clam</a> <span style="font-family:'Space Mono',monospace; font-size:11px; color:rgba(236,231,222,0.45);">140 BPM · Gm</span></li>
-        <li style="padding:10px 0; border-bottom:1px solid rgba(236,231,222,0.1);"><a href="https://www.beatstars.com/tagobeats" style="text-decoration:none; color:#ECE7DE; font-weight:600;">Blessing</a> <span style="font-family:'Space Mono',monospace; font-size:11px; color:rgba(236,231,222,0.45);">160 BPM · Am</span></li>
-        <li style="padding:10px 0; border-bottom:1px solid rgba(236,231,222,0.1);"><a href="https://www.beatstars.com/tagobeats" style="text-decoration:none; color:#ECE7DE; font-weight:600;">Inu Yasha</a> <span style="font-family:'Space Mono',monospace; font-size:11px; color:rgba(236,231,222,0.45);">149 BPM · Gm</span></li>
-        <li style="padding:10px 0; border-bottom:1px solid rgba(236,231,222,0.1);"><a href="https://www.beatstars.com/tagobeats" style="text-decoration:none; color:#ECE7DE; font-weight:600;">Spider</a> <span style="font-family:'Space Mono',monospace; font-size:11px; color:rgba(236,231,222,0.45);">160 BPM · Fm</span></li>
-        <li style="padding:10px 0; border-bottom:1px solid rgba(236,231,222,0.1);"><a href="https://www.beatstars.com/tagobeats" style="text-decoration:none; color:#ECE7DE; font-weight:600;">Ambition</a> <span style="font-family:'Space Mono',monospace; font-size:11px; color:rgba(236,231,222,0.45);">150 BPM · Fm</span></li>
-        <li style="padding:10px 0; border-bottom:1px solid rgba(236,231,222,0.1);"><a href="https://www.beatstars.com/tagobeats" style="text-decoration:none; color:#ECE7DE; font-weight:600;">High Tech</a> <span style="font-family:'Space Mono',monospace; font-size:11px; color:rgba(236,231,222,0.45);">94 BPM · Am</span></li>
-      </ul>
-      <h2 style="margin:clamp(36px,6vh,56px) 0 14px; font-family:'Space Mono',monospace; font-size:12px; font-weight:400; letter-spacing:0.3em; color:#00FDDC; text-transform:uppercase;">How licensing works</h2>
-      <p style="margin:0; max-width:640px; font-size:15px; line-height:1.7; color:rgba(236,231,222,0.7);">
-        Licensing a TagoBeats instrumental takes a few minutes: pick a beat in the player, choose a
-        license tier on BeatStars and check out there. Lease licenses cover streaming releases and
-        come with untagged WAV and MP3 files, higher tiers add trackout stems, and exclusive rights
-        take the beat off the market entirely. For custom production or questions about a specific
-        beat, reach out at <a href="mailto:music@tagobeats.com" style="color:#00FDDC; text-decoration:none;">music@tagobeats.com</a>.
-      </p>
-      <div style="margin-top:clamp(40px,6vh,64px); display:flex; gap:26px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em;">
-        <a href="/imprint" style="text-decoration:none; color:rgba(236,231,222,0.45);">IMPRINT</a>
-        <a href="/privacy" style="text-decoration:none; color:rgba(236,231,222,0.45);">PRIVACY</a>
+    <section class="tb-also" aria-label="Tago plugins">
+      <div class="tb-also__copy">
+        <p class="tb-eyebrow">Also by TagoBeats</p>
+        <h2>Same studio sound in plugin form.</h2>
+        <p>Grab the free FL-curve soft clipper and zero-latency pitch shifter, or try TagoClip Pro free for 7 days.</p>
+      </div>
+      <div class="tb-also__actions">
+        <a href="/tagoclip?utm_source=music-page&amp;utm_medium=site&amp;utm_campaign=also" class="tb-btn-ghost">TAGOCLIP FREE →</a>
+        <a href="/tagoclip-pro?utm_source=music-page&amp;utm_medium=site&amp;utm_campaign=also" class="tb-btn">TAGOCLIP PRO →</a>
       </div>
     </section>
-  </main>
+  </section>
+</main>
 
-</div>
+<footer class="tb-footer">
+  <div class="tb-footer__top">
+    <a href="/" class="tb-footer__brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="6" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.75"/>
+        <rect x="25" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="1"/>
+        <rect x="44" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.75"/>
+        <rect x="6" y="25" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+        <rect x="25" y="25" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.88"/>
+        <rect x="44" y="25" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+        <rect x="6" y="44" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+        <rect x="25" y="44" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.7"/>
+        <rect x="44" y="44" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+      </svg>
+      <span>TAGOBEATS</span>
+    </a>
+    <div class="tb-footer-links">
+      <a href="/">HOME</a>
+      <a href="/tagoclip">TAGOCLIP FREE</a>
+      <a href="/tagopitch">TAGOPITCH</a>
+      <a href="/loops">LOOPS</a>
+      <a href="/imprint">IMPRINT</a>
+      <a href="/privacy">PRIVACY</a>
+    </div>
+  </div>
+  <p class="tb-footer__legal">TagoBeats · Original beats &amp; studio plugins by Robin Busse.</p>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('tb-menu-btn');
+  var drawer = document.getElementById('tb-drawer');
+  var closeBtn = document.getElementById('tb-drawer-close');
+  if (!btn || !drawer) return;
+  function openDrawer() { drawer.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
+  function closeDrawer() { drawer.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+  btn.addEventListener('click', openDrawer);
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  drawer.addEventListener('click', function (e) {
+    if (e.target === drawer || (e.target.closest && e.target.closest('a'))) closeDrawer();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) { closeDrawer(); btn.focus(); }
+  });
+})();
+</script>
 </body>
 </html>

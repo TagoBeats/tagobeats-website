@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add('js');</script>
 <title>TagoClip Pro: The FL Clipper, Everywhere (AU/VST3/AAX) by TagoBeats</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="TagoClip Pro is the FL soft clip curve in every DAW, on a modern engine: three curves, ADAA up to 4x, a true peak ceiling, mono low and level-matched auto gain. macOS AU/VST3/AAX (Pro Tools) and Windows VST3.">
 <link rel="canonical" href="https://tagobeats.com/tagoclip-pro">
-<!-- Link previews (Reddit, Discord, iMessage, X). No price in the image or the
-     text, it changes after the intro period. Bump ?v= when the image changes. -->
 <meta property="og:title" content="TagoClip Pro: The FL Clipper, Everywhere">
 <meta property="og:description" content="The FL soft clip curve in every DAW, on a modern engine: three curves, ADAA up to 4x, a true peak ceiling and level-matched auto gain. AU, VST3 and AAX for macOS, VST3 for Windows, 7-day free trial.">
 <meta property="og:image" content="https://tagobeats.com/uploads_opt/TagoClipPro_og.jpg?v=1">
@@ -24,8 +23,6 @@
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<!-- The storefront script and its data come from two Moonbase hosts. Opening
-     the connections early brings the live price in sooner. -->
 <link rel="preconnect" href="https://assets.moonbase.sh" crossorigin>
 <link rel="preconnect" href="https://tagobeats.moonbase.sh" crossorigin>
 <script type="application/ld+json">
@@ -44,303 +41,16 @@
   "author": { "@type": "Person", "name": "Robin Busse", "alternateName": "TagoBeats" }
 }
 </script>
-<style>
-/* latin */
-@font-face { font-family:'Archivo'; font-style:normal; font-weight:300; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
-@font-face { font-family:'Archivo'; font-style:normal; font-weight:400; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
-@font-face { font-family:'Archivo'; font-style:normal; font-weight:600; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
-@font-face { font-family:'Archivo'; font-style:normal; font-weight:700; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
-@font-face { font-family:'Archivo'; font-style:normal; font-weight:800; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
-/* Same mono as inside the plugin, so page and UI read as one product. */
-@font-face { font-family:'Martian Mono'; font-style:normal; font-weight:100 800; font-display:swap; src:url("fonts/martian-mono-var.woff2") format('woff2'); }
-
-:root {
-  --acc:#00FDDC;
-  --acc-rgb:0,253,220;
-  --warm-rgb:255,92,72;   /* the UI's "clipped" red, used here only as light */
-  --bg:#12100E;
-  --deep:#0A0908;
-  --surface:#1A1815;
-  --hi:#F2EEE6;
-  --text:#ECE7DE;
-  --dim:rgba(236,231,222,0.62);
-  --faint:rgba(236,231,222,0.4);
-  --hair:rgba(236,231,222,0.1);
-  --mono:'Martian Mono', ui-monospace, monospace;
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tagobeats.com/" },
+    { "@type": "ListItem", "position": 2, "name": "TagoClip Pro", "item": "https://tagobeats.com/tagoclip-pro" }
+  ]
 }
-
-@keyframes tb-fog { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(4%,-3%,0) scale(1.08); } 100% { transform: translate3d(0,0,0) scale(1); } }
-@keyframes tb-breathe { 0%,100% { opacity:.75; } 50% { opacity:1; } }
-
-* { box-sizing: border-box; }
-[hidden] { display:none !important; }
-html { scroll-behavior: smooth; }
-::selection { background:var(--acc); color:var(--deep); }
-body { margin: 0; background:var(--bg); color:var(--text); font-family:'Archivo',sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-
-/* ---------- Background layers ---------- */
-.tb-bg { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
-.tb-bg-fog { position:absolute; border-radius:50%; will-change:transform; }
-/* Dot grid like the plugin's panels, faded out towards the edges. */
-.tb-bg-grid { position:absolute; inset:0; background-image:radial-gradient(rgba(236,231,222,0.11) 1px, transparent 1.2px); background-size:24px 24px; -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 38%, #000 0%, rgba(0,0,0,.5) 45%, transparent 80%); mask-image:radial-gradient(ellipse 70% 60% at 50% 38%, #000 0%, rgba(0,0,0,.5) 45%, transparent 80%); }
-/* Film grain, so the large dark areas do not band and feel less flat. */
-.tb-bg-grain { position:absolute; inset:0; opacity:.035; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
-
-/* The clipper's transfer curve, huge and faint, behind the hero. */
-.tb-curve { position:absolute; left:0; right:0; top:0; height:min(100vh,1000px); z-index:0; pointer-events:none; }
-.tb-curve svg { width:100%; height:100%; }
-
-/* ---------- Components ---------- */
-.tb-eyebrow { font-family:var(--mono); font-size:11px; font-weight:400; letter-spacing:0.28em; color:var(--acc); text-transform:uppercase; }
-
-.tb-cta { position: relative; overflow: hidden; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; box-shadow: 0 22px 50px -20px rgba(var(--acc-rgb),0.55), 0 10px 26px -12px rgba(0,0,0,0.55); }
-.tb-cta::before { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,.6), transparent); transform: skewX(-20deg); transition: left .65s ease; pointer-events: none; }
-.tb-cta:hover { transform: translateY(-2px); }
-.tb-cta:hover::before { left: 130%; }
-.tb-cta-ghost { transition: border-color .2s, color .2s, background .2s; }
-.tb-cta-ghost:hover { border-color:var(--acc) !important; color:var(--acc) !important; background:rgba(var(--acc-rgb),0.06) !important; }
-
-.tb-hero { max-width:820px; }
-.tb-buyrow { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:clamp(32px,5vw,72px); align-items:center; margin-top:clamp(56px,8vh,96px); position:relative; z-index:1; }
-
-/* Price card: gradient hairline border via a masked pseudo element. No
-   backdrop-filter on purpose, it is what broke scrolling on this site before. */
-.tb-buy { position:relative; padding:28px 28px 24px; border-radius:14px; background:linear-gradient(160deg, rgba(34,31,27,0.92), rgba(18,16,14,0.92)); box-shadow:0 30px 70px -30px rgba(0,0,0,0.9); }
-.tb-buy::before { content:''; position:absolute; inset:0; border-radius:inherit; padding:1px; background:linear-gradient(150deg, rgba(var(--acc-rgb),0.55), rgba(236,231,222,0.08) 40%, rgba(var(--warm-rgb),0.35)); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
-
-/* Plugin stage: rim light on top, two-tone floor glow underneath. */
-.tb-stage { position:relative; margin-top:clamp(44px,7vh,76px); }
-.tb-stage::before { content:''; position:absolute; left:4%; right:52%; bottom:-10%; height:55%; background:radial-gradient(ellipse at 50% 50%, rgba(var(--acc-rgb),0.24), transparent 70%); filter:blur(40px); pointer-events:none; animation:tb-breathe 7s ease-in-out infinite; }
-.tb-stage::after { content:''; position:absolute; left:52%; right:4%; bottom:-10%; height:55%; background:radial-gradient(ellipse at 50% 50%, rgba(var(--warm-rgb),0.16), transparent 70%); filter:blur(46px); pointer-events:none; animation:tb-breathe 9s ease-in-out infinite reverse; }
-.tb-frame { position:relative; z-index:1; aspect-ratio:1000/520; border-radius:14px; overflow:hidden; background:#0E0D0C; box-shadow:0 0 0 1px rgba(236,231,222,0.09), 0 50px 110px -40px rgba(0,0,0,0.95); }
-.tb-frame::after { content:''; position:absolute; left:10%; right:10%; top:0; height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent); pointer-events:none; }
-.tb-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none; }
-
-/* Spec strip under the plugin. */
-.tb-specs { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); }
-.tb-spec { padding:22px 22px 22px 0; }
-.tb-spec:nth-child(even) { padding-left:22px; border-left:1px solid var(--hair); }
-.tb-spec:nth-child(n+3) { border-top:1px solid var(--hair); }
-.tb-spec b { display:block; font-family:var(--mono); font-size:13px; font-weight:500; letter-spacing:0.14em; color:var(--hi); margin-bottom:8px; }
-.tb-spec span { font-size:14px; line-height:1.5; color:var(--dim); }
-
-@media (max-width: 900px) {
-  .tb-buyrow { grid-template-columns:1fr; }
-  .tb-buy { order:-1; }   /* phone: plugin, then the price, then the specs */
-}
-@media (max-width: 640px) {
-  .tb-hide-mobile { display:none !important; }
-  .tb-buy { padding:22px 18px 18px; }
-  .tb-spec { padding:16px 12px 16px 0; }
-  .tb-spec:nth-child(even) { padding-left:12px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tb-bg-fog, .tb-stage::before, .tb-stage::after { animation:none !important; }
-  .tb-curve-dot { display:none; }
-}
-
-/* ---------- Sections below the hero ---------- */
-.tb-sec { max-width:1160px; margin:clamp(88px,14vh,150px) auto 0; position:relative; z-index:1; }
-.tb-sec h2.tb-eyebrow { margin:0 0 14px; }
-.tb-lede { margin:0 0 26px; max-width:620px; font-size:16px; line-height:1.65; color:var(--dim); }
-.tb-card { background:linear-gradient(160deg, rgba(34,31,27,0.75), rgba(22,20,18,0.75)); border:1px solid var(--hair); border-radius:14px; }
-
-/* A/B player, same behaviour as on /tagoclip: all variants run in lockstep. */
-.tb-ab { padding:clamp(18px,2.6vw,28px); display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
-.tb-play-btn { width:56px; height:56px; flex:0 0 56px; border-radius:50%; border:1px solid rgba(var(--acc-rgb),0.5); background:rgba(var(--acc-rgb),0.08); color:var(--acc); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s, transform .2s; }
-.tb-play-btn:hover { background:rgba(var(--acc-rgb),0.18); transform:scale(1.05); }
-.tb-ab-track { flex:1; min-width:200px; }
-.tb-ab-title { font-weight:700; font-size:16px; color:var(--hi); margin-bottom:6px; }
-.tb-ab-meta { font-family:var(--mono); font-size:10px; letter-spacing:0.14em; color:var(--faint); margin-top:8px; }
-.tb-progress { position:relative; height:3px; background:rgba(236,231,222,0.12); border-radius:2px; overflow:hidden; }
-.tb-progress > div { position:absolute; inset:0 auto 0 0; width:0%; background:var(--acc); }
-.tb-ab-chips { display:flex; gap:8px; flex-wrap:wrap; }
-.tb-ab-chip { font-family:var(--mono); font-size:11px; letter-spacing:0.12em; padding:10px 14px; border-radius:3px; border:1px solid rgba(236,231,222,0.18); background:transparent; color:rgba(236,231,222,0.55); cursor:pointer; transition:color .2s, border-color .2s, background .2s; }
-.tb-ab-chip { display:flex; flex-direction:column; align-items:center; gap:6px; min-width:72px; }
-.tb-ab-chip svg { width:26px; height:17px; overflow:visible; }
-.tb-ab-chip svg path { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-.tb-ab-chip svg .tb-ab-ceil { stroke-width:1; stroke-dasharray:2 3; opacity:.45; }
-.tb-ab-chip:hover { color:var(--hi); border-color:rgba(236,231,222,0.35); }
-.tb-byline { display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:10.5px; letter-spacing:0.16em; line-height:1.6; color:var(--faint); }
-.tb-byline span { width:6px; height:6px; flex:0 0 6px; border-radius:50%; background:var(--acc); box-shadow:0 0 10px rgba(var(--acc-rgb),0.7); }
-.tb-ab-chip[data-active="1"] { color:var(--deep); background:var(--acc); border-color:var(--acc); font-weight:600; }
-
-/* Signal path */
-.tb-sig { --sig-accent:var(--acc); --sig-surface:#1A1815; --sig-deep:#0E0D0C; --sig-hi:var(--hi); --sig-dim:rgba(236,231,222,0.5); --sig-faint:rgba(236,231,222,0.26); --sig-hairline:rgba(236,231,222,0.14); padding:clamp(20px,3vw,34px) clamp(16px,2.6vw,30px) clamp(16px,2.4vw,28px); }
-.tb-sig svg { width:100%; height:auto; display:block; }
-.tb-sig .tb-sig-mobile { display:none; max-width:400px; margin:0 auto; }
-.tb-sig-wave { animation:tb-sig-slide 2.4s linear infinite; }
-@keyframes tb-sig-slide { to { transform:translateX(-32px); } }
-.tb-sig-dot { offset-path:path('M30 110 L1010 110'); animation:tb-sig-travel 7s linear infinite; }
-.tb-sig-dot-m { offset-path:path('M140 28 L140 740'); animation:tb-sig-travel 7s linear infinite; }
-@keyframes tb-sig-travel { from { offset-distance:0%; } to { offset-distance:100%; } }
-
-/* Free vs Pro comparison */
-.tb-cmp { margin-top:clamp(40px,6vh,64px); }
-.tb-cmp h2.tb-eyebrow { margin:0 0 14px; }
-.tb-cmp table { width:100%; border-collapse:collapse; table-layout:fixed; }
-.tb-cmp th, .tb-cmp td { text-align:left; vertical-align:top; padding:14px 16px 14px 0; border-top:1px solid var(--hair); font-size:14px; line-height:1.55; color:var(--text); }
-.tb-cmp th { font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--dim); border-top:0; padding-top:0; }
-.tb-cmp th.tb-cmp-pro { color:var(--acc); }
-.tb-cmp th:first-child, .tb-cmp td:first-child { width:44%; }
-.tb-cmp th:nth-child(2), .tb-cmp td:nth-child(2) { width:22%; }
-.tb-cmp td:nth-child(2) { color:var(--dim); font-family:var(--mono); font-size:13px; }
-.tb-cmp td:nth-child(3) { font-family:var(--mono); font-size:13px; }
-.tb-cmp .tb-cmp-yes { color:var(--acc); }
-.tb-cmp td:nth-child(2).tb-cmp-yes { color:var(--dim); }
-.tb-cmp .tb-cmp-no { color:var(--faint); }
-.tb-cmp-note { margin:16px 0 0; font-family:var(--mono); font-size:12px; letter-spacing:0.04em; color:var(--dim); }
-.tb-cmp-note a { color:var(--acc); text-decoration:none; }
-@media (max-width: 640px) {
-  .tb-cmp th, .tb-cmp td { padding:12px 8px 12px 0; font-size:13px; }
-  .tb-cmp th { font-size:10px; letter-spacing:0.1em; }
-  .tb-cmp td:nth-child(2), .tb-cmp td:nth-child(3) { font-size:10.5px; overflow-wrap:anywhere; }
-  .tb-cmp th:first-child, .tb-cmp td:first-child { width:34%; }
-  .tb-cmp th:nth-child(2), .tb-cmp td:nth-child(2) { width:30%; }
-}
-
-/* Requirements and FAQ */
-.tb-req { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); }
-.tb-req > div { padding:24px 26px; }
-.tb-req > div + div { border-left:1px solid var(--hair); }
-.tb-req b { display:block; font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:0.16em; color:var(--acc); margin-bottom:12px; }
-.tb-req ul { margin:0; padding:0; list-style:none; }
-.tb-req li { font-size:14px; line-height:1.55; color:var(--text); padding:3px 0; }
-.tb-req li span { color:var(--dim); }
-.tb-faq { border-top:1px solid var(--hair); }
-.tb-faq details { border-bottom:1px solid var(--hair); }
-.tb-faq summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:20px; padding:22px 0; font-size:17px; font-weight:700; color:var(--hi); }
-.tb-faq summary::-webkit-details-marker { display:none; }
-.tb-faq summary::after { content:'+'; font-family:var(--mono); font-weight:400; font-size:18px; color:var(--acc); transition:transform .2s; flex:0 0 auto; }
-.tb-faq details[open] summary::after { transform:rotate(45deg); }
-.tb-faq p { margin:0 0 22px; max-width:700px; font-size:15px; line-height:1.7; color:var(--dim); }
-
-@media (max-width: 900px) {
-  .tb-req { grid-template-columns:1fr; }
-  .tb-req > div + div { border-left:0; border-top:1px solid var(--hair); }
-}
-@media (max-width: 640px) {
-  .tb-sig .tb-sig-desktop { display:none; }
-  .tb-sig .tb-sig-mobile { display:block; }
-  .tb-ab-chips { width:100%; }
-  .tb-ab-chip { flex:1 1 0; padding:10px 4px; min-width:0; }
-  .tb-req > div { padding:20px 18px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tb-sig-wave, .tb-sig-dot, .tb-sig-dot-m { animation:none; }
-}
-
-/* ---------- Buy prompts: hero row, nav button, sticky bar, closing card ---------- */
-.tb-btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; text-decoration:none; color:var(--deep); background:var(--acc); font-weight:800; font-size:14px; letter-spacing:0.12em; padding:18px 26px; border-radius:3px; white-space:nowrap; }
-.tb-btn s { font-family:var(--mono); font-size:11px; font-weight:400; letter-spacing:0; opacity:.5; }
-.tb-btn-ghost { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; color:var(--text); background:transparent; border:1px solid rgba(236,231,222,0.22); font-weight:700; font-size:13px; letter-spacing:0.12em; padding:17px 22px; border-radius:3px; white-space:nowrap; }
-/* The light sweep from the hover, also on its own every few seconds. */
-/* Runs on transform, not on left: left moved the box every frame, which
-   the browser counts as layout shift. 475% of its own width is the same
-   travel as left -60% to 130% of the button. */
-@keyframes tb-shine { 0%, 72% { transform:translateX(0) skewX(-20deg); } 88%, 100% { transform:translateX(475%) skewX(-20deg); } }
-.tb-shine::before { animation:tb-shine 6.5s ease-in-out 1.5s infinite; }
-
-.tb-herobuy { margin-top:30px; }
-.tb-herobuy-btns { display:flex; flex-wrap:wrap; gap:12px; }
-.tb-note { margin-top:16px; display:flex; flex-wrap:wrap; gap:6px 18px; font-family:var(--mono); font-size:10px; letter-spacing:0.16em; line-height:1.7; color:var(--faint); }
-.tb-live { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 8px; color:var(--acc); }
-.tb-live > * { white-space:nowrap; }
-.tb-live i { width:6px; height:6px; border-radius:50%; background:var(--acc); box-shadow:0 0 10px rgba(var(--acc-rgb),0.8); animation:tb-breathe 2.4s ease-in-out infinite; }
-.tb-live b { font-weight:500; }
-
-/* Launch sale: a teal outline tag, no fill, no glow. Part of the static
-   markup during the intro period ([data-tb-intro]), taken out by the script
-   above moonbase.js once the period is over or Moonbase reports no discount. */
-/* Two-part tag: "-40%" in its own cell, then the label and the countdown. */
-.tb-sale { display:inline-flex; align-items:stretch; margin-bottom:18px; border:1px solid rgba(var(--acc-rgb),0.55); border-radius:3px; overflow:hidden; font-family:var(--mono); font-size:11px; letter-spacing:0.16em; line-height:1; white-space:nowrap; }
-.tb-sale-tag { display:flex; align-items:center; padding:9px 11px; background:rgba(var(--acc-rgb),0.14); border-right:1px solid rgba(var(--acc-rgb),0.55); font-weight:700; letter-spacing:0.04em; color:var(--acc); }
-.tb-sale-text { display:flex; align-items:center; gap:8px; padding:9px 13px; color:var(--text); }
-.tb-sale-text b { font-weight:500; color:var(--acc); }
-.tb-buy .tb-sale { margin-bottom:0; font-size:10px; }
-.tb-buy .tb-sale-tag, .tb-buy .tb-sale-text { padding:7px 10px; }
-.tb-note .tb-sale { margin-bottom:0; }
-.tb-note .tb-sale-tag, .tb-note .tb-sale-text { padding:6px 9px; }
-.tb-sticky .tb-sale-tag { padding:2px 5px; border:1px solid rgba(var(--acc-rgb),0.55); border-radius:2px; font-size:9px; }
-.tb-was { font-family:var(--mono); font-size:22px; color:var(--faint); }
-.tb-save { font-family:var(--mono); font-size:11px; letter-spacing:0.16em; color:var(--acc); }
-.tb-save b { font-weight:500; }
-
-.tb-navbuy { text-decoration:none; color:var(--deep); background:var(--acc); font-weight:800; font-size:12px; letter-spacing:0.14em; padding:11px 16px; border-radius:3px; opacity:0; transform:translateY(-6px); pointer-events:none; transition:opacity .3s ease, transform .3s ease; box-shadow:0 12px 30px -14px rgba(var(--acc-rgb),0.7); }
-.tb-sticky-on .tb-navbuy { opacity:1; transform:none; pointer-events:auto; }
-
-/* No backdrop-filter, same reason as on the price card. */
-.tb-sticky { display:none; position:fixed; z-index:60; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); align-items:center; justify-content:space-between; gap:14px; padding:10px 10px 10px 18px; border-radius:12px; background:linear-gradient(160deg, rgba(36,33,29,0.98), rgba(18,16,14,0.98)); box-shadow:0 0 0 1px rgba(var(--acc-rgb),0.22), 0 24px 50px -12px rgba(0,0,0,0.9); transform:translateY(calc(100% + 30px)); transition:transform .4s cubic-bezier(.2,.8,.2,1); }
-.tb-sticky-on .tb-sticky { transform:none; }
-.tb-sticky-info { display:flex; flex-direction:column; gap:3px; min-width:0; font-family:var(--mono); font-size:9.5px; letter-spacing:0.16em; color:var(--faint); }
-.tb-sticky-price { display:flex; align-items:baseline; gap:8px; font-family:'Archivo',sans-serif; letter-spacing:-0.02em; }
-.tb-sticky-price b { font-size:22px; font-weight:800; color:var(--hi); line-height:1; }
-.tb-sticky-price s { font-family:var(--mono); font-size:11px; letter-spacing:0; }
-.tb-sticky .tb-btn { padding:15px 18px; font-size:13px; }
-
-/* Testimonials as a slow ticker, faded out at both edges, paused on hover. */
-.tb-ticker { overflow:hidden; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.tb-ticker-track { display:flex; width:max-content; margin:0; padding:0; list-style:none; animation:tb-ticker 158s linear infinite; }
-.tb-ticker:hover .tb-ticker-track { animation-play-state:paused; }
-@keyframes tb-ticker { to { transform:translateX(-50%); } }
-.tb-ticker li { display:flex; align-items:baseline; gap:14px; padding:22px 0; white-space:nowrap; }
-.tb-ticker li::after { content:''; width:5px; height:5px; margin:0 36px; align-self:center; border-radius:50%; background:var(--acc); box-shadow:0 0 8px rgba(var(--acc-rgb),0.7); }
-.tb-ticker q { font-size:17px; font-weight:600; color:var(--hi); quotes:'\201C' '\201D'; }
-.tb-ticker li span { font-family:var(--mono); font-size:10px; letter-spacing:0.16em; color:var(--faint); }
-
-/* Hero split on desktop: copy left, plugin right. */
-@media (min-width: 1024px) {
-  .tb-herogrid { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:clamp(36px,3.4vw,56px); align-items:center; }
-  .tb-herogrid .tb-hero h1 { font-size:clamp(50px,4.6vw,68px) !important; }
-  .tb-herogrid .tb-stage { margin-top:0; }
-  .tb-herogrid + .tb-buyrow { margin-top:clamp(64px,9vh,104px); }
-}
-
-/* Closing card */
-.tb-final { overflow:hidden; display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:clamp(32px,5vw,72px); align-items:center; padding:clamp(28px,5vw,64px); border-radius:18px; background:radial-gradient(ellipse 60% 80% at 15% 100%, rgba(var(--acc-rgb),0.12), transparent 70%), radial-gradient(ellipse 50% 70% at 100% 0%, rgba(var(--warm-rgb),0.09), transparent 70%), linear-gradient(160deg, rgba(30,27,24,0.95), rgba(14,13,12,0.95)); box-shadow:0 0 0 1px var(--hair), 0 50px 110px -40px rgba(0,0,0,0.95); }
-.tb-final-curve { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-.tb-final-copy, .tb-final-buy { position:relative; }
-.tb-final h2 { margin:0 0 18px; font-size:clamp(36px,5vw,64px); font-weight:800; letter-spacing:-0.04em; line-height:0.95; color:var(--hi); }
-.tb-final h2 span { color:var(--acc); }
-.tb-final-copy p { margin:0; max-width:460px; font-size:16px; line-height:1.65; color:var(--dim); }
-.tb-ticks { margin:20px 0 0; padding:0; list-style:none; display:grid; gap:8px; }
-.tb-ticks li { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--text); }
-.tb-ticks li::before { content:''; width:14px; height:8px; flex:0 0 14px; margin-top:-4px; border-left:2px solid var(--acc); border-bottom:2px solid var(--acc); transform:rotate(-45deg) scale(.8); }
-
-@media (max-width: 900px) {
-  .tb-navbuy { display:none; }
-  .tb-sticky { display:flex; }
-  .tb-final { grid-template-columns:1fr; }
-}
-@media (max-width: 640px) {
-  .tb-herobuy { margin-top:24px; }
-  .tb-herobuy-btns .tb-btn { flex:1 1 auto; padding:17px 14px; gap:7px; font-size:13px; letter-spacing:0.08em; }
-  .tb-herobuy-btns .tb-btn-ghost { flex:0 1 auto; padding:16px 14px; font-size:12px; }
-}
-/* Up to 480px the trial button says TRY FREE. At 400px (the old limit) the
-   two hero buttons sat exactly at the wrap point between 401 and 430px: they
-   fit or not depending on the price format ("$29" or "29 $") and on whether
-   the web font had loaded yet, and the row jumped when that changed. */
-@media (max-width: 480px) {
-  .tb-hide-xs { display:none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tb-shine::before, .tb-live i { animation:none; }
-  .tb-ticker { overflow-x:auto; }
-  .tb-ticker-track { animation:none; }
-  .tb-sticky, .tb-navbuy { transition:none; }
-}
-</style>
-<script defer src="/_vercel/insights/script.js"></script>
-<style>
-/* a11y: visible keyboard focus everywhere (WCAG 2.4.7). !important beats inline outline:none on inputs. */
-:focus-visible { outline: 2px solid #00FDDC !important; outline-offset: 3px; }
-/* a11y: honor the OS "reduce motion" setting. No animation here uses fill-mode, so none restores the static look. */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  html { scroll-behavior: auto !important; }
-}
-</style>
+</script>
 <!-- FAQPage schema: mirrors the visible FAQ below, keep both in sync. -->
 <script type="application/ld+json">
 {
@@ -430,395 +140,1483 @@ body { margin: 0; background:var(--bg); color:var(--text); font-family:'Archivo'
   ]
 }
 </script>
+<style>
+/* First-paint ground: warm obsidian ink, zero white flash. */
+html, body { background: #12100E; color: #ECE7DE; }
+
+@font-face { font-family:'Archivo'; font-style:normal; font-weight:300; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
+@font-face { font-family:'Archivo'; font-style:normal; font-weight:400; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
+@font-face { font-family:'Archivo'; font-style:normal; font-weight:600; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
+@font-face { font-family:'Archivo'; font-style:normal; font-weight:700; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
+@font-face { font-family:'Archivo'; font-style:normal; font-weight:800; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
+@font-face { font-family:'Martian Mono'; font-style:normal; font-weight:100 800; font-display:swap; src:url("fonts/martian-mono-var.woff2") format('woff2'); }
+
+:root {
+  --acc: #00FDDC;
+  --acc-rgb: 0, 253, 220;
+  --bg: #12100E;
+  --deep: #0A0908;
+  --surface: #1A1815;
+  --surface-hi: #211E1A;
+  --hi: #F2EEE6;
+  --text: #ECE7DE;
+  --dim: rgba(236, 231, 222, 0.64);
+  --faint: rgba(236, 231, 222, 0.42);
+  --hair: rgba(236, 231, 222, 0.11);
+  --mono: 'Martian Mono', ui-monospace, monospace;
+  --sans: 'Archivo', sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --pad-x: clamp(20px, 5.5vw, 108px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection { background: var(--acc); color: var(--deep); }
+:focus-visible { outline: 2px solid var(--acc) !important; outline-offset: 3px; }
+
+/* Subtle film grain + ambient teal fog */
+@keyframes tb-fog {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, -3%, 0) scale(1.08); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+.tb-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tb-bg-fog {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+.tb-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- Top Navigation ---------- */
+.tb-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(18px, 2.4vw, 28px) var(--pad-x);
+  background: linear-gradient(180deg, rgba(18, 16, 14, 0.97) 0%, rgba(18, 16, 14, 0.82) 58%, transparent 100%);
+}
+.tb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--hi);
+}
+.tb-brand svg { width: 22px; height: 22px; display: block; flex: none; }
+.tb-brand span { font-weight: 800; font-size: 14px; letter-spacing: 0.16em; }
+.tb-nav-links { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 30px); }
+.tb-nav-links a {
+  text-decoration: none;
+  color: rgba(236, 231, 222, 0.72);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+.tb-nav-links a:hover { color: var(--hi); }
+.tb-nav-links a.tb-navbuy {
+  color: var(--deep);
+  background: var(--acc);
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  padding: 9px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+  box-shadow: 0 12px 30px -14px rgba(var(--acc-rgb), 0.7);
+}
+.tb-sticky-on .tb-nav-links a.tb-navbuy {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.tb-nav-links a.tb-navbuy:hover { color: var(--deep); transform: translateY(-1px); }
+
+.tb-menu-btn {
+  display: none;
+  background: none;
+  border: 1px solid var(--hair);
+  color: var(--hi);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* Mobile Drawer */
+.tb-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(12, 11, 9, 0.98);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px var(--pad-x);
+  gap: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.tb-drawer.is-open { opacity: 1; pointer-events: auto; }
+.tb-drawer__close {
+  position: absolute;
+  top: 20px;
+  right: var(--pad-x);
+  background: none;
+  border: 1px solid var(--hair);
+  color: var(--hi);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.tb-drawer a {
+  text-decoration: none;
+  color: var(--hi);
+  font-size: clamp(28px, 8vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.tb-drawer a:hover { color: var(--acc); }
+
+/* ---------- Shared Controls & Reveals ---------- */
+.tb-eyebrow {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  color: var(--acc);
+  text-transform: uppercase;
+}
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: var(--sans);
+  color: var(--deep);
+  background: var(--acc);
+  font-weight: 800;
+  font-size: 13.5px;
+  letter-spacing: 0.1em;
+  padding: 15px 24px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: transform 0.22s var(--ease-out), box-shadow 0.22s ease, opacity 0.2s ease;
+  box-shadow: 0 18px 42px -18px rgba(var(--acc-rgb), 0.55);
+}
+.tb-btn s {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  opacity: 0.55;
+}
+.tb-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 22px 48px -16px rgba(var(--acc-rgb), 0.65); }
+.tb-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--hi);
+  background: rgba(26, 24, 21, 0.55);
+  border: 1px solid rgba(236, 231, 222, 0.2);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  padding: 14px 20px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.tb-btn-ghost:hover { border-color: var(--acc); color: var(--acc); background: rgba(var(--acc-rgb), 0.06); }
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ==========================================================================
+   SECTION 1: UNPINNED SPLIT HERO (above the fold)
+   ========================================================================== */
+.tc-hero {
+  position: relative;
+  z-index: 3;
+  padding: clamp(104px, 13vh, 148px) var(--pad-x) clamp(40px, 6vh, 64px);
+}
+.tc-hero__grid {
+  position: relative;
+  z-index: 2;
+  max-width: 1220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr);
+  gap: clamp(32px, 4.5vw, 60px);
+  align-items: center;
+}
+.tc-hero__copy h1 {
+  margin: 14px 0 12px;
+  font-size: clamp(44px, 5.4vw, 76px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  color: var(--hi);
+}
+.tc-hero__copy h1 span { color: var(--acc); }
+.tc-hero__tagline {
+  margin: 0 0 12px;
+  font-size: clamp(19px, 1.8vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--hi);
+}
+.tc-hero__sub {
+  margin: 0;
+  max-width: 490px;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+.tb-herobuy { margin-top: 28px; }
+.tb-herobuy-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.tb-note {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  color: var(--faint);
+}
+
+/* Sale badge */
+.tb-sale {
+  display: inline-flex;
+  align-items: stretch;
+  margin-bottom: 16px;
+  border: 1px solid rgba(var(--acc-rgb), 0.55);
+  border-radius: 999px;
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.tb-sale-tag {
+  display: flex;
+  align-items: center;
+  padding: 8px 11px;
+  background: rgba(var(--acc-rgb), 0.14);
+  border-right: 1px solid rgba(var(--acc-rgb), 0.45);
+  font-weight: 700;
+  color: var(--acc);
+}
+.tb-sale-text { display: flex; align-items: center; gap: 8px; padding: 8px 13px; color: var(--text); }
+.tb-sale-text b { font-weight: 600; color: var(--acc); }
+.tb-was { font-family: var(--mono); font-size: 20px; color: var(--faint); }
+.tb-save { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--acc); }
+
+.tc-hero__caption {
+  margin: 12px 0 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--faint);
+  text-align: center;
+}
+
+/* Right Column: Rim-light Pro Plugin Stage */
+.tc-hero__stage { position: relative; }
+.tc-hero__stage::before {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -10%;
+  height: 46%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(var(--acc-rgb), 0.18), transparent 72%);
+  filter: blur(36px);
+  pointer-events: none;
+}
+.tc-frame {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 1000 / 520;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0E0D0C;
+  box-shadow:
+    0 0 0 1px rgba(236, 231, 222, 0.12),
+    0 46px 110px -34px rgba(0, 0, 0, 0.96),
+    0 0 60px -32px rgba(var(--acc-rgb), 0.18);
+}
+.tc-frame::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(242, 238, 230, 0.35), transparent);
+  pointer-events: none;
+}
+.tc-frame__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tc-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+/* ==========================================================================
+   SECTION 1B: 4 SPECS + BUY CARD ROW
+   ========================================================================== */
+.tb-buyrow {
+  max-width: 1220px;
+  margin: clamp(28px, 4vh, 48px) auto 0;
+  padding: 0 var(--pad-x);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  position: relative;
+  z-index: 3;
+}
+.tb-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+.tb-spec { padding: 24px 26px 24px 0; }
+.tb-spec:nth-child(even) { padding-left: 26px; border-left: 1px solid var(--hair); }
+.tb-spec:nth-child(n+3) { border-top: 1px solid var(--hair); }
+.tb-spec b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--acc);
+  margin-bottom: 8px;
+}
+.tb-spec span { font-size: 14.5px; line-height: 1.56; color: var(--dim); }
+
+.tb-buy {
+  position: relative;
+  padding: 28px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(33, 30, 26, 0.94), rgba(18, 16, 14, 0.96));
+  border: 1px solid rgba(var(--acc-rgb), 0.24);
+  box-shadow: 0 32px 72px -32px rgba(0, 0, 0, 0.92);
+}
+.tb-buy__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.tb-buy__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+.tb-buy__price {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--hi);
+}
+.tb-buy__actions {
+  margin-top: 22px;
+  display: grid;
+  gap: 10px;
+}
+.tb-buy__actions .tb-btn,
+.tb-buy__actions .tb-btn-ghost { width: 100%; }
+.tb-buy__meta {
+  margin-top: 18px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  line-height: 1.85;
+  color: var(--faint);
+}
+
+/* ==========================================================================
+   SHARED SECTION CHROME
+   ========================================================================== */
+.tb-sec {
+  position: relative;
+  z-index: 3;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: clamp(72px, 10vh, 116px) var(--pad-x) 0;
+}
+.tb-sec-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: clamp(24px, 3.6vh, 36px);
+}
+.tb-sec-head-row h2 {
+  margin: 10px 0 0;
+  font-size: clamp(30px, 4.2vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+  color: var(--hi);
+}
+.tb-sec-head-row h2 span { color: var(--acc); }
+.tb-sec-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+.tb-lede {
+  margin: 0 0 24px;
+  max-width: 600px;
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--dim);
+}
+.tb-card {
+  background: linear-gradient(160deg, rgba(30, 27, 23, 0.86), rgba(20, 18, 16, 0.94));
+  border: 1px solid var(--hair);
+  border-radius: 24px;
+}
+
+/* ==========================================================================
+   SECTION 2: HEAR IT (4-Curve Lockstep A/B Player)
+   ========================================================================== */
+.tb-ab {
+  padding: clamp(20px, 2.8vw, 32px);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.tb-play-btn {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--acc-rgb), 0.55);
+  background: rgba(var(--acc-rgb), 0.08);
+  color: var(--acc);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s var(--ease-out);
+}
+.tb-play-btn:hover { background: rgba(var(--acc-rgb), 0.18); transform: scale(1.05); }
+.tb-ab-track { flex: 1; min-width: 220px; }
+.tb-ab-title { font-weight: 800; font-size: 17px; color: var(--hi); margin-bottom: 8px; }
+.tb-ab-meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--faint); margin-top: 9px; }
+.tb-progress { position: relative; height: 3px; background: rgba(236, 231, 222, 0.12); border-radius: 2px; overflow: hidden; }
+.tb-progress > div { position: absolute; inset: 0 auto 0 0; width: 0%; background: var(--acc); }
+.tb-ab-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.tb-ab-chip {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 11px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(236, 231, 222, 0.16);
+  background: rgba(10, 9, 8, 0.5);
+  color: rgba(236, 231, 222, 0.6);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 78px;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.tb-ab-chip svg { width: 26px; height: 17px; overflow: visible; }
+.tb-ab-chip svg path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tb-ab-chip svg .tb-ab-ceil { stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.45; }
+.tb-ab-chip:hover { color: var(--hi); border-color: rgba(236, 231, 222, 0.36); }
+.tb-ab-chip[data-active="1"] { color: var(--deep); background: var(--acc); border-color: var(--acc); font-weight: 700; }
+
+/* ==========================================================================
+   SECTION 3: UNPINNED SELF-DRAWING 6-STAGE SIGNAL PATH + DELTA TAP
+   ========================================================================== */
+.sig-readout {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  margin: 0;
+}
+.sig-readout b { color: var(--acc); font-weight: 600; }
+.sig-board {
+  padding: clamp(18px, 2.6vw, 30px);
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(26, 24, 21, 0.95), rgba(14, 13, 12, 0.96));
+  border: 1px solid var(--hair);
+}
+.sig-board svg { width: 100%; height: auto; display: block; }
+.sig-board svg.sig-svg-mobile { display: none; max-width: 390px; margin: 0 auto; }
+.sig-node { cursor: pointer; }
+.sig-node rect { transition: stroke 0.25s ease, fill 0.25s ease; }
+.sig-node:hover rect { stroke: rgba(var(--acc-rgb), 0.65); }
+.sig-node[data-lit="1"] rect { stroke: rgba(var(--acc-rgb), 0.45); }
+.sig-node[data-current="1"] rect { stroke: var(--acc); fill: #1F1D19; }
+.sig-node[data-current="1"] text.sig-node-title { fill: var(--acc); }
+
+.sig-footer {
+  margin-top: clamp(18px, 2.6vh, 26px);
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 16px 28px;
+  align-items: start;
+}
+.sig-steps { display: flex; flex-direction: column; gap: 10px; }
+.sig-step-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--acc);
+  font-variant-numeric: tabular-nums;
+}
+.sig-stepbars { display: flex; gap: 6px; }
+.sig-stepbar {
+  appearance: none;
+  border: 0;
+  padding: 6px 0;
+  background: transparent;
+  flex: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+.sig-stepbar span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: rgba(236, 231, 222, 0.15);
+  border-radius: 2px;
+  transition: background 0.25s ease;
+}
+.sig-stepbar[data-active="1"] span { background: var(--acc); }
+.sig-step-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--faint);
+}
+.sig-step-copy h3 {
+  margin: 0 0 6px;
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--hi);
+}
+.sig-step-copy p {
+  margin: 0;
+  max-width: 660px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+/* ==========================================================================
+   SECTION 4: FREE VS PRO TABLE
+   ========================================================================== */
+.tb-cmp table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.tb-cmp th, .tb-cmp td {
+  text-align: left;
+  vertical-align: top;
+  padding: 16px 16px 16px 0;
+  border-top: 1px solid var(--hair);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+.tb-cmp th {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+  border-top: 0;
+  padding-top: 0;
+}
+.tb-cmp th.tb-cmp-pro { color: var(--acc); }
+.tb-cmp th:first-child, .tb-cmp td:first-child { width: 44%; }
+.tb-cmp th:nth-child(2), .tb-cmp td:nth-child(2) { width: 20%; font-family: var(--mono); font-size: 13px; color: var(--dim); }
+.tb-cmp td:nth-child(3) { font-family: var(--mono); font-size: 13px; }
+.tb-cmp .tb-cmp-yes { color: var(--acc); }
+.tb-cmp td:nth-child(2).tb-cmp-yes { color: var(--dim); }
+.tb-cmp .tb-cmp-no { color: var(--faint); }
+.tb-cmp td a { color: var(--acc); text-decoration: none; }
+.tb-cmp td a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tb-cmp-note {
+  margin: 18px 0 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+.tb-cmp-note a { color: var(--acc); text-decoration: none; }
+.tb-cmp-note a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ==========================================================================
+   SECTION 5: REQUIREMENTS & QUOTES TICKER
+   ========================================================================== */
+.tb-req { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tb-req > div { padding: 26px 28px; }
+.tb-req > div + div { border-left: 1px solid var(--hair); }
+.tb-req b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--acc);
+  margin-bottom: 12px;
+}
+.tb-req ul { margin: 0; padding: 0; list-style: none; }
+.tb-req li { font-size: 14px; line-height: 1.6; color: var(--text); padding: 3px 0; }
+.tb-req li span { color: var(--dim); }
+
+.tb-ticker {
+  overflow: hidden;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.tb-ticker-track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: tb-ticker 158s linear infinite;
+}
+.tb-ticker:hover .tb-ticker-track { animation-play-state: paused; }
+@keyframes tb-ticker { to { transform: translateX(-50%); } }
+.tb-ticker li { display: flex; align-items: baseline; gap: 14px; padding: 22px 0; white-space: nowrap; }
+.tb-ticker li::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin: 0 36px;
+  align-self: center;
+  border-radius: 50%;
+  background: var(--acc);
+  box-shadow: 0 0 8px rgba(var(--acc-rgb), 0.7);
+}
+.tb-ticker q { font-size: 17px; font-weight: 600; color: var(--hi); quotes: '\201C' '\201D'; }
+.tb-ticker li span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--faint); }
+
+/* ==========================================================================
+   SECTION 6: BYLINE + FAQ
+   ========================================================================== */
+.tb-byline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  color: var(--faint);
+  margin-bottom: 26px;
+}
+.tb-byline span {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: var(--acc);
+  box-shadow: 0 0 10px rgba(var(--acc-rgb), 0.7);
+}
+.tb-faq { border-top: 1px solid var(--hair); margin-top: 20px; }
+.tb-faq details { border-bottom: 1px solid var(--hair); }
+.tb-faq summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--hi);
+}
+.tb-faq summary::-webkit-details-marker { display: none; }
+.tb-faq summary::after {
+  content: '+';
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--acc);
+  transition: transform 0.2s ease;
+  flex: 0 0 auto;
+}
+.tb-faq details[open] summary::after { transform: rotate(45deg); }
+.tb-faq p { margin: 0 0 22px; max-width: 700px; font-size: 15px; line-height: 1.7; color: var(--dim); }
+
+/* ==========================================================================
+   SECTION 7: SYMMETRICAL CLOSING BUY CARD + SUBTLE FOOTER + MOBILE STICKY BAR
+   ========================================================================== */
+.tb-final {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 64px);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 110%, rgba(var(--acc-rgb), 0.11), transparent 72%),
+    linear-gradient(160deg, #1E1B18, #0E0D0C);
+  border: 1px solid var(--hair);
+  box-shadow: 0 46px 110px -40px rgba(0, 0, 0, 0.95);
+}
+.tb-final__inner { max-width: 560px; margin: 0 auto; }
+.tb-final h2 {
+  margin: 14px 0 14px;
+  font-size: clamp(36px, 4.8vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+  color: var(--hi);
+}
+.tb-final h2 span { color: var(--acc); }
+.tb-final__lead {
+  margin: 0 auto;
+  max-width: 460px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--dim);
+}
+.tb-final__price {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+}
+.tb-final__price span[data-tb-intro-price] {
+  font-size: clamp(42px, 4.5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--hi);
+}
+.tb-final__actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.tb-final__note {
+  margin: 16px 0 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--faint);
+}
+
+.tb-footer {
+  position: relative;
+  z-index: 3;
+  max-width: 1220px;
+  margin: clamp(64px, 9vh, 108px) auto 0;
+  padding: 28px var(--pad-x) 52px;
+  border-top: 1px solid var(--hair);
+}
+.tb-footer__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.tb-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+.tb-footer__brand svg { width: 16px; height: 16px; display: block; flex: none; }
+.tb-footer-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+}
+.tb-footer-links a { color: var(--dim); text-decoration: none; transition: color 0.2s ease; }
+.tb-footer-links a:hover { color: var(--acc); }
+.tb-footer__legal {
+  margin: 18px 0 0;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  line-height: 1.55;
+  color: rgba(236, 231, 222, 0.28);
+}
+
+/* Sticky buy bar on phone and tablet (shown by js/tagoclip-pro-cta.js) */
+.tb-sticky {
+  display: none;
+  position: fixed;
+  z-index: 60;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 10px 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(160deg, rgba(36, 33, 29, 0.98), rgba(18, 16, 14, 0.98));
+  border: 1px solid rgba(var(--acc-rgb), 0.28);
+  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.9);
+  transform: translateY(calc(100% + 36px));
+  transition: transform 0.35s var(--ease-out);
+}
+.tb-sticky-on .tb-sticky { transform: none; }
+.tb-sticky-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--faint);
+}
+.tb-sticky-price { display: flex; align-items: baseline; gap: 8px; font-family: var(--sans); }
+.tb-sticky-price b { font-size: 20px; font-weight: 800; color: var(--hi); line-height: 1; }
+.tb-sticky-price s { font-family: var(--mono); font-size: 11px; color: var(--faint); }
+.tb-sticky .tb-btn { padding: 13px 18px; font-size: 12.5px; }
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .tc-hero__grid { grid-template-columns: 1fr; }
+  .tb-buyrow { grid-template-columns: 1fr; }
+  .tb-buy { order: -1; }
+}
+@media (max-width: 900px) {
+  .tb-sticky { display: flex; }
+  .tb-req { grid-template-columns: 1fr; }
+  .tb-req > div + div { border-left: 0; border-top: 1px solid var(--hair); }
+}
+@media (max-width: 767px) {
+  .tb-nav-links { display: none; }
+  .tb-menu-btn { display: inline-flex; }
+  .tb-specs { grid-template-columns: 1fr; }
+  .tb-spec { padding: 20px 0; }
+  .tb-spec:nth-child(even) { padding-left: 0; border-left: 0; border-top: 1px solid var(--hair); }
+  .sig-footer { grid-template-columns: 1fr; }
+  .tb-footer { padding-bottom: 104px; }
+}
+@media (max-width: 640px) {
+  .sig-board svg.sig-svg-desktop { display: none; }
+  .sig-board svg.sig-svg-mobile { display: block; }
+  .tb-ab-chips { width: 100%; }
+  .tb-ab-chip { flex: 1 1 0; padding: 11px 6px; min-width: 0; }
+  .tb-cmp th, .tb-cmp td { padding: 12px 8px 12px 0; font-size: 13px; }
+  .tb-cmp th { font-size: 10px; letter-spacing: 0.1em; }
+  .tb-cmp td:nth-child(2), .tb-cmp td:nth-child(3) { font-size: 10.5px; overflow-wrap: break-word; }
+  .tb-cmp th:first-child, .tb-cmp td:first-child { width: 38%; }
+  .tb-cmp th:nth-child(2), .tb-cmp td:nth-child(2) { width: 31%; }
+  .tb-herobuy-btns .tb-btn { flex: 1 1 auto; }
+  .tb-herobuy-btns .tb-btn-ghost { flex: 1 1 auto; }
+}
+@media (max-width: 480px) {
+  .tb-hide-xs { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .tb-bg-fog, .tb-btn, .tb-btn-ghost, .tb-sticky, .tb-nav-links a.tb-navbuy { animation: none !important; transition: none !important; }
+  .tb-ticker { overflow-x: auto; }
+  .tb-ticker-track { animation: none !important; }
+}
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
-<div style="position:relative;">
+<div class="tb-bg" aria-hidden="true">
+  <div class="tb-bg-fog" style="width:78vw; height:78vw; left:-18%; top:-16%; background:radial-gradient(circle at 50% 50%, rgba(0,253,220,0.08) 0%, rgba(0,253,220,0.045) 22%, rgba(0,253,220,0.02) 42%, transparent 62%); animation:tb-fog 34s ease-in-out infinite;"></div>
+  <div class="tb-bg-fog" style="width:68vw; height:68vw; right:-18%; top:42%; background:radial-gradient(circle at 50% 50%, rgba(0,210,196,0.07) 0%, rgba(0,210,196,0.04) 22%, rgba(0,210,196,0.018) 42%, transparent 62%); animation:tb-fog 41s ease-in-out infinite reverse;"></div>
+</div>
+<div class="tb-grain" aria-hidden="true"></div>
 
-  <div class="tb-bg">
-    <div class="tb-bg-fog" style="width:82vw; height:82vw; left:-16%; top:-14%; background:radial-gradient(circle at 50% 50%, rgba(0,253,220,0.08) 0%, rgba(0,253,220,0.05) 22%, rgba(0,253,220,0.02) 42%, transparent 62%); animation:tb-fog 34s ease-in-out infinite;"></div>
-    <div class="tb-bg-fog" style="width:70vw; height:70vw; right:-22%; top:22%; background:radial-gradient(circle at 50% 50%, rgba(255,92,72,0.06) 0%, rgba(255,92,72,0.035) 24%, rgba(255,92,72,0.012) 44%, transparent 62%); animation:tb-fog 41s ease-in-out infinite reverse;"></div>
-    <div class="tb-bg-grid"></div>
-    <div class="tb-bg-grain"></div>
-  </div>
-
-  <!-- Soft clip transfer curve as background art, with one light travelling along it. -->
-  <div class="tb-curve" aria-hidden="true">
-    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="tb-cg" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stop-color="#00FDDC" stop-opacity="0"/>
-          <stop offset=".35" stop-color="#00FDDC" stop-opacity=".16"/>
-          <stop offset=".7" stop-color="#00FDDC" stop-opacity=".1"/>
-          <stop offset="1" stop-color="#FF5C48" stop-opacity="0"/>
-        </linearGradient>
-        <radialGradient id="tb-dot"><stop offset="0" stop-color="#00FDDC" stop-opacity=".9"/><stop offset="1" stop-color="#00FDDC" stop-opacity="0"/></radialGradient>
-      </defs>
-      <path id="tb-cpath" d="M-40 760 C 420 760, 600 752, 760 560 S 1040 236, 1640 232" fill="none" stroke="url(#tb-cg)" stroke-width="1.5"/>
-      <path d="M-40 760 C 420 760, 600 752, 760 560 S 1040 236, 1640 232" fill="none" stroke="url(#tb-cg)" stroke-width="14" opacity=".12"/>
-      <circle class="tb-curve-dot" r="40" fill="url(#tb-dot)" opacity=".5">
-        <animateMotion dur="11s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"><mpath href="#tb-cpath"/></animateMotion>
-      </circle>
+<!-- Top Navigation -->
+<nav class="tb-nav" aria-label="Main navigation">
+  <a href="/" class="tb-brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="6" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.75"/>
+      <rect x="25" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="1"/>
+      <rect x="44" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.75"/>
+      <rect x="6" y="25" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+      <rect x="25" y="25" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.88"/>
+      <rect x="44" y="25" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+      <rect x="6" y="44" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+      <rect x="25" y="44" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.7"/>
+      <rect x="44" y="44" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
     </svg>
+    <span>TAGOBEATS</span>
+  </a>
+
+  <div class="tb-nav-links">
+    <a href="/">HOME</a>
+    <a href="/tagoclip">TAGOCLIP FREE</a>
+    <a href="/loops">LOOPS</a>
+    <a href="/music">MUSIC</a>
+    <a href="https://tagobeats.moonbase.sh/" data-tb-store="buy" class="tb-navbuy" data-moonbase-if="!product.tagoclip-pro.owned">BUY · <span data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price>$49</span></a>
   </div>
 
-  <nav style="position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:clamp(20px,3vw,34px) clamp(24px,6vw,120px); background:linear-gradient(180deg, rgba(18,16,14,0.9), transparent);">
-    <a href="/" style="display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--text);">
-      <span style="width:8px; height:8px; border-radius:50%; background:var(--acc); display:block;"></span>
-      <span style="font-weight:700; font-size:15px; letter-spacing:0.18em;">TAGOBEATS</span>
-    </a>
-    <div style="display:flex; align-items:center; gap:clamp(18px,3vw,40px);">
-      <a href="/tagoclip" class="tb-hide-mobile" style="text-decoration:none; color:rgba(236,231,222,0.7); font-size:13px; letter-spacing:0.14em; font-weight:600;">TAGOCLIP FREE</a>
-      <a href="/" style="text-decoration:none; color:rgba(236,231,222,0.7); font-size:13px; letter-spacing:0.18em; font-weight:600;">HOME</a>
-      <a href="https://tagobeats.moonbase.sh/" data-tb-store="buy" class="tb-cta tb-navbuy" data-moonbase-if="!product.tagoclip-pro.owned">BUY · <span data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price>$49</span></a>
+  <button type="button" id="tb-menu-btn" class="tb-menu-btn" aria-expanded="false" aria-controls="tb-drawer">MENU</button>
+</nav>
+
+<!-- Mobile Drawer -->
+<div id="tb-drawer" class="tb-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <button type="button" id="tb-drawer-close" class="tb-drawer__close">CLOSE</button>
+  <a href="#hear-it">Hear it</a>
+  <a href="#signal-path">Signal path</a>
+  <a href="#free-vs-pro">Free vs Pro</a>
+  <a href="/tagoclip">TagoClip Free</a>
+  <a href="/loops">Loops</a>
+  <a href="/music">Music</a>
+  <a href="/">Home</a>
+</div>
+
+<main>
+
+  <!-- ====================================================================
+       1. SPLIT HERO (above the fold)
+       ==================================================================== -->
+  <section class="tc-hero" aria-label="TagoClip Pro overview">
+    <div class="tc-hero__grid">
+      <div class="tc-hero__copy">
+        <p class="tb-eyebrow">Tago Plugins · Pro</p>
+        <h1>TagoClip <span>Pro</span></h1>
+        <p class="tc-hero__tagline">The FL clipper, everywhere.</p>
+        <p class="tc-hero__sub">Same curve, modern engine. The FL soft clip sound with anti-aliased clipping, true peak control and level-matched A/B, in every DAW.</p>
+
+        <div id="tb-herobuy" class="tb-herobuy">
+          <div class="tb-sale" hidden data-tb-intro>
+            <span class="tb-sale-tag">-40%</span>
+            <span class="tb-sale-text">LAUNCH PRICE <b data-tb-days>ENDS DEC 4</b></span>
+          </div>
+          <div class="tb-herobuy-btns" data-moonbase-if="!product.tagoclip-pro.owned">
+            <a href="https://tagobeats.moonbase.sh/" data-tb-store="buy" class="tb-btn">
+              BUY FOR <span data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price>$49</span><s hidden data-tb-intro data-tb-was data-moonbase-render="product.tagoclip-pro.original_price">$49</s> <span aria-hidden="true">→</span>
+            </a>
+            <a href="https://tagobeats.moonbase.sh/" data-tb-store="trial" class="tb-btn-ghost">
+              TRY <span class="tb-hide-xs">7 DAYS </span>FREE
+            </a>
+          </div>
+          <div class="tb-herobuy-btns" hidden data-moonbase-if="product.tagoclip-pro.owned">
+            <a href="https://tagobeats.moonbase.sh/" data-tb-store="download" class="tb-btn">DOWNLOAD <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="tb-note">
+            <span>ONE-TIME PURCHASE</span>
+            <span>3 ACTIVATIONS</span>
+            <span>TRIAL WITHOUT ACCOUNT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tc-hero__stage">
+        <div class="tc-frame">
+          <img class="tc-frame__poster" src="uploads_opt/TagoClipPro_mail_still.jpg" alt="TagoClip Pro interface with live clipped waveform" decoding="async">
+          <iframe id="tb-pro-ui" data-tb-pro-demo="" data-src="demos/tagoclip-pro-ui/index.html?embed=1" title="TagoClip Pro live interface" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <p class="tc-hero__caption">V1.1.0 · MACOS 11+ AU/VST3/AAX · WINDOWS VST3</p>
+      </div>
     </div>
-  </nav>
+  </section>
 
-  <main style="position:relative; z-index:1; padding:clamp(120px,17vh,180px) clamp(16px,6vw,120px) clamp(40px,7vh,80px);">
+  <!-- ====================================================================
+       1B. 4 SPECS + BUY CARD
+       ==================================================================== -->
+  <div class="tb-buyrow">
+    <div class="tb-specs" data-reveal>
+      <div class="tb-spec"><b>01 · 3 CURVES</b><span>Fruity, Brick and Silky. Fruity is the FL soft clip, measured and cloned.</span></div>
+      <div class="tb-spec"><b>02 · ADAA UP TO 4X</b><span>Anti-aliased clipping, so hard drive stays clean up top at low CPU.</span></div>
+      <div class="tb-spec"><b>03 · TRUE PEAK</b><span>A ceiling down to -12 dBTP, sitting last after mix and output.</span></div>
+      <div class="tb-spec"><b>04 · AUTO GAIN</b><span>Level-matched A/B, so you hear the clip and not just louder.</span></div>
+    </div>
 
-    <!-- Hero -->
-    <section style="max-width:1160px; margin:0 auto;">
-      <!-- Desktop: copy left, plugin right. Below 1024px they stack. -->
-      <div class="tb-herogrid">
-      <div class="tb-hero">
-        <div>
-          <div class="tb-eyebrow" style="margin-bottom:18px;">Tago Plugins · Pro</div>
-          <h1 style="margin:0 0 16px; font-size:clamp(46px,7.4vw,96px); font-weight:800; letter-spacing:-0.04em; line-height:0.9; color:var(--hi);">TagoClip<span style="color:var(--acc);"> Pro</span></h1>
-          <p style="margin:0 0 14px; font-size:clamp(20px,2.1vw,28px); font-weight:700; letter-spacing:-0.015em; color:var(--hi);">The FL clipper, everywhere.</p>
-          <p style="margin:0; max-width:560px; font-size:clamp(16px,1.35vw,18px); line-height:1.65; color:var(--dim);">Same curve, modern engine. The FL soft clip sound with anti-aliased clipping, true peak control and level-matched A/B, in every DAW.</p>
+    <aside class="tb-buy" aria-label="Buy TagoClip Pro" data-tb-hides-sticky data-reveal style="--i: 1">
+      <div class="tb-buy__top">
+        <span class="tb-sale" hidden data-tb-intro style="margin-bottom:0;"><span class="tb-sale-tag">-40%</span><span class="tb-sale-text">LAUNCH PRICE</span></span>
+        <span class="tb-eyebrow" data-tb-regular>PERPETUAL LICENSE</span>
+      </div>
+      <div class="tb-buy__price-row">
+        <span class="tb-buy__price" data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price>$49</span>
+        <s class="tb-was" hidden data-tb-intro data-tb-was data-moonbase-render="product.tagoclip-pro.original_price">$49</s>
+      </div>
+      <div class="tb-save" hidden data-tb-intro>YOU SAVE 40% · <b data-tb-days>ENDS DEC 4</b></div>
 
-          <!-- First buy button, above the fold on every screen. When it scrolls
-               away, the sticky buy button takes over (js/tagoclip-pro-cta.js). -->
-          <div id="tb-herobuy" class="tb-herobuy">
-            <!-- Sale badge. "−40%" is static text: 20 off 49 is 40.8 %, so it
-                 understates. Change it if the Moonbase discount changes. -->
-            <div class="tb-sale" hidden data-tb-intro>
-              <span class="tb-sale-tag">−40%</span>
-              <span class="tb-sale-text">LAUNCH PRICE<span aria-hidden="true">·</span><b data-tb-days>ENDS DEC 4</b></span>
-            </div>
-            <div class="tb-herobuy-btns" data-moonbase-if="!product.tagoclip-pro.owned">
-              <a href="https://tagobeats.moonbase.sh/" data-tb-store="buy" class="tb-cta tb-btn tb-shine">BUY FOR <span data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price>$49</span><s hidden data-tb-intro data-tb-was data-moonbase-render="product.tagoclip-pro.original_price">$49</s><span aria-hidden="true" style="font-size:17px; line-height:1;">→</span></a>
-              <a href="https://tagobeats.moonbase.sh/" data-tb-store="trial" class="tb-cta-ghost tb-btn-ghost">TRY&nbsp;<span class="tb-hide-xs">7 DAYS&nbsp;</span>FREE</a>
-            </div>
-            <div class="tb-herobuy-btns" hidden data-moonbase-if="product.tagoclip-pro.owned">
-              <a href="https://tagobeats.moonbase.sh/" data-tb-store="download" class="tb-cta tb-btn">DOWNLOAD <span aria-hidden="true" style="font-size:17px; line-height:1;">↓</span></a>
-            </div>
-            <div class="tb-note">
-              <span>PAY ONCE · NO SUBSCRIPTION</span>
-              <span>TRIAL WITHOUT ACCOUNT</span>
-            </div>
-          </div>
-        </div>
-
+      <div class="tb-buy__actions" data-moonbase-if="!product.tagoclip-pro.owned">
+        <a href="https://tagobeats.moonbase.sh/" data-tb-store="buy" class="tb-btn">BUY NOW <span aria-hidden="true">→</span></a>
+        <a href="https://tagobeats.moonbase.sh/" data-tb-store="trial" class="tb-btn-ghost">TRY FREE FOR 7 DAYS</a>
+      </div>
+      <div class="tb-buy__actions" hidden data-moonbase-if="product.tagoclip-pro.owned">
+        <a href="https://tagobeats.moonbase.sh/" data-tb-store="download" class="tb-btn">DOWNLOAD <span aria-hidden="true">↓</span></a>
+        <div style="font-family:var(--mono); font-size:11px; letter-spacing:0.14em; color:var(--acc); text-align:center;">ALREADY IN YOUR LIBRARY</div>
       </div>
 
-      <div class="tb-stage">
-        <div class="tb-frame">
-          <iframe id="tb-pro-ui" src="demos/tagoclip-pro-ui/index.html?embed=1" title="TagoClip Pro interface" tabindex="-1" aria-hidden="true"></iframe>
-        </div>
+      <div class="tb-buy__meta">
+        PERPETUAL LICENSE · 3 ACTIVATIONS<br>
+        MACOS 11+ AU/VST3/AAX · WINDOWS VST3<br>
+        TRIAL WITHOUT ACCOUNT
       </div>
+    </aside>
+  </div>
+
+  <!-- ====================================================================
+       2. HEAR IT (4-Curve Lockstep A/B Player)
+       ==================================================================== -->
+  <section class="tb-sec" id="hear-it" aria-label="Audio demo">
+    <div class="tb-sec-head-row" data-reveal>
+      <div>
+        <p class="tb-eyebrow">Hear it</p>
+        <h2>Same master, same peak level.</h2>
       </div>
+      <span class="tb-sec-meta">4 CURVES · LOCKSTEP A/B</span>
+    </div>
 
-      <div class="tb-buyrow">
-        <div class="tb-specs">
-          <div class="tb-spec"><b>3 CURVES</b><span>Fruity, Brick and Silky. Fruity is the FL soft clip, measured and cloned.</span></div>
-          <div class="tb-spec"><b>ADAA UP TO 4X</b><span>Anti-aliased clipping, so hard drive stays clean up top.</span></div>
-          <div class="tb-spec"><b>TRUE PEAK</b><span>A ceiling down to −12 dBTP, the very last stage after mix and output.</span></div>
-          <div class="tb-spec"><b>AUTO GAIN</b><span>Level-matched A/B, so you hear the clip and not just louder.</span></div>
-        </div>
-        <aside class="tb-buy" aria-label="Buy TagoClip Pro" data-tb-hides-sticky>
-          <!-- Prices are rendered live from Moonbase. The static text is what shows
-               before the storefront has loaded, or if it never does. During the
-               intro period that static state is the launch price ($29, badge,
-               strikethrough), so nothing jumps when Moonbase answers. The small
-               script above moonbase.js puts the regular price back once the
-               intro period is over. -->
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
-            <span class="tb-sale" hidden data-tb-intro><span class="tb-sale-tag">−40%</span><span class="tb-sale-text">LAUNCH PRICE</span></span>
-            <span data-tb-regular style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--faint);">PERPETUAL LICENSE</span>
-          </div>
-          <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:8px;">
-            <span data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price style="font-size:58px; font-weight:800; letter-spacing:-0.04em; line-height:1; color:var(--hi);">$49</span>
-            <s class="tb-was" hidden data-tb-intro data-tb-was data-moonbase-render="product.tagoclip-pro.original_price">$49</s>
-          </div>
-          <div class="tb-save" hidden data-tb-intro>YOU SAVE 40% · <b data-tb-days>ENDS DEC 4</b></div>
-          <div style="height:22px;"></div>
-          <div data-moonbase-if="!product.tagoclip-pro.owned">
-            <a href="https://tagobeats.moonbase.sh/" data-tb-store="buy" class="tb-cta" style="text-decoration:none; color:var(--deep); background:var(--acc); font-weight:800; font-size:14px; letter-spacing:0.12em; padding:18px 24px; border-radius:3px; display:flex; align-items:center; justify-content:center; gap:12px;">
-              BUY NOW <span style="font-size:17px; line-height:1;">→</span>
-            </a>
-            <a href="https://tagobeats.moonbase.sh/" data-tb-store="trial" class="tb-cta-ghost" style="margin-top:10px; text-decoration:none; color:var(--text); background:transparent; border:1px solid rgba(236,231,222,0.22); font-weight:700; font-size:13px; letter-spacing:0.12em; padding:15px 24px; border-radius:3px; display:flex; align-items:center; justify-content:center;">
-              TRY FREE FOR 7 DAYS
-            </a>
-          </div>
-          <div hidden data-moonbase-if="product.tagoclip-pro.owned">
-            <a href="https://tagobeats.moonbase.sh/" data-tb-store="download" class="tb-cta" style="text-decoration:none; color:var(--deep); background:var(--acc); font-weight:800; font-size:14px; letter-spacing:0.12em; padding:18px 24px; border-radius:3px; display:flex; align-items:center; justify-content:center; gap:12px;">
-              DOWNLOAD <span style="font-size:17px; line-height:1;">↓</span>
-            </a>
-            <div style="margin-top:10px; font-family:var(--mono); font-size:11px; letter-spacing:0.14em; color:var(--acc); text-align:center;">ALREADY IN YOUR LIBRARY</div>
-          </div>
-          <div style="margin-top:18px; font-family:var(--mono); font-size:10px; letter-spacing:0.14em; line-height:1.9; color:var(--faint);">PERPETUAL LICENSE · 3 ACTIVATIONS<br>MACOS 11+ AU/VST3/AAX · WINDOWS VST3<br>TRIAL WITHOUT ACCOUNT</div>
-        </aside>
+    <p class="tb-lede" data-reveal style="--i: 1">The clipper takes the peaks, so everything else comes up. Hit play, then switch curves while it runs.</p>
+
+    <div class="tb-card tb-ab" data-ab-player data-ab-id="master" data-reveal style="--i: 2">
+      <button type="button" class="tb-play-btn" data-ab-play aria-label="Play demo">
+        <svg data-ab-icon-play width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2.5v13l11-6.5z"/></svg>
+        <svg data-ab-icon-pause width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" style="display:none;"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z"/></svg>
+      </button>
+      <div class="tb-ab-track">
+        <div class="tb-ab-title">Dive inside, by TagoBeats</div>
+        <div class="tb-progress"><div data-ab-bar></div></div>
+        <div class="tb-ab-meta">DRIVE +10 DB · THRESHOLD 60 · ADAA 4X · ALL PEAKS AT -1 DBTP</div>
       </div>
-      <div class="tb-cmp">
-        <h2 class="tb-eyebrow">Free vs Pro</h2>
-        <table>
-          <thead><tr><th scope="col" aria-label="Feature"></th><th scope="col">TagoClip</th><th scope="col" class="tb-cmp-pro">TagoClip Pro</th></tr></thead>
-          <tbody>
-            <tr><td>The FL soft clip curve, plus two more</td><td class="tb-cmp-yes">✓</td><td class="tb-cmp-yes">✓</td></tr>
-            <tr><td>Mono low end, delta listening, mix</td><td class="tb-cmp-yes">✓</td><td class="tb-cmp-yes">✓</td></tr>
-            <tr><td>Anti-aliasing</td><td>Oversampling up to 8x</td><td>ADAA up to 4x. Measures cleaner than 8x oversampling at about half the processing load (<a href="https://robinbusse.dev/writing/adaa-vs-oversampling" style="color:var(--acc);">how I measured it</a>)</td></tr>
-            <tr><td>True peak ceiling, the very last stage</td><td class="tb-cmp-no">–</td><td class="tb-cmp-yes">✓</td></tr>
-            <tr><td>Auto gain with level-matched A/B</td><td class="tb-cmp-no">–</td><td class="tb-cmp-yes">✓</td></tr>
-          </tbody>
-        </table>
-        <p class="tb-cmp-note"><a href="/tagoclip">Free</a> stays free.</p>
+      <div class="tb-ab-chips" data-ab-chips>
+        <button type="button" class="tb-ab-chip" data-variant="dry" data-active="1"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 2 L22 2" class="tb-ab-ceil"/><path d="M2 14 L22 2"/></svg>DRY</button>
+        <button type="button" class="tb-ab-chip" data-variant="fruity" data-active="0"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 2 L22 2" class="tb-ab-ceil"/><path d="M2 14 L13 5 Q16 2 22 2"/></svg>FRUITY</button>
+        <button type="button" class="tb-ab-chip" data-variant="silky" data-active="0"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 2 L22 2" class="tb-ab-ceil"/><path d="M2 14 Q9 6 13 4 Q17 2 22 2"/></svg>SILKY</button>
+        <button type="button" class="tb-ab-chip" data-variant="brick" data-active="0"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 2 L22 2" class="tb-ab-ceil"/><path d="M2 14 L14 2 L22 2"/></svg>BRICK</button>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Listen. Rendered offline through the shipping engine (TagoClipProRender),
-         then every version gain-matched to the same true peak (-1.5 dBTP before
-         mp3), so the loudness gain the clipper buys is what you hear. -->
-    <section class="tb-sec" aria-label="Audio demo">
-      <h2 class="tb-eyebrow">Hear it</h2>
-      <p class="tb-lede">Same master, same peak level. The clipper takes the peaks, so everything else comes up. Hit play, then switch while it runs.</p>
-
-      <div class="tb-card tb-ab" data-ab-player data-ab-id="master">
-        <button type="button" class="tb-play-btn" data-ab-play aria-label="Play demo">
-          <svg data-ab-icon-play width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2.5v13l11-6.5z"/></svg>
-          <svg data-ab-icon-pause width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" style="display:none;"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z"/></svg>
-        </button>
-        <div class="tb-ab-track">
-          <div class="tb-ab-title">Dive inside, by TagoBeats</div>
-          <div class="tb-progress"><div data-ab-bar></div></div>
-          <div class="tb-ab-meta">DRIVE +10 DB · THRESHOLD 60 · ADAA 4X · ALL PEAKS AT −1 DBTP</div>
-        </div>
-        <div class="tb-ab-chips" data-ab-chips>
-          <button type="button" class="tb-ab-chip" data-variant="dry" data-active="1"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 2 L22 2" class="tb-ab-ceil"/><path d="M2 14 L22 2"/></svg>DRY</button>
-          <button type="button" class="tb-ab-chip" data-variant="fruity" data-active="0"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 2 L22 2" class="tb-ab-ceil"/><path d="M2 14 L13 5 Q16 2 22 2"/></svg>FRUITY</button>
-          <button type="button" class="tb-ab-chip" data-variant="silky" data-active="0"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 2 L22 2" class="tb-ab-ceil"/><path d="M2 14 Q9 6 13 4 Q17 2 22 2"/></svg>SILKY</button>
-          <button type="button" class="tb-ab-chip" data-variant="brick" data-active="0"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 2 L22 2" class="tb-ab-ceil"/><path d="M2 14 L14 2 L22 2"/></svg>BRICK</button>
-        </div>
+  <!-- ====================================================================
+       3. SIGNAL PATH (Unpinned scroll-drawn 6-stage chain + Delta tap)
+       ==================================================================== -->
+  <section class="tb-sec" id="signal-path" aria-labelledby="sig-title">
+    <div class="tb-sec-head-row" data-reveal>
+      <div>
+        <p class="tb-eyebrow">The signal path</p>
+        <h2 id="sig-title">In to out, ceiling last.</h2>
       </div>
-    </section>
+      <p class="sig-readout" aria-live="off">CHAIN PROGRESS <b data-sig-pct>0%</b></p>
+    </div>
 
-    <!-- Signal path, mirrors the chain comment in plugin/ClipEngine.h -->
-    <section class="tb-sec" aria-label="Signal path">
-      <h2 class="tb-eyebrow">The signal path</h2>
-      <p class="tb-lede">In to out, in this order. The ceiling always comes last, so nothing gets past it.</p>
+    <div class="sig-board" data-sig-board data-reveal style="--i: 1">
+      <!-- Desktop Horizontal Chain -->
+      <svg class="sig-svg-desktop" data-sig-svg="desktop" viewBox="0 0 1052 276" xmlns="http://www.w3.org/2000/svg" font-family="'Martian Mono',monospace" role="img" aria-label="Signal flow diagram: input, mono low, drive, clip with ADAA 4x, mix, auto gain, true peak ceiling, output, and delta tap">
+        <!-- Ghost route -->
+        <g fill="none" stroke="rgba(236,231,222,0.12)" stroke-width="2" stroke-dasharray="3 6">
+          <path d="M 24 104 L 1024 104"/>
+          <path d="M 526 104 L 526 226 L 560 226"/>
+        </g>
 
-      <div class="tb-card tb-sig">
-        <svg class="tb-sig-desktop" viewBox="0 0 1040 290" xmlns="http://www.w3.org/2000/svg" font-family="'Martian Mono',monospace" role="img" aria-label="Signal flow: input, mono low, drive, clip, mix, auto gain, true peak ceiling, output, with a delta tap after the clipper">
-          <defs>
-            <clipPath id="tb-sig-inwin"><rect x="8" y="38" width="64" height="48"/></clipPath>
-            <clipPath id="tb-sig-outwin"><rect x="946" y="38" width="64" height="48"/></clipPath>
-          </defs>
-          <line x1="30" y1="110" x2="1010" y2="110" stroke="rgba(0,253,220,0.22)" stroke-width="2"/>
+        <!-- Drawn legs -->
+        <g fill="none" stroke="#00FDDC" stroke-width="2.2" stroke-linecap="round">
+          <path data-leg="0" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 24 104 L 172 104"/>
+          <path data-leg="1" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 172 104 L 312 104"/>
+          <path data-leg="2" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 312 104 L 508 104"/>
+          <path data-leg="3" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 508 104 L 660 104"/>
+          <path data-leg="4" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 660 104 L 816 104"/>
+          <path data-leg="5" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 816 104 L 1024 104"/>
+          <path data-leg="6" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="rgba(0,253,220,0.8)" stroke-width="1.9" d="M 526 104 L 526 226 L 560 226"/>
+        </g>
 
-          <g clip-path="url(#tb-sig-inwin)"><g class="tb-sig-wave">
-            <path d="M8 62 q8 -22 16 0 q8 22 16 0 q8 -22 16 0 q8 22 16 0 q8 -22 16 0 q8 22 16 0" stroke="var(--sig-accent)" stroke-width="1.6" fill="none" opacity="0.85"/>
-          </g></g>
-          <text x="8" y="98" font-size="10" fill="var(--sig-dim)">IN</text>
-          <circle cx="30" cy="110" r="4" fill="var(--sig-accent)"/>
-          <circle class="tb-sig-dot" r="3" fill="var(--sig-accent)" opacity="0.55"/>
+        <!-- Terminals -->
+        <circle cx="24" cy="104" r="4.5" fill="#00FDDC"/>
+        <text x="24" y="88" font-size="10" fill="rgba(236,231,222,0.52)" text-anchor="middle">IN</text>
+        <circle cx="1024" cy="104" r="4.5" fill="#00FDDC"/>
+        <text x="1024" y="88" font-size="10" fill="rgba(236,231,222,0.52)" text-anchor="middle">OUT</text>
 
-          <text x="134" y="64" font-size="9" fill="var(--sig-faint)" text-anchor="middle">01</text>
-          <rect x="80" y="78" width="108" height="64" rx="2" fill="var(--sig-surface)" stroke="var(--sig-hairline)"/>
-          <text x="134" y="105" font-size="12" font-weight="600" fill="var(--sig-hi)" text-anchor="middle" letter-spacing="1.5">MONO LOW</text>
-          <text x="134" y="126" font-size="9.5" fill="var(--sig-dim)" text-anchor="middle">side highpass</text>
-          <path d="M198 110 l14 0 m-5 -4 l5 4 l-5 4" stroke="var(--sig-accent)" stroke-width="1.6" fill="none"/>
+        <!-- 01 MONO LOW -->
+        <g class="sig-node" data-sig-stage="0" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 01: Mono Low">
+          <text x="114" y="58" font-size="9" fill="rgba(236,231,222,0.36)" text-anchor="middle">01</text>
+          <rect x="56" y="72" width="116" height="64" rx="5" fill="#171513" stroke="rgba(236,231,222,0.14)"/>
+          <text class="sig-node-title" x="114" y="99" font-size="11" font-weight="600" fill="#F2EEE6" text-anchor="middle" letter-spacing="1.2">MONO LOW</text>
+          <text x="114" y="119" font-size="8.8" fill="rgba(236,231,222,0.52)" text-anchor="middle">side highpass</text>
+        </g>
 
-          <text x="276" y="64" font-size="9" fill="var(--sig-faint)" text-anchor="middle">02</text>
-          <rect x="222" y="78" width="108" height="64" rx="2" fill="var(--sig-surface)" stroke="var(--sig-hairline)"/>
-          <text x="276" y="105" font-size="12" font-weight="600" fill="var(--sig-hi)" text-anchor="middle" letter-spacing="1.5">DRIVE</text>
-          <text x="276" y="126" font-size="9.5" fill="var(--sig-dim)" text-anchor="middle">into the curve</text>
-          <path d="M340 110 l14 0 m-5 -4 l5 4 l-5 4" stroke="var(--sig-accent)" stroke-width="1.6" fill="none"/>
+        <!-- 02 DRIVE -->
+        <g class="sig-node" data-sig-stage="1" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 02: Drive">
+          <text x="258" y="58" font-size="9" fill="rgba(236,231,222,0.36)" text-anchor="middle">02</text>
+          <rect x="204" y="72" width="108" height="64" rx="5" fill="#171513" stroke="rgba(236,231,222,0.14)"/>
+          <text class="sig-node-title" x="258" y="99" font-size="11" font-weight="600" fill="#F2EEE6" text-anchor="middle" letter-spacing="1.2">DRIVE</text>
+          <text x="258" y="119" font-size="8.8" fill="rgba(236,231,222,0.52)" text-anchor="middle">into the curve</text>
+        </g>
 
-          <text x="439" y="48" font-size="9" fill="var(--sig-faint)" text-anchor="middle">03</text>
-          <rect x="364" y="58" width="150" height="104" rx="2" fill="var(--sig-surface)" stroke="rgba(0,253,220,0.45)"/>
-          <text x="439" y="83" font-size="12" font-weight="600" fill="var(--sig-accent)" text-anchor="middle" letter-spacing="1.5">CLIP</text>
-          <g transform="translate(394,94)">
-            <line x1="0" y1="54" x2="90" y2="54" stroke="var(--sig-faint)" stroke-width="1"/>
-            <line x1="0" y1="54" x2="0" y2="0" stroke="var(--sig-faint)" stroke-width="1"/>
-            <line x1="0" y1="3" x2="90" y2="3" stroke="var(--sig-faint)" stroke-width="1" stroke-dasharray="3 4"/>
-            <path d="M0 54 L51 3 L90 3" stroke="var(--sig-dim)" stroke-width="1.2" fill="none" opacity="0.6"/>
-            <path d="M0 54 Q28 24 48 12 Q66 4 90 3" stroke="var(--sig-dim)" stroke-width="1.2" fill="none" opacity="0.6"/>
-            <path d="M0 54 L52 15 Q64 5 90 3" stroke="var(--sig-accent)" stroke-width="2" fill="none"/>
+        <!-- 03 CLIP -->
+        <g class="sig-node" data-sig-stage="2" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 03: Clip ADAA 4x">
+          <text x="426" y="40" font-size="9" fill="rgba(236,231,222,0.36)" text-anchor="middle">03</text>
+          <rect x="344" y="52" width="164" height="104" rx="5" fill="#171513" stroke="rgba(0,253,220,0.36)"/>
+          <text class="sig-node-title" x="426" y="76" font-size="11" font-weight="600" fill="#00FDDC" text-anchor="middle" letter-spacing="1.3">CLIP · ADAA 4X</text>
+          <g transform="translate(381,86)">
+            <line x1="0" y1="48" x2="90" y2="48" stroke="rgba(236,231,222,0.22)" stroke-width="1"/>
+            <line x1="0" y1="48" x2="0" y2="2" stroke="rgba(236,231,222,0.22)" stroke-width="1"/>
+            <line x1="0" y1="4" x2="90" y2="4" stroke="rgba(236,231,222,0.2)" stroke-width="1" stroke-dasharray="3 4"/>
+            <path d="M0 48 L50 4 L90 4" stroke="rgba(236,231,222,0.4)" stroke-width="1.2" fill="none"/>
+            <path d="M0 48 Q28 20 48 10 Q66 4 90 4" stroke="rgba(236,231,222,0.4)" stroke-width="1.2" fill="none"/>
+            <path d="M0 48 L52 14 Q64 5 90 4" stroke="#00FDDC" stroke-width="2" fill="none"/>
           </g>
-          <text x="439" y="178" font-size="9.5" fill="var(--sig-dim)" text-anchor="middle">3 curves · ADAA 4x</text>
+          <text x="426" y="174" font-size="8.8" fill="rgba(236,231,222,0.52)" text-anchor="middle">Fruity · Silky · Brick</text>
+        </g>
 
-          <circle cx="531" cy="110" r="3.5" fill="#0E0D0C" stroke="var(--sig-faint)" stroke-width="1.5"/>
+        <!-- 04 MIX -->
+        <g class="sig-node" data-sig-stage="3" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 04: Mix">
+          <text x="604" y="58" font-size="9" fill="rgba(236,231,222,0.36)" text-anchor="middle">04</text>
+          <rect x="548" y="72" width="112" height="64" rx="5" fill="#171513" stroke="rgba(236,231,222,0.14)"/>
+          <text class="sig-node-title" x="604" y="99" font-size="11" font-weight="600" fill="#F2EEE6" text-anchor="middle" letter-spacing="1.2">MIX</text>
+          <text x="604" y="119" font-size="8.8" fill="rgba(236,231,222,0.52)" text-anchor="middle">parallel blend</text>
+        </g>
 
-          <text x="602" y="64" font-size="9" fill="var(--sig-faint)" text-anchor="middle">04</text>
-          <rect x="548" y="78" width="108" height="64" rx="2" fill="var(--sig-surface)" stroke="var(--sig-hairline)"/>
-          <text x="602" y="105" font-size="12" font-weight="600" fill="var(--sig-hi)" text-anchor="middle" letter-spacing="1.5">MIX</text>
-          <text x="602" y="126" font-size="9.5" fill="var(--sig-dim)" text-anchor="middle">parallel blend</text>
-          <path d="M666 110 l14 0 m-5 -4 l5 4 l-5 4" stroke="var(--sig-accent)" stroke-width="1.6" fill="none"/>
+        <!-- 05 AUTO GAIN -->
+        <g class="sig-node" data-sig-stage="4" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 05: Auto Gain">
+          <text x="754" y="58" font-size="9" fill="rgba(236,231,222,0.36)" text-anchor="middle">05</text>
+          <rect x="692" y="72" width="124" height="64" rx="5" fill="#171513" stroke="rgba(236,231,222,0.14)"/>
+          <text class="sig-node-title" x="754" y="99" font-size="11" font-weight="600" fill="#F2EEE6" text-anchor="middle" letter-spacing="1.1">AUTO GAIN</text>
+          <text x="754" y="119" font-size="8.8" fill="rgba(236,231,222,0.52)" text-anchor="middle">level-matched</text>
+        </g>
 
-          <text x="744" y="64" font-size="9" fill="var(--sig-faint)" text-anchor="middle">05</text>
-          <rect x="690" y="78" width="108" height="64" rx="2" fill="var(--sig-surface)" stroke="var(--sig-hairline)"/>
-          <text x="744" y="105" font-size="12" font-weight="600" fill="var(--sig-hi)" text-anchor="middle" letter-spacing="1.5">AUTO GAIN</text>
-          <text x="744" y="126" font-size="9.5" fill="var(--sig-dim)" text-anchor="middle">level-matched</text>
-          <path d="M808 110 l14 0 m-5 -4 l5 4 l-5 4" stroke="var(--sig-accent)" stroke-width="1.6" fill="none"/>
+        <!-- 06 TRUE PEAK -->
+        <g class="sig-node" data-sig-stage="5" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 06: True Peak ceiling">
+          <text x="916" y="58" font-size="9" fill="rgba(0,253,220,0.7)" text-anchor="middle">06 · LAST</text>
+          <rect x="848" y="72" width="136" height="64" rx="6" fill="#131716" stroke="rgba(0,253,220,0.42)"/>
+          <text class="sig-node-title" x="916" y="99" font-size="11" font-weight="700" fill="#00FDDC" text-anchor="middle" letter-spacing="1.2">TRUE PEAK</text>
+          <text x="916" y="119" font-size="8.8" fill="rgba(236,231,222,0.68)" text-anchor="middle">always last</text>
+        </g>
 
-          <text x="886" y="64" font-size="9" fill="var(--sig-faint)" text-anchor="middle">06</text>
-          <rect x="832" y="78" width="108" height="64" rx="2" fill="var(--sig-surface)" stroke="rgba(0,253,220,0.45)"/>
-          <text x="886" y="105" font-size="12" font-weight="600" fill="var(--sig-accent)" text-anchor="middle" letter-spacing="1.5">TRUE PEAK</text>
-          <text x="886" y="126" font-size="9.5" fill="var(--sig-dim)" text-anchor="middle">always last</text>
+        <!-- DELTA TAP -->
+        <g class="sig-node" data-sig-stage="6" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Delta tap: solo clipped peaks">
+          <rect x="560" y="194" width="164" height="64" rx="5" fill="#0E0D0C" stroke="rgba(236,231,222,0.18)" stroke-dasharray="5 4"/>
+          <text class="sig-node-title" x="642" y="221" font-size="11" font-weight="600" fill="#F2EEE6" text-anchor="middle" letter-spacing="1.3">DELTA TAP</text>
+          <text x="642" y="241" font-size="8.8" fill="rgba(236,231,222,0.52)" text-anchor="middle">what got removed</text>
+        </g>
 
-          <path d="M984 110 l14 0 m-5 -4 l5 4 l-5 4" stroke="var(--sig-accent)" stroke-width="1.6" fill="none"/>
-          <circle cx="1010" cy="110" r="4" fill="var(--sig-accent)"/>
-          <g clip-path="url(#tb-sig-outwin)"><g class="tb-sig-wave">
-            <path d="M946 74 L949 62 L952 50 L962 50 L965 62 L968 74 L978 74 L981 62 L984 50 L994 50 L997 62 L1000 74 L1010 74 L1013 62 L1016 50 L1026 50 L1029 62 L1032 74 L1042 74" stroke="var(--sig-accent)" stroke-width="1.6" fill="none" opacity="0.85"/>
-          </g></g>
-          <text x="992" y="98" font-size="10" fill="var(--sig-dim)">OUT</text>
+        <!-- Rider Dot -->
+        <g class="sig-rider" transform="translate(24 104)">
+          <circle r="11" fill="#00FDDC" opacity="0.22"/>
+          <circle r="4.5" fill="#F2EEE6"/>
+        </g>
+      </svg>
 
-          <path d="M531 118 L531 236 L560 236" stroke="var(--sig-faint)" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
-          <path d="M556 232 l6 4 l-6 4" stroke="var(--sig-faint)" stroke-width="1.5" fill="none"/>
-          <rect x="566" y="204" width="140" height="64" rx="2" fill="var(--sig-deep)" stroke="var(--sig-hairline)" stroke-dasharray="5 4"/>
-          <text x="636" y="231" font-size="12" font-weight="600" fill="var(--sig-hi)" text-anchor="middle" letter-spacing="1.5">DELTA</text>
-          <text x="636" y="252" font-size="9.5" fill="var(--sig-dim)" text-anchor="middle">what got removed</text>
-          <g stroke="var(--sig-accent)" stroke-width="1.6" fill="none" opacity="0.7">
-            <path d="M720 236 q3 -9 6 -10 q3 1 6 10"/>
-            <path d="M740 236 q3 -9 6 -10 q3 1 6 10"/>
-            <path d="M760 236 q3 -9 6 -10 q3 1 6 10"/>
+      <!-- Mobile Vertical Chain -->
+      <svg class="sig-svg-mobile" data-sig-svg="mobile" viewBox="0 0 380 656" xmlns="http://www.w3.org/2000/svg" font-family="'Martian Mono',monospace" role="img" aria-label="Signal flow diagram: mono low, drive, clip, delta tap, mix, auto gain, true peak ceiling">
+        <g fill="none" stroke="rgba(236,231,222,0.12)" stroke-width="2" stroke-dasharray="3 6">
+          <path d="M 110 22 L 110 622"/>
+          <path d="M 110 332 L 216 332"/>
+        </g>
+
+        <g fill="none" stroke="#00FDDC" stroke-width="2.2" stroke-linecap="round">
+          <path data-leg="0" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 110 22 L 110 102"/>
+          <path data-leg="1" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 110 102 L 110 184"/>
+          <path data-leg="2" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 110 184 L 110 308"/>
+          <path data-leg="3" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 110 308 L 110 418"/>
+          <path data-leg="4" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 110 418 L 110 500"/>
+          <path data-leg="5" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 110 500 L 110 622"/>
+          <path data-leg="6" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="rgba(0,253,220,0.8)" stroke-width="1.9" d="M 110 332 L 216 332"/>
+        </g>
+
+        <circle cx="110" cy="22" r="4.5" fill="#00FDDC"/>
+        <text x="134" y="26" font-size="10" fill="rgba(236,231,222,0.52)">IN</text>
+        <circle cx="110" cy="622" r="4.5" fill="#00FDDC"/>
+        <text x="134" y="626" font-size="10" fill="rgba(236,231,222,0.52)">OUT</text>
+
+        <g class="sig-node" data-sig-stage="0" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 01: Mono Low">
+          <rect x="24" y="44" width="172" height="58" rx="5" fill="#171513" stroke="rgba(236,231,222,0.14)"/>
+          <text class="sig-node-title" x="110" y="70" font-size="11" font-weight="600" fill="#F2EEE6" text-anchor="middle" letter-spacing="1.1">01 · MONO LOW</text>
+          <text x="110" y="88" font-size="8.8" fill="rgba(236,231,222,0.52)" text-anchor="middle">side highpass</text>
+        </g>
+
+        <g class="sig-node" data-sig-stage="1" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 02: Drive">
+          <rect x="24" y="126" width="172" height="58" rx="5" fill="#171513" stroke="rgba(236,231,222,0.14)"/>
+          <text class="sig-node-title" x="110" y="152" font-size="11" font-weight="600" fill="#F2EEE6" text-anchor="middle" letter-spacing="1.1">02 · DRIVE</text>
+          <text x="110" y="170" font-size="8.8" fill="rgba(236,231,222,0.52)" text-anchor="middle">into the curve</text>
+        </g>
+
+        <g class="sig-node" data-sig-stage="2" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 03: Clip">
+          <rect x="20" y="208" width="180" height="100" rx="5" fill="#171513" stroke="rgba(0,253,220,0.36)"/>
+          <text class="sig-node-title" x="110" y="230" font-size="11" font-weight="600" fill="#00FDDC" text-anchor="middle" letter-spacing="1.1">03 · CLIP ADAA 4X</text>
+          <g transform="translate(65,240)">
+            <line x1="0" y1="44" x2="90" y2="44" stroke="rgba(236,231,222,0.22)" stroke-width="1"/>
+            <line x1="0" y1="44" x2="0" y2="2" stroke="rgba(236,231,222,0.22)" stroke-width="1"/>
+            <line x1="0" y1="4" x2="90" y2="4" stroke="rgba(236,231,222,0.2)" stroke-width="1" stroke-dasharray="3 4"/>
+            <path d="M0 44 L52 12 Q64 5 90 4" stroke="#00FDDC" stroke-width="2" fill="none"/>
           </g>
-        </svg>
+          <text x="110" y="298" font-size="8.8" fill="rgba(236,231,222,0.52)" text-anchor="middle">Fruity · Silky · Brick</text>
+        </g>
 
-        <svg class="tb-sig-mobile" viewBox="0 0 400 780" xmlns="http://www.w3.org/2000/svg" font-family="'Martian Mono',monospace" role="img" aria-label="Signal flow: input, mono low, drive, clip, mix, auto gain, true peak ceiling, output, with a delta tap after the clipper">
-          <defs>
-            <clipPath id="tb-sig-inwin-m"><rect x="170" y="8" width="64" height="44"/></clipPath>
-            <clipPath id="tb-sig-outwin-m"><rect x="170" y="718" width="64" height="44"/></clipPath>
-          </defs>
-          <line x1="140" y1="28" x2="140" y2="740" stroke="rgba(0,253,220,0.22)" stroke-width="2"/>
+        <g class="sig-node" data-sig-stage="6" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Delta tap">
+          <rect x="216" y="300" width="144" height="64" rx="5" fill="#0E0D0C" stroke="rgba(236,231,222,0.18)" stroke-dasharray="5 4"/>
+          <text class="sig-node-title" x="288" y="327" font-size="10.5" font-weight="600" fill="#F2EEE6" text-anchor="middle" letter-spacing="1.1">DELTA TAP</text>
+          <text x="288" y="346" font-size="8.5" fill="rgba(236,231,222,0.52)" text-anchor="middle">solo clipped</text>
+        </g>
 
-          <circle cx="140" cy="28" r="4" fill="var(--sig-accent)"/>
-          <g clip-path="url(#tb-sig-inwin-m)"><g class="tb-sig-wave">
-            <path d="M170 28 q8 -18 16 0 q8 18 16 0 q8 -18 16 0 q8 18 16 0 q8 -18 16 0 q8 18 16 0" stroke="var(--sig-accent)" stroke-width="1.6" fill="none" opacity="0.85"/>
-          </g></g>
-          <text x="246" y="32" font-size="10" fill="var(--sig-dim)">IN</text>
-          <circle class="tb-sig-dot-m" r="3" fill="var(--sig-accent)" opacity="0.55"/>
+        <g class="sig-node" data-sig-stage="3" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 04: Mix">
+          <rect x="24" y="360" width="172" height="58" rx="5" fill="#171513" stroke="rgba(236,231,222,0.14)"/>
+          <text class="sig-node-title" x="110" y="386" font-size="11" font-weight="600" fill="#F2EEE6" text-anchor="middle" letter-spacing="1.1">04 · MIX</text>
+          <text x="110" y="404" font-size="8.8" fill="rgba(236,231,222,0.52)" text-anchor="middle">parallel blend</text>
+        </g>
 
-          <rect x="60" y="56" width="160" height="64" rx="2" fill="var(--sig-surface)" stroke="var(--sig-hairline)"/>
-          <text x="140" y="83" font-size="12" font-weight="600" fill="var(--sig-hi)" text-anchor="middle" letter-spacing="1.5">MONO LOW</text>
-          <text x="140" y="103" font-size="9.5" fill="var(--sig-dim)" text-anchor="middle">side highpass</text>
-          <text x="236" y="66" font-size="9" fill="var(--sig-faint)">01</text>
-          <path d="M140 128 l0 12 m-4 -5 l4 5 l4 -5" stroke="var(--sig-accent)" stroke-width="1.6" fill="none"/>
+        <g class="sig-node" data-sig-stage="4" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 05: Auto Gain">
+          <rect x="24" y="442" width="172" height="58" rx="5" fill="#171513" stroke="rgba(236,231,222,0.14)"/>
+          <text class="sig-node-title" x="110" y="468" font-size="11" font-weight="600" fill="#F2EEE6" text-anchor="middle" letter-spacing="1.1">05 · AUTO GAIN</text>
+          <text x="110" y="486" font-size="8.8" fill="rgba(236,231,222,0.52)" text-anchor="middle">level-matched</text>
+        </g>
 
-          <rect x="60" y="150" width="160" height="64" rx="2" fill="var(--sig-surface)" stroke="var(--sig-hairline)"/>
-          <text x="140" y="177" font-size="12" font-weight="600" fill="var(--sig-hi)" text-anchor="middle" letter-spacing="1.5">DRIVE</text>
-          <text x="140" y="197" font-size="9.5" fill="var(--sig-dim)" text-anchor="middle">into the curve</text>
-          <text x="236" y="160" font-size="9" fill="var(--sig-faint)">02</text>
-          <path d="M140 222 l0 12 m-4 -5 l4 5 l4 -5" stroke="var(--sig-accent)" stroke-width="1.6" fill="none"/>
+        <g class="sig-node" data-sig-stage="5" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 06: True Peak">
+          <rect x="24" y="524" width="172" height="64" rx="6" fill="#131716" stroke="rgba(0,253,220,0.42)"/>
+          <text class="sig-node-title" x="110" y="551" font-size="11" font-weight="700" fill="#00FDDC" text-anchor="middle" letter-spacing="1.1">06 · TRUE PEAK</text>
+          <text x="110" y="571" font-size="8.8" fill="rgba(236,231,222,0.68)" text-anchor="middle">always last</text>
+        </g>
 
-          <rect x="50" y="244" width="180" height="104" rx="2" fill="var(--sig-surface)" stroke="rgba(0,253,220,0.45)"/>
-          <text x="140" y="270" font-size="12" font-weight="600" fill="var(--sig-accent)" text-anchor="middle" letter-spacing="1.5">CLIP</text>
-          <g transform="translate(95,280)">
-            <line x1="0" y1="54" x2="90" y2="54" stroke="var(--sig-faint)" stroke-width="1"/>
-            <line x1="0" y1="54" x2="0" y2="0" stroke="var(--sig-faint)" stroke-width="1"/>
-            <line x1="0" y1="3" x2="90" y2="3" stroke="var(--sig-faint)" stroke-width="1" stroke-dasharray="3 4"/>
-            <path d="M0 54 L51 3 L90 3" stroke="var(--sig-dim)" stroke-width="1.2" fill="none" opacity="0.6"/>
-            <path d="M0 54 Q28 24 48 12 Q66 4 90 3" stroke="var(--sig-dim)" stroke-width="1.2" fill="none" opacity="0.6"/>
-            <path d="M0 54 L52 15 Q64 5 90 3" stroke="var(--sig-accent)" stroke-width="2" fill="none"/>
-          </g>
-          <text x="236" y="254" font-size="9" fill="var(--sig-faint)">03</text>
-          <text x="140" y="366" font-size="9.5" fill="var(--sig-dim)" text-anchor="middle">3 curves · ADAA 4x</text>
+        <!-- Rider Dot -->
+        <g class="sig-rider" transform="translate(110 22)">
+          <circle r="11" fill="#00FDDC" opacity="0.22"/>
+          <circle r="4.5" fill="#F2EEE6"/>
+        </g>
+      </svg>
+    </div>
 
-          <circle cx="140" cy="394" r="3.5" fill="#0E0D0C" stroke="var(--sig-faint)" stroke-width="1.5"/>
-          <path d="M148 394 L240 394" stroke="var(--sig-faint)" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
-          <path d="M236 390 l6 4 l-6 4" stroke="var(--sig-faint)" stroke-width="1.5" fill="none"/>
-          <rect x="248" y="362" width="144" height="64" rx="2" fill="var(--sig-deep)" stroke="var(--sig-hairline)" stroke-dasharray="5 4"/>
-          <text x="320" y="389" font-size="12" font-weight="600" fill="var(--sig-hi)" text-anchor="middle" letter-spacing="1.5">DELTA</text>
-          <text x="320" y="409" font-size="9.5" fill="var(--sig-dim)" text-anchor="middle">what got removed</text>
-          <path d="M140 412 l0 12 m-4 -5 l4 5 l4 -5" stroke="var(--sig-accent)" stroke-width="1.6" fill="none"/>
-
-          <rect x="60" y="440" width="160" height="64" rx="2" fill="var(--sig-surface)" stroke="var(--sig-hairline)"/>
-          <text x="140" y="467" font-size="12" font-weight="600" fill="var(--sig-hi)" text-anchor="middle" letter-spacing="1.5">MIX</text>
-          <text x="140" y="487" font-size="9.5" fill="var(--sig-dim)" text-anchor="middle">parallel blend</text>
-          <text x="236" y="450" font-size="9" fill="var(--sig-faint)">04</text>
-          <path d="M140 512 l0 12 m-4 -5 l4 5 l4 -5" stroke="var(--sig-accent)" stroke-width="1.6" fill="none"/>
-
-          <rect x="60" y="534" width="160" height="64" rx="2" fill="var(--sig-surface)" stroke="var(--sig-hairline)"/>
-          <text x="140" y="561" font-size="12" font-weight="600" fill="var(--sig-hi)" text-anchor="middle" letter-spacing="1.5">AUTO GAIN</text>
-          <text x="140" y="581" font-size="9.5" fill="var(--sig-dim)" text-anchor="middle">level-matched</text>
-          <text x="236" y="544" font-size="9" fill="var(--sig-faint)">05</text>
-          <path d="M140 606 l0 12 m-4 -5 l4 5 l4 -5" stroke="var(--sig-accent)" stroke-width="1.6" fill="none"/>
-
-          <rect x="60" y="628" width="160" height="64" rx="2" fill="var(--sig-surface)" stroke="rgba(0,253,220,0.45)"/>
-          <text x="140" y="655" font-size="12" font-weight="600" fill="var(--sig-accent)" text-anchor="middle" letter-spacing="1.5">TRUE PEAK</text>
-          <text x="140" y="675" font-size="9.5" fill="var(--sig-dim)" text-anchor="middle">always last</text>
-          <text x="236" y="638" font-size="9" fill="var(--sig-faint)">06</text>
-          <path d="M140 700 l0 12 m-4 -5 l4 5 l4 -5" stroke="var(--sig-accent)" stroke-width="1.6" fill="none"/>
-
-          <circle cx="140" cy="740" r="4" fill="var(--sig-accent)"/>
-          <g clip-path="url(#tb-sig-outwin-m)"><g class="tb-sig-wave">
-            <path d="M170 752 L173 740 L176 728 L186 728 L189 740 L192 752 L202 752 L205 740 L208 728 L218 728 L221 740 L224 752 L234 752 L237 740 L240 728 L250 728 L253 740 L256 752 L266 752" stroke="var(--sig-accent)" stroke-width="1.6" fill="none" opacity="0.85"/>
-          </g></g>
-          <text x="246" y="744" font-size="10" fill="var(--sig-dim)">OUT</text>
-        </svg>
+    <div class="sig-footer" aria-live="polite" data-reveal style="--i: 2">
+      <div class="sig-steps">
+        <div class="sig-step-num" data-sig-num>01 / 06</div>
+        <div class="sig-stepbars" role="group" aria-label="Signal path stages">
+          <button type="button" class="sig-stepbar" data-active="1" aria-pressed="true" aria-label="Stage 1: Mono Low"><span></span></button>
+          <button type="button" class="sig-stepbar" data-active="0" aria-pressed="false" aria-label="Stage 2: Drive"><span></span></button>
+          <button type="button" class="sig-stepbar" data-active="0" aria-pressed="false" aria-label="Stage 3: Clip ADAA 4x"><span></span></button>
+          <button type="button" class="sig-stepbar" data-active="0" aria-pressed="false" aria-label="Stage 4: Mix"><span></span></button>
+          <button type="button" class="sig-stepbar" data-active="0" aria-pressed="false" aria-label="Stage 5: Auto Gain"><span></span></button>
+          <button type="button" class="sig-stepbar" data-active="0" aria-pressed="false" aria-label="Stage 6: True Peak"><span></span></button>
+        </div>
+        <div class="sig-step-sub" data-sig-sub>SIDE HIGHPASS BEFORE CLIPPING</div>
       </div>
-    </section>
-
-    <!-- System requirements: from scripts/build_release.sh (universal, macOS 11.0)
-         and the Windows CI (x64 VST3, WebView2 UI). -->
-    <section class="tb-sec" id="requirements" aria-label="System requirements">
-      <h2 class="tb-eyebrow">System requirements</h2>
-      <div class="tb-card tb-req" style="margin-top:22px;">
-        <div>
-          <b>MACOS</b>
-          <ul>
-            <li>macOS 11 Big Sur or newer</li>
-            <li>Apple Silicon and Intel <span>(universal)</span></li>
-            <li>AU, VST3 and AAX <span>(Pro Tools)</span></li>
-          </ul>
-        </div>
-        <div>
-          <b>WINDOWS</b>
-          <ul>
-            <li>Windows 10 or 11, 64-bit</li>
-            <li>VST3</li>
-            <li>Edge WebView2 runtime <span>(ships with Windows 11)</span></li>
-            <li>Installer not signed yet <span>(SmartScreen asks once: More info, then Run anyway)</span></li>
-          </ul>
-        </div>
-        <div>
-          <b>LICENSE</b>
-          <ul>
-            <li>One payment, yours to keep</li>
-            <li>3 activations</li>
-            <li>7-day trial, every feature, no account</li>
-          </ul>
-        </div>
+      <div class="sig-step-copy">
+        <h3 data-sig-name>MONO LOW</h3>
+        <p data-sig-body>Sums everything below your chosen cutoff to mono before clipping, keeping wide 808s and sub bass dead center into the curve.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Social proof as a slow ticker. Verbatim lines from tester mails, cuts
-         marked with an ellipsis, never reworded. Source: vault, TagoClip Pro
-         Beta-Tester. Add a line by adding an <li>, the loop copy is made in
-         js/tagoclip-pro-cta.js. -->
-    <section class="tb-sec" aria-label="What testers say">
-      <h2 class="tb-eyebrow">What producers say · word for word</h2>
-      <div class="tb-ticker">
-        <ul class="tb-ticker-track">
-          <li><q>…captures that FL Studio Fruity Clipper sound and feel, which is exactly the kind of clipping I'm after.</q><span>MARCOS · ABLETON</span></li>
-          <li><q>…musical and natural, even when pushed into extreme saturation.</q><span>ANTHONY FOLIO · MUSIC PRODUCER</span></li>
-          <li><q>The sound is superb and a flavor that I've lacked in my toolbox till now.</q><span>MICHAEL · LOGIC · ON TAGOCLIP FREE</span></li>
-          <li><q>…great thing, I'd keep it.</q><span>RY · CUBASE · ON MONO LOW</span></li>
-          <li><q>…clear and punchy … without everything becoming muddy.</q><span>MARCOS · ABLETON</span></li>
-          <li><q>…it works great love the sound…</q><span>FREE USER · BUG REPORT</span></li>
-          <li><q>The delta function is particularly useful in a clipper.</q><span>MICHAEL · LOGIC · ON TAGOCLIP FREE</span></li>
-          <li><q>Used to rely heavily on StandardCLIP, but I've recently replaced it with your clipper.</q><span>MARCOS · ABLETON · ON TAGOCLIP FREE</span></li>
-          <li><q>…such a great plugin for free. It really helps on my project.</q><span>FREE USER · LIST REPLY</span></li>
+  <!-- ====================================================================
+       4. FREE VS PRO COMPARISON TABLE
+       ==================================================================== -->
+  <section class="tb-sec tb-cmp" id="free-vs-pro" aria-label="Free versus Pro comparison">
+    <div class="tb-sec-head-row" data-reveal>
+      <div>
+        <p class="tb-eyebrow">Free vs Pro</p>
+        <h2>Free stays free. <span>Pro</span> goes further.</h2>
+      </div>
+      <span class="tb-sec-meta">ADAA 4X · TRUE PEAK · AUTO GAIN</span>
+    </div>
+
+    <div data-reveal style="--i: 1">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" aria-label="Feature"></th>
+            <th scope="col">TagoClip</th>
+            <th scope="col" class="tb-cmp-pro">TagoClip Pro</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>The FL soft clip curve, plus two more</td>
+            <td class="tb-cmp-yes">✓</td>
+            <td class="tb-cmp-yes">✓</td>
+          </tr>
+          <tr>
+            <td>Mono low end, delta listening, mix</td>
+            <td class="tb-cmp-yes">✓</td>
+            <td class="tb-cmp-yes">✓</td>
+          </tr>
+          <tr>
+            <td>Anti-aliasing</td>
+            <td>Oversampling up to 8x</td>
+            <td>ADAA up to 4x. Measures cleaner than 8x oversampling at about half the processing load (<a href="https://robinbusse.dev/writing/adaa-vs-oversampling">how I measured it</a>)</td>
+          </tr>
+          <tr>
+            <td>True peak ceiling, the very last stage</td>
+            <td class="tb-cmp-no">-</td>
+            <td class="tb-cmp-yes">✓</td>
+          </tr>
+          <tr>
+            <td>Auto gain with level-matched A/B</td>
+            <td class="tb-cmp-no">-</td>
+            <td class="tb-cmp-yes">✓</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="tb-cmp-note"><a href="/tagoclip">Free</a> stays free.</p>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       5. SYSTEM REQUIREMENTS + PRODUCER QUOTES TICKER
+       ==================================================================== -->
+  <section class="tb-sec" id="requirements" aria-label="System requirements">
+    <div class="tb-sec-head-row" data-reveal>
+      <div>
+        <p class="tb-eyebrow">System requirements</p>
+        <h2>Runs natively across rigs.</h2>
+      </div>
+      <span class="tb-sec-meta">APPLE SILICON & INTEL · WIN64</span>
+    </div>
+
+    <div class="tb-card tb-req" data-reveal style="--i: 1">
+      <div>
+        <b>MACOS</b>
+        <ul>
+          <li>macOS 11 Big Sur or newer</li>
+          <li>Apple Silicon and Intel <span>(universal)</span></li>
+          <li>AU, VST3 and AAX <span>(Pro Tools)</span></li>
         </ul>
       </div>
-    </section>
+      <div>
+        <b>WINDOWS</b>
+        <ul>
+          <li>Windows 10 or 11, 64-bit</li>
+          <li>VST3</li>
+          <li>Edge WebView2 runtime <span>(ships with Windows 11)</span></li>
+          <li>Installer not signed yet <span>(SmartScreen asks once: More info, then Run anyway)</span></li>
+        </ul>
+      </div>
+      <div>
+        <b>LICENSE</b>
+        <ul>
+          <li>One payment, yours to keep</li>
+          <li>3 activations</li>
+          <li>7-day trial, every feature, no account</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <!-- Maker line, placed right before the FAQ that opens with "Who makes this?" -->
-    <div class="tb-sec tb-byline"><span></span>BUILT BY ROBIN BUSSE · STUDIED AUDIO ENGINEERING · 7+ YEARS MIXING TRAP</div>
+  <section class="tb-sec" aria-label="What testers say">
+    <p class="tb-eyebrow" style="margin-bottom:18px;" data-reveal>What producers say · word for word</p>
+    <div class="tb-ticker" data-reveal style="--i: 1">
+      <ul class="tb-ticker-track">
+        <li><q>…captures that FL Studio Fruity Clipper sound and feel, which is exactly the kind of clipping I'm after.</q><span>MARCOS · ABLETON</span></li>
+        <li><q>…musical and natural, even when pushed into extreme saturation.</q><span>ANTHONY FOLIO · MUSIC PRODUCER</span></li>
+        <li><q>The sound is superb and a flavor that I've lacked in my toolbox till now.</q><span>MICHAEL · LOGIC · ON TAGOCLIP FREE</span></li>
+        <li><q>…great thing, I'd keep it.</q><span>RY · CUBASE · ON MONO LOW</span></li>
+        <li><q>…clear and punchy … without everything becoming muddy.</q><span>MARCOS · ABLETON</span></li>
+        <li><q>…it works great love the sound…</q><span>FREE USER · BUG REPORT</span></li>
+        <li><q>The delta function is particularly useful in a clipper.</q><span>MICHAEL · LOGIC · ON TAGOCLIP FREE</span></li>
+        <li><q>Used to rely heavily on StandardCLIP, but I've recently replaced it with your clipper.</q><span>MARCOS · ABLETON · ON TAGOCLIP FREE</span></li>
+        <li><q>…such a great plugin for free. It really helps on my project.</q><span>FREE USER · LIST REPLY</span></li>
+      </ul>
+    </div>
+  </section>
 
-    <!-- FAQ -->
-    <section class="tb-sec" aria-label="FAQ" style="margin-top:clamp(28px,4vh,44px);">
-      <h2 class="tb-eyebrow" style="margin-bottom:22px;">FAQ</h2>
+  <!-- ====================================================================
+       6. MAKER BYLINE + FAQ (mirrors FAQPage JSON-LD)
+       ==================================================================== -->
+  <section class="tb-sec" id="faq" aria-label="FAQ">
+    <div class="tb-byline" data-reveal><span></span>BUILT BY ROBIN BUSSE · STUDIED AUDIO ENGINEERING · 7+ YEARS MIXING TRAP</div>
+    <div data-reveal style="--i: 1">
+      <p class="tb-eyebrow">FAQ</p>
       <div class="tb-faq">
         <details>
           <summary>Who makes this?</summary>
@@ -861,75 +1659,77 @@ body { margin: 0; background:var(--bg); color:var(--text); font-family:'Archivo'
           <p>No. You pay once and keep it, with 3 activations.</p>
         </details>
       </div>
-    </section>
-
-    <!-- Closing buy card for everyone who read to the end. -->
-    <section class="tb-sec tb-final" aria-label="Get TagoClip Pro" data-tb-hides-sticky>
-      <svg class="tb-final-curve" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-20 340 C 260 340, 380 334, 480 230 S 660 70, 1020 66" fill="none" stroke="url(#tb-cg)" stroke-width="1.5"/>
-        <path d="M-20 340 C 260 340, 380 334, 480 230 S 660 70, 1020 66" fill="none" stroke="url(#tb-cg)" stroke-width="12" opacity=".14"/>
-      </svg>
-      <div class="tb-final-copy">
-        <div class="tb-eyebrow" style="margin-bottom:18px;">TagoClip Pro · V1.0</div>
-        <h2>The FL clipper,<br><span>everywhere.</span></h2>
-        <p>The sound you know from FL, in any DAW that loads AU, VST3 or AAX. Try every feature for a week, then decide.</p>
-      </div>
-      <div class="tb-final-buy">
-        <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:6px;">
-          <span data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price style="font-size:clamp(48px,5vw,64px); font-weight:800; letter-spacing:-0.04em; line-height:1; color:var(--hi);">$49</span>
-          <s hidden data-tb-intro data-tb-was data-moonbase-render="product.tagoclip-pro.original_price" style="font-family:var(--mono); font-size:16px; color:var(--faint);">$49</s>
-        </div>
-        <div class="tb-note" style="margin:0 0 20px;">
-          <span class="tb-sale" hidden data-tb-intro><span class="tb-sale-tag">−40%</span><span class="tb-sale-text">LAUNCH PRICE<span aria-hidden="true">·</span><b data-tb-days>ENDS DEC 4</b></span></span>
-          <span>PERPETUAL LICENSE</span>
-        </div>
-        <div data-moonbase-if="!product.tagoclip-pro.owned" style="display:grid; gap:10px;">
-          <a href="https://tagobeats.moonbase.sh/" data-tb-store="buy" class="tb-cta tb-btn tb-shine">BUY NOW <span aria-hidden="true" style="font-size:17px; line-height:1;">→</span></a>
-          <a href="https://tagobeats.moonbase.sh/" data-tb-store="trial" class="tb-cta-ghost tb-btn-ghost">TRY 7 DAYS FREE</a>
-        </div>
-        <div hidden data-moonbase-if="product.tagoclip-pro.owned">
-          <a href="https://tagobeats.moonbase.sh/" data-tb-store="download" class="tb-cta tb-btn" style="width:100%;">DOWNLOAD <span aria-hidden="true" style="font-size:17px; line-height:1;">↓</span></a>
-        </div>
-        <ul class="tb-ticks">
-          <li>7-day trial, every feature</li>
-          <li>No account needed to try</li>
-          <li>Pay once, 3 activations</li>
-          <li>macOS and Windows</li>
-        </ul>
-      </div>
-    </section>
-
-  </main>
-
-  <footer style="position:relative; z-index:1; max-width:1160px; margin:clamp(80px,12vh,130px) auto 0; padding:28px clamp(16px,6vw,120px) 40px; border-top:1px solid var(--hair); display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;">
-    <p style="margin:0; max-width:620px; font-size:12px; line-height:1.6; color:var(--faint);">FL Studio and Fruity Soft Clipper are trademarks of Image-Line. TagoClip Pro is an independent product and not affiliated with Image-Line.</p>
-    <div style="display:flex; gap:24px; font-family:var(--mono); font-size:11px; letter-spacing:0.16em;">
-      <a href="/imprint" style="color:var(--dim); text-decoration:none;">IMPRINT</a>
-      <a href="/privacy" style="color:var(--dim); text-decoration:none;">PRIVACY</a>
-      <a href="/eula" style="color:var(--dim); text-decoration:none;">EULA</a>
     </div>
-  </footer>
-</div>
+  </section>
+
+  <!-- ====================================================================
+       7. SYMMETRICAL CLOSING BUY CARD
+       ==================================================================== -->
+  <section class="tb-sec" id="buy" aria-label="Get TagoClip Pro" data-tb-hides-sticky>
+    <div class="tb-final" data-reveal>
+      <div class="tb-final__inner">
+        <p class="tb-eyebrow">TagoClip Pro · V1.1.0</p>
+        <h2>The FL clipper, <span>everywhere.</span></h2>
+        <p class="tb-final__lead">The sound you know from FL, in any DAW that loads AU, VST3 or AAX. Try every feature for a week, then decide.</p>
+
+        <div class="tb-final__price">
+          <span data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price>$49</span>
+          <s class="tb-was" hidden data-tb-intro data-tb-was data-moonbase-render="product.tagoclip-pro.original_price">$49</s>
+        </div>
+
+        <div class="tb-final__actions" data-moonbase-if="!product.tagoclip-pro.owned">
+          <a href="https://tagobeats.moonbase.sh/" data-tb-store="buy" class="tb-btn">BUY NOW <span aria-hidden="true">→</span></a>
+          <a href="https://tagobeats.moonbase.sh/" data-tb-store="trial" class="tb-btn-ghost">TRY 7 DAYS FREE</a>
+        </div>
+        <div class="tb-final__actions" hidden data-moonbase-if="product.tagoclip-pro.owned">
+          <a href="https://tagobeats.moonbase.sh/" data-tb-store="download" class="tb-btn">DOWNLOAD <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <p class="tb-final__note">7-DAY TRIAL · NO ACCOUNT TO TRY · PAY ONCE, 3 ACTIVATIONS · MACOS & WINDOWS</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="tb-footer">
+  <div class="tb-footer__top">
+    <a href="/" class="tb-footer__brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="6" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.75"/>
+        <rect x="25" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="1"/>
+        <rect x="44" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.75"/>
+        <rect x="6" y="25" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+        <rect x="25" y="25" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.88"/>
+        <rect x="44" y="25" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+        <rect x="6" y="44" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+        <rect x="25" y="44" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.7"/>
+        <rect x="44" y="44" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+      </svg>
+      <span>TAGOBEATS</span>
+    </a>
+    <div class="tb-footer-links">
+      <a href="/">HOME</a>
+      <a href="/tagoclip">TAGOCLIP FREE</a>
+      <a href="/tagopitch">TAGOPITCH</a>
+      <a href="/imprint">IMPRINT</a>
+      <a href="/privacy">PRIVACY</a>
+      <a href="/eula">EULA</a>
+    </div>
+  </div>
+  <p class="tb-footer__legal">FL Studio and Fruity Soft Clipper are trademarks of Image-Line. TagoClip Pro is an independent product and not affiliated with Image-Line.</p>
+</footer>
 
 <!-- Sticky buy bar for phone and tablet, shown by js/tagoclip-pro-cta.js. -->
 <div class="tb-sticky" data-moonbase-if="!product.tagoclip-pro.owned">
   <div class="tb-sticky-info">
     <span>TAGOCLIP PRO</span>
     <span class="tb-sticky-price"><b data-moonbase-render="product.tagoclip-pro.price" data-tb-intro-price>$49</b><s hidden data-tb-intro data-tb-was data-moonbase-render="product.tagoclip-pro.original_price">$49</s></span>
-    <span class="tb-live" hidden data-tb-intro><span class="tb-sale-tag">−40%</span><b data-tb-days>ENDS DEC 4</b></span>
   </div>
-  <a href="https://tagobeats.moonbase.sh/" data-tb-store="buy" class="tb-cta tb-btn tb-shine">BUY NOW <span aria-hidden="true" style="font-size:16px; line-height:1;">→</span></a>
+  <a href="https://tagobeats.moonbase.sh/" data-tb-store="buy" class="tb-btn">BUY NOW <span aria-hidden="true">→</span></a>
 </div>
 
 <script>
-// The markup above shows the regular price ([data-tb-intro] hidden,
-// [data-tb-regular] visible, $49) since the launch sale ended on
-// 2026-12-05 08:00 UTC; this script only turns the sale on before that. It used to hang on Moonbase's
-// data-moonbase-if, which hides such elements until the storefront data is
-// in and then shows them: badge and strikethrough popped in seconds after
-// the first paint and pushed the page down (CLS 0.146). Now the page decides
-// from the date, and js/tagoclip-pro-store.js corrects it if Moonbase
-// reports something else. Keep the date in step with js/tagoclip-pro-cta.js.
 (function () {
   var intro = Date.now() < Date.parse("2026-12-05T08:00:00Z");
   window.tbSetIntro = function (on) {
@@ -937,9 +1737,6 @@ body { margin: 0; background:var(--bg); color:var(--text); font-family:'Archivo'
     document.querySelectorAll("[data-tb-regular]").forEach(function (el) { el.hidden = on; });
   };
   if (intro) window.tbSetIntro(true);
-  // Same number format Moonbase renders a moment later ("$29" for en-US,
-  // "29 $" for de-DE), so the text keeps its width and no button wraps late.
-  // Locale undefined on purpose: Moonbase formats with the browser default too.
   var fmt = function (n) { return "$" + n; };
   try {
     var nf = new Intl.NumberFormat(undefined, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 });
@@ -949,8 +1746,8 @@ body { margin: 0; background:var(--bg); color:var(--text); font-family:'Archivo'
   document.querySelectorAll("[data-tb-was]").forEach(function (el) { el.textContent = fmt(49); });
 })();
 </script>
-<!-- Deferred like the scripts below, so neither blocks the first paint. Order
-     is kept: the loader runs first, then the store script that calls it. -->
+<script src="js/lenis.min.js" defer></script>
+<script src="js/tagoclip-pro-v2-scroll.js" defer></script>
 <script src="https://assets.moonbase.sh/storefront/moonbase.js" defer></script>
 <script src="js/tagoclip-pro-store.js" defer></script>
 <script src="js/tagoclip-pro-hero.js" defer></script>

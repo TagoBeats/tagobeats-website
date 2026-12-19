@@ -394,24 +394,6 @@ body {
   overflow: hidden;
   padding: 96px var(--pad-x) 112px;
 }
-.tb-hero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  will-change: transform;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 92%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 92%);
-}
-.tb-hero__bg img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 45%;
-  opacity: 0.45;
-  filter: brightness(0.75) contrast(1.04);
-}
 .tb-hero__fog {
   position: absolute;
   inset: 0;
@@ -425,8 +407,8 @@ body {
   z-index: 2;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 75% 65% at 50% 42%, transparent 22%, rgba(18, 16, 14, 0.58) 100%),
-    linear-gradient(180deg, rgba(18, 16, 14, 0.58) 0%, transparent 28%, rgba(18, 16, 14, 0.4) 70%, #12100E 98%);
+    radial-gradient(ellipse 75% 65% at 50% 42%, transparent 28%, rgba(11, 10, 8, 0.52) 100%),
+    linear-gradient(180deg, transparent 74%, #12100E 100%);
 }
 .tb-hero__inner {
   position: relative;
@@ -1047,10 +1029,9 @@ body {
 @media (max-width: 767px) {
   .tb-nav-links { display: none; }
   .tb-menu-btn { display: inline-flex; }
-  .tb-hero { min-height: 100dvh; padding: 88px var(--pad-x) 118px; }
-  .tb-hero__bg { will-change: auto; }
+  .tb-hero { min-height: 100svh; padding: 88px var(--pad-x) 112px; }
   .tb-hero__inner { will-change: auto; }
-  .tb-hero__cue { bottom: calc(20px + env(safe-area-inset-bottom)); }
+  .tb-hero__cue { bottom: 22px; }
   .beat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .loops-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-facts { grid-template-columns: 1fr; }
@@ -1132,12 +1113,6 @@ body {
        HERO: calm 100svh opening, subtle scroll depth, zero scroll-jacking
        ==================================================================== -->
   <section id="tb-hero" class="tb-hero" aria-label="TagoBeats hero">
-    <div class="tb-hero__bg" data-hero-bg aria-hidden="true">
-      <picture>
-        <source media="(max-width: 767px)" srcset="uploads_opt/hero-backdrop-m.jpg">
-        <img src="uploads_opt/hero-backdrop-d.jpg" alt="" fetchpriority="high" decoding="async">
-      </picture>
-    </div>
     <div class="tb-hero__fog" aria-hidden="true">
       <div class="tb-bg-fog" style="width:72vw; height:72vw; left:4%; top:2%; background:radial-gradient(circle at 50% 50%, rgba(0,210,196,0.11) 0%, rgba(0,210,196,0.065) 22%, rgba(0,210,196,0.028) 42%, transparent 60%); animation:tb-fog 22s ease-in-out infinite;"></div>
       <div class="tb-bg-fog" style="width:62vw; height:62vw; right:0; bottom:-10%; background:radial-gradient(circle at 50% 50%, rgba(0,253,220,0.09) 0%, rgba(0,253,220,0.05) 22%, rgba(0,253,220,0.022) 42%, transparent 60%); animation:tb-fog 30s ease-in-out infinite reverse;"></div>

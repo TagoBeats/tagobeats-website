@@ -25,7 +25,6 @@
     }
 
     var hero = document.getElementById("tb-hero");
-    var heroBg = hero && hero.querySelector("[data-hero-bg]");
     var heroInner = hero && hero.querySelector("[data-hero-inner]");
     var heroCue = hero && hero.querySelector("[data-hero-cue]");
     var lastY = -1;
@@ -39,7 +38,6 @@
           var vh = window.innerHeight || 1;
           var p = Math.min(1, Math.max(0, y / vh));
           if (p < 1.15) {
-            if (heroBg) heroBg.style.transform = "translate3d(0," + (p * 10).toFixed(2) + "vh,0) scale(" + (1.03 - p * 0.03).toFixed(4) + ")";
             if (heroInner) {
               heroInner.style.transform = "translate3d(0," + (-p * 6).toFixed(2) + "vh,0)";
               heroInner.style.opacity = String(Math.max(0, 1 - p * 1.1).toFixed(3));

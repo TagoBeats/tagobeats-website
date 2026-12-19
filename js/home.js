@@ -7,13 +7,16 @@
 
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hoverCapable = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+  var finePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
   var lenis = null;
 
   // =========================================================================
-  // 1. SMOOTH SCROLL + SINGLE rAF LOOP (Lenis + subtle Hero parallax)
+  // 1. SMOOTH SCROLL + SINGLE rAF LOOP (Desktop fine-pointer only; mobile
+  //    keeps 100% native iOS/Android momentum scrolling without vh jitter)
   // =========================================================================
   function setupScroll() {
-    if (!reduced && typeof window.Lenis === "function") {
+    var desktopMotion = !reduced && finePointer && window.innerWidth >= 1024;
+    if (desktopMotion && typeof window.Lenis === "function") {
       lenis = new window.Lenis({
         lerp: 0.09,
         smoothWheel: true,
@@ -27,25 +30,27 @@
     var heroCue = hero && hero.querySelector("[data-hero-cue]");
     var lastY = -1;
 
-    function tick(time) {
-      if (lenis) lenis.raf(time);
-      var y = window.scrollY;
-      if (y !== lastY && hero && !reduced) {
-        lastY = y;
-        var vh = window.innerHeight || 1;
-        var p = Math.min(1, Math.max(0, y / vh));
-        if (p < 1.15) {
-          if (heroBg) heroBg.style.transform = "translate3d(0," + (p * 12).toFixed(2) + "vh,0) scale(" + (1.04 - p * 0.04).toFixed(4) + ")";
-          if (heroInner) {
-            heroInner.style.transform = "translate3d(0," + (-p * 7).toFixed(2) + "vh,0)";
-            heroInner.style.opacity = String(Math.max(0, 1 - p * 1.15).toFixed(3));
+    if (desktopMotion) {
+      function tick(time) {
+        if (lenis) lenis.raf(time);
+        var y = window.scrollY;
+        if (y !== lastY && hero) {
+          lastY = y;
+          var vh = window.innerHeight || 1;
+          var p = Math.min(1, Math.max(0, y / vh));
+          if (p < 1.15) {
+            if (heroBg) heroBg.style.transform = "translate3d(0," + (p * 10).toFixed(2) + "vh,0) scale(" + (1.03 - p * 0.03).toFixed(4) + ")";
+            if (heroInner) {
+              heroInner.style.transform = "translate3d(0," + (-p * 6).toFixed(2) + "vh,0)";
+              heroInner.style.opacity = String(Math.max(0, 1 - p * 1.1).toFixed(3));
+            }
+            if (heroCue) heroCue.style.opacity = String(Math.max(0, 1 - p * 3.5).toFixed(3));
           }
-          if (heroCue) heroCue.style.opacity = String(Math.max(0, 1 - p * 3.5).toFixed(3));
         }
+        requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
     }
-    requestAnimationFrame(tick);
 
     // Smooth anchor links
     document.addEventListener("click", function (e) {

@@ -315,6 +315,8 @@ body {
   text-transform: uppercase;
 }
 .tb-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -331,10 +333,27 @@ body {
   padding: 15px 26px;
   border-radius: 999px;
   white-space: nowrap;
-  transition: transform 0.22s var(--ease-out), box-shadow 0.22s ease;
-  box-shadow: 0 18px 42px -18px rgba(var(--acc-rgb), 0.55);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+  box-shadow: 0 18px 42px -18px rgba(var(--acc-rgb), 0.58), 0 10px 24px -12px rgba(0, 0, 0, 0.55);
 }
-.tb-btn:hover { transform: translateY(-2px); box-shadow: 0 22px 48px -16px rgba(var(--acc-rgb), 0.65); }
+.tb-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -65%;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.62), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+.tb-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 22px 48px -16px rgba(var(--acc-rgb), 0.72); }
+.tb-btn:hover::before { left: 135%; }
+.tb-btn:active { transform: translateY(0) scale(0.99); }
+.tb-btn > span[aria-hidden="true"] { display: inline-block; transition: transform 0.25s var(--ease-out); }
+.tb-btn:hover > span[aria-hidden="true"] { transform: translateX(4px); }
+.tb-btn--down:hover > span[aria-hidden="true"] { transform: translateY(3px); }
 .tb-btn-ghost {
   display: inline-flex;
   align-items: center;
@@ -523,6 +542,11 @@ body {
   gap: 10px;
 }
 
+@keyframes tb-scroll {
+  0% { transform: translateY(0); opacity: 0; }
+  28% { opacity: 1; }
+  100% { transform: translateY(34px); opacity: 0; }
+}
 .tb-hero__cue {
   position: absolute;
   bottom: 24px;
@@ -532,19 +556,31 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   pointer-events: none;
 }
 .tb-hero__cue span {
   font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.26em;
-  color: var(--faint);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: rgba(236, 231, 222, 0.55);
 }
-.tb-hero__cue i {
+.tb-hero__cue-track {
+  position: relative;
   width: 1px;
-  height: 36px;
-  background: linear-gradient(180deg, var(--acc), transparent);
+  height: 48px;
+  background: rgba(236, 231, 222, 0.18);
+  overflow: hidden;
+}
+.tb-hero__cue-track i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 14px;
+  background: var(--acc);
+  box-shadow: 0 0 8px rgba(var(--acc-rgb), 0.7);
+  animation: tb-scroll 1.9s ease-in-out infinite;
   display: block;
 }
 
@@ -758,9 +794,11 @@ body {
   font-family: inherit;
   display: flex;
   flex-direction: column;
-  transition: transform 0.28s var(--ease-out);
+  border-radius: 10px;
+  transition: transform 0.22s ease-out, box-shadow 0.4s ease;
+  will-change: transform;
 }
-.beat-card:hover { transform: translateY(-4px); }
+.beat-card:hover { box-shadow: 0 28px 54px -26px rgba(var(--acc-rgb), 0.26), 0 12px 28px -14px rgba(0, 0, 0, 0.55); }
 .beat-card__art {
   position: relative;
   aspect-ratio: 1 / 1;
@@ -818,7 +856,10 @@ body {
 
 .beat-card__meta { margin-top: 10px; display: flex; flex-direction: column; gap: 3px; }
 .beat-card__num { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.16em; color: var(--acc); }
-.beat-card__title { font-size: 16px; font-weight: 700; color: var(--hi); line-height: 1.2; transition: color 0.2s ease; }
+.beat-card__title { font-size: 16px; font-weight: 700; color: var(--hi); line-height: 1.2; transition: color 0.25s ease; }
+.beat-card__line { height: 2px; width: 0; background: var(--acc); margin: 4px 0 2px; transition: width 0.45s var(--ease-out); }
+.beat-card:hover .beat-card__line,
+.beat-card.is-active .beat-card__line { width: 30px; }
 .beat-card.is-active .beat-card__title { color: var(--acc); }
 .beat-card__sub { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: var(--faint); }
 
@@ -1013,7 +1054,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .tb-bg-fog, .tb-holo, .tb-holo__foil, .beat-card__eq i { animation: none !important; transition: none !important; }
+  .tb-bg-fog, .tb-hero__cue-track i, .tb-holo, .tb-holo__foil, .beat-card__eq i { animation: none !important; transition: none !important; }
 }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -1122,14 +1163,14 @@ body {
       <p class="tb-hero__sub"><span>Audio engineer </span><em>and</em><span> producer</span></p>
 
       <div class="tb-hero__actions">
-        <a href="#tb-pro" class="tb-btn">EXPLORE PLUGINS <span aria-hidden="true">↓</span></a>
+        <a href="#tb-pro" class="tb-btn tb-btn--down">EXPLORE PLUGINS <span aria-hidden="true">↓</span></a>
         <a href="#tb-catalog" class="tb-btn-ghost">LISTEN TO BEATS</a>
       </div>
     </div>
 
     <div class="tb-hero__cue" data-hero-cue aria-hidden="true">
       <span>SCROLL</span>
-      <i></i>
+      <div class="tb-hero__cue-track"><i></i></div>
     </div>
   </section>
 

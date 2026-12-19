@@ -316,6 +316,7 @@
             '<div class="beat-card__meta">' +
               '<span class="beat-card__num">' + t.n + '</span>' +
               '<strong class="beat-card__title">' + t.title + '</strong>' +
+              '<span class="beat-card__line" aria-hidden="true"></span>' +
               '<span class="beat-card__sub">' + t.bpm + ' BPM · ' + t.key + '</span>' +
             '</div>' +
           '</button>'
@@ -396,6 +397,21 @@
       if (!card) return;
       selectTrack(card.getAttribute("data-track-id"));
     });
+
+    // Subtle 3D tilt on beat cards (desktop pointer only)
+    if (hoverCapable && !reduced) {
+      grid.querySelectorAll(".beat-card").forEach(function (card) {
+        card.addEventListener("pointermove", function (e) {
+          var r = card.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width - 0.5;
+          var py = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = "perspective(900px) rotateX(" + (-py * 8).toFixed(2) + "deg) rotateY(" + (px * 8).toFixed(2) + "deg) translateY(-6px)";
+        });
+        card.addEventListener("pointerleave", function () {
+          card.style.transform = "";
+        });
+      });
+    }
 
     if (elPlay) elPlay.addEventListener("click", function () {
       if (!activeId) return;

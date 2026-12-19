@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Free Formant Shifter & Pitch Plugin (VST3/AU/AAX) | TagoPitch</title>
+<script>document.documentElement.classList.add('js');</script>
+<title>Free Formant Shifter &amp; Pitch Plugin (VST3/AU/AAX) | TagoPitch</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Free formant shifter and vocal pitch plugin with separate pitch and formant control, plus mix and gain for parallel blends. Shift a vocal without losing its character. VST3/AU/AAX for macOS, VST3 for Windows.">
@@ -9,13 +10,13 @@
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<meta property="og:title" content="Free Formant Shifter & Vocal Pitch Plugin | TagoPitch">
+<meta property="og:title" content="Free Formant Shifter &amp; Vocal Pitch Plugin | TagoPitch">
 <meta property="og:description" content="Vocal pitch shifter with separate pitch and formant control, plus mix and gain for quick parallel blends. Free for macOS and Windows.">
 <meta property="og:image" content="https://tagobeats.com/uploads_opt/TagoPitch_800.jpg">
 <meta property="og:url" content="https://tagobeats.com/tagopitch">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Free Formant Shifter & Vocal Pitch Plugin | TagoPitch">
+<meta name="twitter:title" content="Free Formant Shifter &amp; Vocal Pitch Plugin | TagoPitch">
 <meta name="twitter:description" content="Vocal pitch shifter with separate pitch and formant control, plus mix and gain for quick parallel blends. Free for macOS and Windows.">
 <meta name="twitter:image" content="https://tagobeats.com/uploads_opt/TagoPitch_800.jpg">
 <script type="application/ld+json">
@@ -45,331 +46,1415 @@
   ]
 }
 </script>
+<!-- FAQPage schema: mirrors the visible FAQ below, keep both in sync. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is TagoPitch a free formant shifter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pitch (+/- 12 semitones) and formant run independently, so you can shift a vocal without turning it into a chipmunk or bend the vocal character without changing the key."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which DAWs and formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "macOS 11 (Big Sur) or newer in AU, VST3 and AAX (Pro Tools), and 64-bit Windows in VST3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. No trial, no time limit and no account required. Leave your email and the download link lands in your inbox."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What else is in the Tago plugin line?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TagoClip is a free soft clipper for 808s and drums cloned from the Fruity Soft Clipper curve, and TagoClip Pro adds a live clipped waveform, ADAA up to 4x, a true peak ceiling and auto gain."
+      }
+    }
+  ]
+}
+</script>
 <style>
-/* latin */
+/* First-paint ground: warm obsidian ink, zero white flash. */
+html, body { background: #12100E; color: #ECE7DE; }
+
 @font-face { font-family:'Archivo'; font-style:normal; font-weight:300; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
 @font-face { font-family:'Archivo'; font-style:normal; font-weight:400; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
 @font-face { font-family:'Archivo'; font-style:normal; font-weight:600; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
 @font-face { font-family:'Archivo'; font-style:normal; font-weight:700; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
 @font-face { font-family:'Archivo'; font-style:normal; font-weight:800; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
-@font-face { font-family:'Space Mono'; font-style:normal; font-weight:400; font-display:swap; src:url("fonts/archivo-4bbe479d.woff2") format('woff2'); }
-@font-face { font-family:'Space Mono'; font-style:normal; font-weight:700; font-display:swap; src:url("fonts/archivo-83c0c00d.woff2") format('woff2'); }
+@font-face { font-family:'Martian Mono'; font-style:normal; font-weight:100 800; font-display:swap; src:url("fonts/martian-mono-var.woff2") format('woff2'); }
 
-@keyframes tb-fog { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(4%,-3%,0) scale(1.08); } 100% { transform: translate3d(0,0,0) scale(1); } }
+:root {
+  --acc: #00FDDC;
+  --acc-rgb: 0, 253, 220;
+  --bg: #12100E;
+  --deep: #0A0908;
+  --surface: #1A1815;
+  --surface-hi: #211E1A;
+  --hi: #F2EEE6;
+  --text: #ECE7DE;
+  --dim: rgba(236, 231, 222, 0.64);
+  --faint: rgba(236, 231, 222, 0.42);
+  --hair: rgba(236, 231, 222, 0.11);
+  --mono: 'Martian Mono', ui-monospace, monospace;
+  --sans: 'Archivo', sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --pad-x: clamp(20px, 5.5vw, 108px);
+}
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-::selection { background:#00FDDC; color:#0A0908; }
-body { margin: 0; background:#12100E; color:#ECE7DE; font-family:'Archivo',sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection { background: var(--acc); color: var(--deep); }
+:focus-visible { outline: 2px solid var(--acc) !important; outline-offset: 3px; }
 
-.tb-cta { position: relative; overflow: hidden; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; box-shadow: 0 22px 50px -20px rgba(0,253,220,0.55), 0 10px 26px -12px rgba(0,0,0,0.55); }
-.tb-cta::before { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,.6), transparent); transform: skewX(-20deg); transition: left .65s ease; pointer-events: none; }
-.tb-cta:hover { transform: translateY(-3px) scale(1.03); }
-.tb-cta:hover::before { left: 130%; }
+/* Subtle film grain + ambient teal fog */
+@keyframes tb-fog {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, -3%, 0) scale(1.08); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+.tb-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tb-bg-fog {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+.tb-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
 
-.tb-eyebrow { font-family:'Space Mono',monospace; font-size:12px; font-weight:400; letter-spacing:0.3em; color:#00FDDC; text-transform:uppercase; }
-.tb-card { background:#1A1815; border:1px solid rgba(236,231,222,0.08); border-radius:10px; }
+/* ---------- Top Navigation ---------- */
+.tb-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(18px, 2.4vw, 28px) var(--pad-x);
+  background: linear-gradient(180deg, rgba(18, 16, 14, 0.97) 0%, rgba(18, 16, 14, 0.82) 58%, transparent 100%);
+}
+.tb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--hi);
+}
+.tb-brand svg { width: 22px; height: 22px; display: block; flex: none; }
+.tb-brand span { font-weight: 800; font-size: 14px; letter-spacing: 0.16em; }
+.tb-nav-links { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); }
+.tb-nav-links a {
+  text-decoration: none;
+  color: rgba(236, 231, 222, 0.72);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+.tb-nav-links a:hover { color: var(--hi); }
+.tb-nav-links a.tb-nav-cta {
+  color: var(--deep);
+  background: var(--acc);
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  padding: 9px 18px;
+  border-radius: 999px;
+  transition: transform 0.2s var(--ease-out);
+}
+.tb-nav-links a.tb-nav-cta:hover { color: var(--deep); transform: translateY(-1px); }
+.tb-menu-btn {
+  display: none;
+  background: none;
+  border: 1px solid var(--hair);
+  color: var(--hi);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
 
-.tb-ab-chip { font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.12em; padding:9px 16px; border-radius:2px; border:1px solid rgba(236,231,222,0.18); background:transparent; color:rgba(236,231,222,0.55); cursor:pointer; transition:color .2s, border-color .2s, background .2s; }
-.tb-ab-chip[data-active="1"] { color:#0A0908; background:#00FDDC; border-color:#00FDDC; font-weight:700; }
-.tb-play-btn { width:52px; height:52px; flex:0 0 52px; border-radius:50%; border:1px solid rgba(0,253,220,0.5); background:rgba(0,253,220,0.08); color:#00FDDC; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s, transform .2s; }
-.tb-play-btn:hover { background:rgba(0,253,220,0.18); transform:scale(1.05); }
-.tb-progress { position:relative; height:3px; background:rgba(236,231,222,0.12); border-radius:2px; overflow:hidden; }
-.tb-progress > div { position:absolute; inset:0 auto 0 0; width:0%; background:#00FDDC; }
+/* Mobile Drawer */
+.tb-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(12, 11, 9, 0.98);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px var(--pad-x);
+  gap: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.tb-drawer.is-open { opacity: 1; pointer-events: auto; }
+.tb-drawer__close {
+  position: absolute;
+  top: 20px;
+  right: var(--pad-x);
+  background: none;
+  border: 1px solid var(--hair);
+  color: var(--hi);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.tb-drawer a {
+  text-decoration: none;
+  color: var(--hi);
+  font-size: clamp(28px, 8vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.tb-drawer a:hover { color: var(--acc); }
+
+/* ---------- Shared Controls & Reveals ---------- */
+.tb-eyebrow {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  color: var(--acc);
+  text-transform: uppercase;
+}
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: var(--sans);
+  color: var(--deep);
+  background: var(--acc);
+  font-weight: 800;
+  font-size: 13.5px;
+  letter-spacing: 0.1em;
+  padding: 15px 24px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: transform 0.22s var(--ease-out), box-shadow 0.22s ease, opacity 0.2s ease;
+  box-shadow: 0 18px 42px -18px rgba(var(--acc-rgb), 0.55);
+}
+.tb-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 22px 48px -16px rgba(var(--acc-rgb), 0.65); }
+.tb-btn:disabled { opacity: 0.72; cursor: wait; }
+.tb-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--hi);
+  background: rgba(26, 24, 21, 0.55);
+  border: 1px solid rgba(236, 231, 222, 0.2);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  padding: 14px 20px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.tb-btn-ghost:hover { border-color: var(--acc); color: var(--acc); background: rgba(var(--acc-rgb), 0.06); }
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ==========================================================================
+   SECTION 1: UNPINNED SPLIT HERO (above the fold)
+   ========================================================================== */
+.tc-hero {
+  position: relative;
+  z-index: 3;
+  padding: clamp(104px, 13vh, 148px) var(--pad-x) clamp(56px, 8vh, 92px);
+}
+.tc-hero__grid {
+  position: relative;
+  z-index: 2;
+  max-width: 1220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 4.5vw, 64px);
+  align-items: center;
+}
+.tc-hero__copy h1 {
+  margin: 14px 0 12px;
+  font-size: clamp(46px, 5.8vw, 80px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  color: var(--hi);
+}
+.tc-hero__tagline {
+  margin: 0 0 12px;
+  font-size: clamp(19px, 1.8vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--hi);
+}
+.tc-hero__sub {
+  margin: 0;
+  max-width: 500px;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+/* Open Email Lead Gate + Post-submit Next-Step Card */
+.tc-gate { margin-top: 26px; max-width: 500px; }
+.tc-gate__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.tc-gate__row input[type="email"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  background: rgba(10, 9, 8, 0.78);
+  border: 1px solid rgba(236, 231, 222, 0.22);
+  border-radius: 999px;
+  padding: 15px 20px;
+  color: var(--hi);
+  font-family: var(--mono);
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.tc-gate__row input[type="email"]::placeholder { color: rgba(236, 231, 222, 0.42); }
+.tc-gate__row input[type="email"]:focus { border-color: var(--acc); outline: none; }
+.tc-gate__fine {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--faint);
+}
+.tc-gate__fine a { color: var(--dim); text-decoration: underline; text-underline-offset: 3px; }
+.tc-gate__fine a:hover { color: var(--acc); }
+.tc-gate__msg {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Post-submit Next-Step Card */
+.tc-after {
+  position: relative;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #211E1A, #151311);
+  border: 1px solid rgba(var(--acc-rgb), 0.28);
+  box-shadow: 0 28px 64px -28px rgba(0, 0, 0, 0.9);
+}
+.tc-after::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--acc-rgb), 0.7), transparent);
+  pointer-events: none;
+}
+.tc-after__status {
+  margin: 0 0 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  color: var(--acc);
+}
+.tc-after h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--hi);
+}
+.tc-after p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--dim);
+}
+.tc-after__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.tc-hero__prolink {
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: var(--dim);
+}
+.tc-hero__prolink a {
+  color: var(--acc);
+  text-decoration: none;
+  font-weight: 700;
+}
+.tc-hero__prolink a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tc-hero__caption {
+  margin: 12px 0 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--faint);
+  text-align: center;
+}
+
+/* Right Column: Rim-light Plugin Stage */
+.tc-hero__stage {
+  position: relative;
+}
+.tc-hero__stage::before {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -10%;
+  height: 46%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(var(--acc-rgb), 0.18), transparent 72%);
+  filter: blur(36px);
+  pointer-events: none;
+}
+.tc-frame {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 560 / 360;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0E0D0C;
+  box-shadow:
+    0 0 0 1px rgba(236, 231, 222, 0.12),
+    0 46px 110px -34px rgba(0, 0, 0, 0.96),
+    0 0 60px -32px rgba(var(--acc-rgb), 0.18);
+}
+.tc-frame::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(242, 238, 230, 0.35), transparent);
+  pointer-events: none;
+}
+.tc-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   SHARED SECTION CHROME
+   ========================================================================== */
+.tb-sec {
+  position: relative;
+  z-index: 3;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: clamp(72px, 10vh, 120px) var(--pad-x) 0;
+}
+.tb-sec-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: clamp(24px, 3.6vh, 36px);
+}
+.tb-sec-head-row h2 {
+  margin: 10px 0 0;
+  font-size: clamp(30px, 4.2vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+  color: var(--hi);
+}
+.tb-sec-head-row h2 span { color: var(--acc); }
+.tb-sec-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+.tb-lede {
+  margin: 0 0 24px;
+  max-width: 600px;
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--dim);
+}
+.tb-card {
+  background: linear-gradient(160deg, rgba(30, 27, 23, 0.86), rgba(20, 18, 16, 0.94));
+  border: 1px solid var(--hair);
+  border-radius: 24px;
+}
+
+/* ==========================================================================
+   SECTION 2: HEAR IT (Lockstep A/B Vocal Player)
+   ========================================================================== */
+.tb-ab {
+  padding: clamp(20px, 2.8vw, 32px);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.tb-play-btn {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--acc-rgb), 0.55);
+  background: rgba(var(--acc-rgb), 0.08);
+  color: var(--acc);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s var(--ease-out);
+}
+.tb-play-btn:hover { background: rgba(var(--acc-rgb), 0.18); transform: scale(1.05); }
+.tb-ab-track { flex: 1; min-width: 220px; }
+.tb-ab-title { font-weight: 800; font-size: 17px; color: var(--hi); margin-bottom: 8px; }
+.tb-ab-meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--faint); margin-top: 9px; }
+.tb-progress { position: relative; height: 3px; background: rgba(236, 231, 222, 0.12); border-radius: 2px; overflow: hidden; }
+.tb-progress > div { position: absolute; inset: 0 auto 0 0; width: 0%; background: var(--acc); }
+.tb-ab-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.tb-ab-chip {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 11px 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(236, 231, 222, 0.16);
+  background: rgba(10, 9, 8, 0.5);
+  color: rgba(236, 231, 222, 0.6);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 104px;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.tb-ab-chip svg { width: 26px; height: 17px; overflow: visible; }
+.tb-ab-chip svg path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tb-ab-chip svg .tb-ab-ceil { stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.45; }
+.tb-ab-chip:hover { color: var(--hi); border-color: rgba(236, 231, 222, 0.36); }
+.tb-ab-chip[data-active="1"] { color: var(--deep); background: var(--acc); border-color: var(--acc); font-weight: 700; }
+
+/* ==========================================================================
+   SECTION 3: UNPINNED SELF-DRAWING SIGNAL PATH (4 Stages)
+   ========================================================================== */
+.sig-readout {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  margin: 0;
+}
+.sig-readout b { color: var(--acc); font-weight: 600; }
+
+.sig-board {
+  padding: clamp(18px, 2.6vw, 30px);
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(26, 24, 21, 0.95), rgba(14, 13, 12, 0.96));
+  border: 1px solid var(--hair);
+}
+.sig-board svg { width: 100%; height: auto; display: block; }
+.sig-board svg.sig-svg-mobile { display: none; max-width: 390px; margin: 0 auto; }
+
+.sig-node { cursor: pointer; }
+.sig-node rect { transition: stroke 0.25s ease, fill 0.25s ease; }
+.sig-node:hover rect { stroke: rgba(var(--acc-rgb), 0.65); }
+.sig-node[data-lit="1"] rect { stroke: rgba(var(--acc-rgb), 0.45); }
+.sig-node[data-current="1"] rect { stroke: var(--acc); fill: #1F1D19; }
+.sig-node[data-current="1"] text.sig-node-title { fill: var(--acc); }
+
+.sig-footer {
+  margin-top: clamp(18px, 2.6vh, 26px);
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 16px 28px;
+  align-items: start;
+}
+.sig-steps { display: flex; flex-direction: column; gap: 10px; }
+.sig-step-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--acc);
+  font-variant-numeric: tabular-nums;
+}
+.sig-stepbars { display: flex; gap: 6px; }
+.sig-stepbar {
+  appearance: none;
+  border: 0;
+  padding: 6px 0;
+  background: transparent;
+  flex: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+.sig-stepbar span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: rgba(236, 231, 222, 0.15);
+  border-radius: 2px;
+  transition: background 0.25s ease;
+}
+.sig-stepbar[data-active="1"] span { background: var(--acc); }
+.sig-step-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--faint);
+}
+.sig-step-copy h3 {
+  margin: 0 0 6px;
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--hi);
+}
+.sig-step-copy p {
+  margin: 0;
+  max-width: 660px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+/* ==========================================================================
+   SECTION 4: WHAT IT DOES (2x2 Hairline Specs)
+   ========================================================================== */
+.tb-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+.tb-spec { padding: 26px 28px 26px 0; }
+.tb-spec:nth-child(even) { padding-left: 28px; border-left: 1px solid var(--hair); }
+.tb-spec:nth-child(n+3) { border-top: 1px solid var(--hair); }
+.tb-spec b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--acc);
+  margin-bottom: 9px;
+}
+.tb-spec span { font-size: 15px; line-height: 1.58; color: var(--dim); }
+.tc-writeup-link {
+  margin: 24px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+.tc-writeup-link a { color: var(--acc); text-decoration: none; font-weight: 600; }
+.tc-writeup-link a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ==========================================================================
+   SECTION 5: ALSO BY TAGO (Calm Pro Card + Free Clipper Link)
+   ========================================================================== */
+.pro-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  background: linear-gradient(160deg, #1F1C18, #141210);
+  border: 1px solid rgba(236, 231, 222, 0.1);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 36px 90px -36px rgba(0, 0, 0, 0.92);
+}
+.pro-card__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: #0E0D0C;
+}
+.pro-card__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 520;
+  overflow: hidden;
+  background: #0E0D0C;
+}
+.pro-card__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pro-card__stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.pro-card__body {
+  padding: clamp(24px, 3.4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--hair);
+}
+.pro-card__spec {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--faint);
+  margin-bottom: 10px;
+}
+.pro-card__body h3 {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: var(--hi);
+}
+.pro-card__body p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+.pro-card__cta {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.pro-card__note {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--faint);
+}
+.tp-free-pointer {
+  margin: 18px 0 0;
+  font-size: 14.5px;
+  color: var(--dim);
+}
+.tp-free-pointer a { color: var(--acc); text-decoration: none; font-weight: 600; }
+.tp-free-pointer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ==========================================================================
+   SECTION 6: BYLINE + FAQ
+   ========================================================================== */
+.tb-byline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  color: var(--faint);
+  margin-bottom: 26px;
+}
+.tb-byline span {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: var(--acc);
+  box-shadow: 0 0 10px rgba(var(--acc-rgb), 0.7);
+}
+.tb-faq { border-top: 1px solid var(--hair); margin-top: 20px; }
+.tb-faq details { border-bottom: 1px solid var(--hair); }
+.tb-faq summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--hi);
+}
+.tb-faq summary::-webkit-details-marker { display: none; }
+.tb-faq summary::after {
+  content: '+';
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--acc);
+  transition: transform 0.2s ease;
+  flex: 0 0 auto;
+}
+.tb-faq details[open] summary::after { transform: rotate(45deg); }
+.tb-faq p { margin: 0 0 22px; max-width: 700px; font-size: 15px; line-height: 1.7; color: var(--dim); }
+.tb-faq a { color: var(--acc); text-decoration: none; font-weight: 600; }
+.tb-faq a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ==========================================================================
+   SECTION 7: SYMMETRICAL CLOSING DOWNLOAD CARD + SUBTLE FOOTER
+   ========================================================================== */
+.tb-final {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 64px);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 110%, rgba(var(--acc-rgb), 0.11), transparent 72%),
+    linear-gradient(160deg, #1E1B18, #0E0D0C);
+  border: 1px solid var(--hair);
+  box-shadow: 0 46px 110px -40px rgba(0, 0, 0, 0.95);
+}
+.tb-final__inner {
+  max-width: 560px;
+  margin: 0 auto;
+}
+.tb-final h2 {
+  margin: 14px 0 14px;
+  font-size: clamp(36px, 4.8vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+  color: var(--hi);
+}
+.tb-final h2 span { color: var(--acc); }
+.tb-final__lead {
+  margin: 0 auto;
+  max-width: 460px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--dim);
+}
+.tb-final .tc-gate {
+  margin: 26px auto 0;
+  max-width: 480px;
+}
+.tb-final .tc-gate__row { justify-content: center; }
+.tb-final .tc-after { text-align: left; }
+.tb-final-pro {
+  margin: 18px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--faint);
+}
+.tb-final-pro a { color: var(--acc); text-decoration: none; }
+.tb-final-pro a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.tb-footer {
+  position: relative;
+  z-index: 3;
+  max-width: 1220px;
+  margin: clamp(64px, 9vh, 108px) auto 0;
+  padding: 28px var(--pad-x) 52px;
+  border-top: 1px solid var(--hair);
+}
+.tb-footer__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.tb-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+.tb-footer__brand svg { width: 16px; height: 16px; display: block; flex: none; }
+.tb-footer-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+}
+.tb-footer-links a { color: var(--dim); text-decoration: none; transition: color 0.2s ease; }
+.tb-footer-links a:hover { color: var(--acc); }
+.tb-footer__legal {
+  margin: 18px 0 0;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  line-height: 1.55;
+  color: rgba(236, 231, 222, 0.28);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .tc-hero__grid { grid-template-columns: 1fr; }
+  .pro-card { grid-template-columns: 1fr; }
+  .pro-card__body { border-left: 0; border-top: 1px solid var(--hair); }
+}
+
+@media (max-width: 767px) {
+  .tb-nav-links { display: none; }
+  .tb-menu-btn { display: inline-flex; }
+  .tb-specs { grid-template-columns: 1fr; }
+  .tb-spec { padding: 20px 0; }
+  .tb-spec:nth-child(even) { padding-left: 0; border-left: 0; border-top: 1px solid var(--hair); }
+  .sig-footer { grid-template-columns: 1fr; }
+  .tb-footer { padding-bottom: 84px; }
+}
 
 @media (max-width: 640px) {
-  .tb-hide-mobile { display:none !important; }
+  .sig-board svg.sig-svg-desktop { display: none; }
+  .sig-board svg.sig-svg-mobile { display: block; }
+  .tb-ab-chips { width: 100%; }
+  .tb-ab-chip { flex: 1 1 0; padding: 11px 6px; min-width: 0; }
+  .tc-gate__row .tb-btn { width: 100%; }
 }
-</style>
-<style>
-/* The TagoClip Pro bar (js/tago-pro-teaser.js) arrives with a deferred script.
-   Its 38px are reserved here, so the nav does not jump down when it appears. */
-nav { top:38px !important; }
-body::before { content:''; position:fixed; top:0; left:0; right:0; z-index:59; height:38px; background:#0E0D0C; border-bottom:1px solid rgba(0,253,220,0.28); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .tb-bg-fog, .tb-btn, .tb-btn-ghost { animation: none !important; transition: none !important; }
+}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
-<style>
-/* a11y: visible keyboard focus everywhere (WCAG 2.4.7). !important beats inline outline:none on inputs. */
-:focus-visible { outline: 2px solid #00FDDC !important; outline-offset: 3px; }
-/* a11y: honor the OS "reduce motion" setting. No animation here uses fill-mode, so none restores the static look. */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  html { scroll-behavior: auto !important; }
-}
-</style>
 </head>
 <body>
 
-<div style="position:relative;">
+<!-- Subtle page-wide TagoBeats teal fog + grain -->
+<div class="tb-bg" aria-hidden="true">
+  <div class="tb-bg-fog" style="width:78vw; height:78vw; left:-18%; top:-16%; background:radial-gradient(circle at 50% 50%, rgba(0,253,220,0.08) 0%, rgba(0,253,220,0.045) 22%, rgba(0,253,220,0.02) 42%, transparent 62%); animation:tb-fog 34s ease-in-out infinite;"></div>
+  <div class="tb-bg-fog" style="width:68vw; height:68vw; right:-18%; top:42%; background:radial-gradient(circle at 50% 50%, rgba(0,210,196,0.07) 0%, rgba(0,210,196,0.04) 22%, rgba(0,210,196,0.018) 42%, transparent 62%); animation:tb-fog 41s ease-in-out infinite reverse;"></div>
+</div>
+<div class="tb-grain" aria-hidden="true"></div>
 
-  <div style="position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;">
-    <div style="position:absolute; width:82vw; height:82vw; left:-16%; top:-14%; background:radial-gradient(circle at 50% 50%, rgba(0,253,220,0.075) 0%, rgba(0,253,220,0.05) 22%, rgba(0,253,220,0.025) 42%, transparent 62%); animation:tb-fog 34s ease-in-out infinite; will-change:transform;"></div>
-    <div style="position:absolute; width:72vw; height:72vw; right:-18%; top:38%; background:radial-gradient(circle at 50% 50%, rgba(0,210,196,0.06) 0%, rgba(0,210,196,0.04) 22%, rgba(0,210,196,0.02) 42%, transparent 62%); animation:tb-fog 41s ease-in-out infinite reverse; will-change:transform;"></div>
+<!-- Top Navigation -->
+<nav class="tb-nav" aria-label="Main navigation">
+  <a href="/" class="tb-brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="6" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.75"/>
+      <rect x="25" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="1"/>
+      <rect x="44" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.75"/>
+      <rect x="6" y="25" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+      <rect x="25" y="25" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.88"/>
+      <rect x="44" y="25" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+      <rect x="6" y="44" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+      <rect x="25" y="44" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.7"/>
+      <rect x="44" y="44" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+    </svg>
+    <span>TAGOBEATS</span>
+  </a>
+
+  <div class="tb-nav-links">
+    <a href="#hear-it">HEAR IT</a>
+    <a href="#signal-path">SIGNAL PATH</a>
+    <a href="#also-by-tago">ALSO BY TAGO</a>
+    <a href="/tagoclip">TAGOCLIP</a>
+    <a href="/tagoclip-pro?utm_source=tagopitch-page&amp;utm_medium=site&amp;utm_campaign=nav" class="tb-nav-cta">TAGOCLIP PRO</a>
   </div>
 
-  <nav style="position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:clamp(20px,3vw,34px) clamp(24px,6vw,120px); background:linear-gradient(180deg, rgba(18,16,14,0.9), transparent);">
-    <a href="/" style="display:flex; align-items:center; gap:11px; text-decoration:none; color:#ECE7DE;">
-      <span style="width:8px; height:8px; border-radius:50%; background:#00FDDC; display:block;"></span>
-      <span style="font-weight:700; font-size:15px; letter-spacing:0.18em;">TAGOBEATS</span>
-    </a>
-    <div style="display:flex; align-items:center; gap:clamp(18px,3vw,40px);">
-      <a href="/tagoclip-pro?utm_source=tagopitch-page&utm_medium=site&utm_campaign=nav" class="tb-hide-mobile" style="text-decoration:none; color:#00FDDC; font-size:13px; letter-spacing:0.14em; font-weight:600;">TAGOCLIP PRO</a>
-      <a href="/tagoclip" class="tb-hide-mobile" style="text-decoration:none; color:rgba(236,231,222,0.7); font-size:13px; letter-spacing:0.14em; font-weight:600;">TAGOCLIP</a>
-      <a href="/" style="text-decoration:none; color:rgba(236,231,222,0.7); font-size:13px; letter-spacing:0.18em; font-weight:600;">HOME</a>
-    </div>
-  </nav>
+  <button type="button" id="tb-menu-btn" class="tb-menu-btn" aria-expanded="false" aria-controls="tb-drawer">MENU</button>
+</nav>
 
-  <main style="position:relative; z-index:1; padding:clamp(110px,16vh,170px) clamp(20px,6vw,120px) clamp(40px,7vh,80px);">
-
-    <!-- Hero -->
-    <section style="max-width:1100px; margin:0 auto;">
-      <div class="tb-eyebrow" style="margin-bottom:12px;">Tago Plugins · Free Download</div>
-      <h1 style="margin:0 0 10px; font-size:clamp(38px,6vw,64px); font-weight:800; letter-spacing:-0.03em; line-height:0.95; color:#F2EEE6;">TagoPitch</h1>
-      <p style="margin:0 0 clamp(28px,4vh,44px); max-width:640px; font-size:clamp(16px,1.4vw,19px); line-height:1.6; color:rgba(236,231,222,0.65);">Vocal pitcher with separate pitch and formant control. Shift a vocal up or down without losing its character, or bend the character on its own.</p>
-
-      <div class="tb-card" style="overflow:hidden; max-width:720px; margin-bottom:clamp(18px,2.6vh,28px);">
-        <div style="position:relative; aspect-ratio:560/360;">
-          <iframe src="demos/tagopitch.html" title="TagoPitch UI demo" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none;"></iframe>
-        </div>
-      </div>
-
-      <div id="tb-tp-gate">
-        <button id="tb-tp-cta" type="button" class="tb-cta" style="border:none; cursor:pointer; font-family:inherit; color:#0A0908; background:#00FDDC; font-weight:800; font-size:14px; letter-spacing:0.1em; padding:19px 46px; border-radius:2px; display:inline-flex; align-items:center; gap:12px; white-space:nowrap;">
-          DOWNLOAD FREE <span class="tb-cta-arrow" style="font-size:17px; line-height:1;">→</span>
-        </button>
-        <form id="tb-tp-form" class="tb-plugin-form" novalidate style="display:none; align-items:center; gap:10px; flex-wrap:wrap;">
-          <input id="tb-tp-email" type="email" name="email" required autocomplete="email" placeholder="your@email.com" style="flex:1 1 220px; min-width:0; max-width:340px; background:rgba(236,231,222,0.06); border:1px solid rgba(236,231,222,0.18); border-radius:2px; padding:15px 16px; color:#ECE7DE; font-family:'Space Mono',monospace; font-size:14px; outline:none; transition:border-color .3s, box-shadow .3s;">
-          <button id="tb-tp-send" type="submit" class="tb-cta" style="border:none; cursor:pointer; font-family:inherit; color:#0A0908; background:#00FDDC; font-weight:800; font-size:13px; letter-spacing:0.1em; padding:16px 28px; border-radius:2px; display:inline-flex; align-items:center; gap:10px; white-space:nowrap;">
-            SEND LINK <span class="tb-cta-arrow" style="font-size:15px; line-height:1;">→</span>
-          </button>
-          <div style="flex-basis:100%; font-size:13px; line-height:1.5; color:rgba(236,231,222,0.4);">We'll mail you the download link, plus occasional tips, updates and news on Tago plugins. Unsubscribe anytime. <a href="/privacy" style="color:rgba(236,231,222,0.6);">Privacy</a></div>
-        </form>
-        <div id="tb-tp-msg" role="status" style="display:none; margin-top:12px; font-family:'Space Mono',monospace; font-size:13px; line-height:1.5;"></div>
-        <div style="margin-top:14px; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.18em; color:rgba(236,231,222,0.45);">V1.1.0 · MACOS 11+ AU/VST3/AAX (NOTARIZED) · WINDOWS VST3 · FREE</div>
-      </div>
-    </section>
-
-    <!-- TagoClip Pro teaser card, filled by js/tago-pro-teaser.js -->
-    <div data-tb-pro-teaser="tagopitch"></div>
-
-    <!-- Listen -->
-    <section aria-label="Audio demo" style="max-width:1100px; margin:clamp(56px,10vh,100px) auto 0;">
-      <h2 class="tb-eyebrow" style="margin:0 0 14px;">Hear it</h2>
-      <p style="margin:0 0 22px; max-width:640px; font-size:15px; line-height:1.7; color:rgba(236,231,222,0.7);">Same vocal, same position. Hit play, then switch while it runs.</p>
-
-      <div class="tb-card" style="padding:clamp(18px,2.6vw,28px);" data-ab-player data-ab-id="vocal">
-        <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
-          <button type="button" class="tb-play-btn" data-ab-play aria-label="Play demo">
-            <svg data-ab-icon-play width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2.5v13l11-6.5z"/></svg>
-            <svg data-ab-icon-pause width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" style="display:none;"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z"/></svg>
-          </button>
-          <div style="flex:1; min-width:200px;">
-            <div style="font-weight:700; font-size:16px; color:#F2EEE6; margin-bottom:4px;">Vocal by TagoBeats</div>
-            <div class="tb-progress"><div data-ab-bar></div></div>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;" data-ab-chips>
-            <button type="button" class="tb-ab-chip" data-variant="dry" data-active="1">DRY</button>
-            <button type="button" class="tb-ab-chip" data-variant="up" data-active="0">PITCHED UP</button>
-            <button type="button" class="tb-ab-chip" data-variant="deep" data-active="0">HARMONY</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Features -->
-    <section aria-label="Features" style="max-width:1100px; margin:clamp(56px,10vh,100px) auto 0;">
-      <h2 class="tb-eyebrow" style="margin:0 0 22px;">What it does</h2>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px;">
-        <div class="tb-card" style="padding:22px;">
-          <div style="font-weight:700; font-size:16px; color:#F2EEE6; margin-bottom:8px;">Pitch, ±12 semitones</div>
-          <p style="margin:0; font-size:14px; line-height:1.6; color:rgba(236,231,222,0.6);">Shift a vocal a full octave up or down. Per-semitone level compensation keeps the output volume steady while you sweep.</p>
-        </div>
-        <div class="tb-card" style="padding:22px;">
-          <div style="font-weight:700; font-size:16px; color:#F2EEE6; margin-bottom:8px;">Independent formant</div>
-          <p style="margin:0; font-size:14px; line-height:1.6; color:rgba(236,231,222,0.6);">Move the character without moving the pitch, or fix the character while the pitch shifts. That is what keeps big shifts sounding like a voice.</p>
-        </div>
-        <div class="tb-card" style="padding:22px;">
-          <div style="font-weight:700; font-size:16px; color:#F2EEE6; margin-bottom:8px;">Mix and gain</div>
-          <p style="margin:0; font-size:14px; line-height:1.6; color:rgba(236,231,222,0.6);">Blend the shifted signal against the dry vocal for instant parallel layers, with output gain to slot it into the mix.</p>
-        </div>
-        <div class="tb-card" style="padding:22px;">
-          <div style="font-weight:700; font-size:16px; color:#F2EEE6; margin-bottom:8px;">Presets</div>
-          <p style="margin:0; font-size:14px; line-height:1.6; color:rgba(236,231,222,0.6);">Deep voice, octave up and more, one click away. Good starting points for ad-libs, doubles and pitched hooks.</p>
-        </div>
-      </div>
-      <p style="margin:26px 0 0; font-size:14px; line-height:1.7; color:rgba(236,231,222,0.5);">Curious how it was built? Read the full write-up: <a href="https://robinbusse.dev/writing/tagopitch" style="color:#00FDDC; text-decoration:none;">Building TagoPitch →</a></p>
-    </section>
-
-    <div style="max-width:1100px; margin:clamp(48px,8vh,72px) auto 0; display:flex; gap:26px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em;">
-      <a href="/imprint" style="text-decoration:none; color:rgba(236,231,222,0.45);">IMPRINT</a>
-      <a href="/privacy" style="text-decoration:none; color:rgba(236,231,222,0.45);">PRIVACY</a>
-    </div>
-  </main>
-
+<!-- Mobile Drawer -->
+<div id="tb-drawer" class="tb-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <button type="button" id="tb-drawer-close" class="tb-drawer__close">CLOSE</button>
+  <a href="#hear-it">Hear it</a>
+  <a href="#signal-path">Signal path</a>
+  <a href="#also-by-tago">Also by Tago</a>
+  <a href="/tagoclip">TagoClip</a>
+  <a href="/tagoclip-pro?utm_source=tagopitch-page&amp;utm_medium=site&amp;utm_campaign=nav">TagoClip Pro</a>
+  <a href="/">Home</a>
 </div>
 
-<script>
-(function () {
-  // Email gate, same flow as the index sections.
-  var PREFIX = 'tb-tp', SOURCE = 'tagopitch';
+<main>
 
-  function showMsg(text, ok) {
-    var msg = document.getElementById(PREFIX + '-msg');
-    if (!msg) return;
-    msg.textContent = text;
-    msg.style.color = ok ? '#00FDDC' : '#FF8A7A';
-    msg.style.display = 'block';
-  }
+  <!-- ====================================================================
+       1. SPLIT HERO (unpinned, calm, open email gate above the fold)
+       ==================================================================== -->
+  <section class="tc-hero" aria-label="TagoPitch Free download">
+    <div class="tc-hero__grid">
+      <div class="tc-hero__copy">
+        <p class="tb-eyebrow">Tago Plugins · Free Download</p>
+        <h1>TagoPitch</h1>
+        <p class="tc-hero__tagline">Pitch and formant, separated.</p>
+        <p class="tc-hero__sub">Vocal pitch shifter with independent pitch and formant control, plus mix and gain for quick parallel layers.</p>
 
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest || !e.target.closest('#' + PREFIX + '-cta')) return;
-    document.getElementById(PREFIX + '-cta').style.display = 'none';
-    var form = document.getElementById(PREFIX + '-form');
-    form.style.display = 'flex';
-    var email = document.getElementById(PREFIX + '-email');
-    if (email) email.focus();
-  });
+        <div class="tc-gate" data-lead-gate="hero">
+          <form data-lead-form novalidate>
+            <div class="tc-gate__row">
+              <input type="email" name="email" required autocomplete="email" placeholder="your@email.com" aria-label="Email for TagoPitch download" data-lead-email>
+              <button type="submit" class="tb-btn" data-lead-send>
+                <span data-btn-label>SEND LINK</span> <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="tc-gate__fine">We'll mail you the download link, plus occasional tips, updates and news on Tago plugins. Unsubscribe anytime. <a href="/privacy">Privacy</a></div>
+          </form>
 
-  document.addEventListener('submit', function (e) {
-    if (!e.target || e.target.id !== PREFIX + '-form') return;
-    e.preventDefault();
-    var form = e.target;
-    var email = document.getElementById(PREFIX + '-email');
-    var send = document.getElementById(PREFIX + '-send');
-    var value = ((email && email.value) || '').trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-      showMsg('That email does not look right.', false);
-      return;
-    }
-    var msg = document.getElementById(PREFIX + '-msg');
-    if (msg) msg.style.display = 'none';
-    if (send) { send.disabled = true; send.firstChild.textContent = 'SENDING… '; }
-    fetch('/api/lead', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: value, source: SOURCE })
-    }).then(function (res) {
-      if (!res.ok) throw new Error('bad status');
-      form.style.display = 'none';
-      showMsg('Sent. The download link is on its way to your inbox (check spam, just in case).', true);
-    }).catch(function () {
-      if (send) { send.disabled = false; send.firstChild.textContent = 'SEND LINK '; }
-      showMsg('Something went wrong. Try again in a minute or mail plugins@robinbusse.dev.', false);
-    });
-  });
-})();
-</script>
+          <div class="tc-gate__msg" role="status" hidden data-lead-msg></div>
 
-<script>
-(function () {
-  // A/B player: one play button, variant chips switch the source at the
-  // exact same playback position so the difference is the only change.
-  var SOURCES = {
-    vocal: {
-      dry: 'uploads_opt/audio/tagopitch_vocal_dry.mp3',
-      up: 'uploads_opt/audio/tagopitch_vocal_up.mp3',
-      deep: 'uploads_opt/audio/tagopitch_vocal_deep.mp3'
-    }
-  };
+          <div class="tc-after" hidden data-lead-after>
+            <p class="tc-after__status">✓ SENT. CHECK YOUR INBOX (AND SPAM, JUST IN CASE).</p>
+            <h3>While you wait: need a clipper for drums and 808s?</h3>
+            <p>TagoClip Pro brings the FL soft clip curve to any DAW with a live clipped waveform, cleaner ADAA 4x, a true peak ceiling and level-matched auto gain.</p>
+            <div class="tc-after__actions">
+              <a href="/tagoclip-pro?utm_source=tagopitch-page&amp;utm_medium=site&amp;utm_campaign=while-you-wait" class="tb-btn">TRY TAGOCLIP PRO (7 DAYS) <span aria-hidden="true">→</span></a>
+              <a href="/tagoclip" class="tb-btn-ghost">GET TAGOCLIP FREE →</a>
+            </div>
+          </div>
+        </div>
 
-  document.querySelectorAll('[data-ab-player]').forEach(function (root) {
-    var srcs = SOURCES[root.getAttribute('data-ab-id')];
-    if (!srcs) return;
-    // All variants play in lockstep, the chips just flip the mute flags.
-    // That makes switching seamless: no seek, no reload, same position.
-    var players = {};
-    Object.keys(srcs).forEach(function (key) {
-      // No source yet: new Audio(src) makes the browser fetch every file on
-      // page load, played or not. arm() below hands the files over.
-      var a = new Audio();
-      a.preload = 'auto';
-      players[key] = a;
-    });
-    var keys = Object.keys(players);
-    // The files are fetched once the player is near the screen and the visitor
-    // has done anything at all (scroll, touch, mouse, key), or on the first
-    // press of play. Someone who opens the page and leaves pays nothing.
-    var armed = false;
-    function arm() {
-      if (armed) return;
-      armed = true;
-      keys.forEach(function (k) { players[k].src = srcs[k]; });
-    }
-    var near = !('IntersectionObserver' in window), touched = false;
-    function maybeArm() { if (near && touched) arm(); }
-    if (!near) {
-      var armIo = new IntersectionObserver(function (entries) {
-        if (!entries[0].isIntersecting) return;
-        near = true;
-        armIo.disconnect();
-        maybeArm();
-      }, { rootMargin: '200px 0px' });
-      armIo.observe(root);
-    }
-    ['scroll', 'pointerdown', 'pointermove', 'touchstart', 'keydown'].forEach(function (type) {
-      window.addEventListener(type, function () { touched = true; maybeArm(); }, { once: true, passive: true });
-    });
-    var current = keys[0];
-    var playing = false;
-    var playBtn = root.querySelector('[data-ab-play]');
-    var iconPlay = root.querySelector('[data-ab-icon-play]');
-    var iconPause = root.querySelector('[data-ab-icon-pause]');
-    var bar = root.querySelector('[data-ab-bar]');
+        <p class="tc-hero__prolink">Making drums and 808s too? <a href="/tagoclip-pro?utm_source=tagopitch-page&amp;utm_medium=site&amp;utm_campaign=hero-link">See TagoClip Pro →</a></p>
+      </div>
 
-    function applyMutes() {
-      keys.forEach(function (k) { players[k].muted = (k !== current); });
-    }
+      <div class="tc-hero__stage">
+        <div class="tc-frame">
+          <iframe src="demos/tagopitch.html" title="TagoPitch UI demo" style="position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none;"></iframe>
+        </div>
+        <p class="tc-hero__caption">V1.1 · MACOS AU/VST3/AAX · WINDOWS VST3</p>
+      </div>
+    </div>
+  </section>
 
-    function setIcon() {
-      iconPlay.style.display = playing ? 'none' : 'block';
-      iconPause.style.display = playing ? 'block' : 'none';
-    }
+  <!-- ====================================================================
+       2. HEAR IT (Lockstep A/B Vocal Player)
+       ==================================================================== -->
+  <section class="tb-sec" id="hear-it" aria-label="Audio demo">
+    <div class="tb-sec-head-row" data-reveal>
+      <div>
+        <p class="tb-eyebrow">Hear it</p>
+        <h2>Same vocal, same spot.</h2>
+      </div>
+      <span class="tb-sec-meta">DRY · PITCHED UP · HARMONY</span>
+    </div>
 
-    function tick() {
-      var a = players[current];
-      if (a.duration) bar.style.width = (a.currentTime / a.duration * 100) + '%';
-      if (playing) requestAnimationFrame(tick);
-    }
+    <p class="tb-lede" data-reveal style="--i: 1">Hit play, then switch between dry, octave up and harmony while it runs.</p>
 
-    playBtn.addEventListener('click', function () {
-      if (playing) {
-        keys.forEach(function (k) { players[k].pause(); });
-        playing = false;
-      } else {
-        arm();
-        applyMutes();
-        keys.forEach(function (k) { players[k].play(); });
-        playing = true;
-        requestAnimationFrame(tick);
-      }
-      setIcon();
-    });
+    <div class="tb-card tb-ab" data-ab-player data-ab-id="vocal" data-reveal style="--i: 2">
+      <button type="button" class="tb-play-btn" data-ab-play aria-label="Play demo">
+        <svg data-ab-icon-play width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2.5v13l11-6.5z"/></svg>
+        <svg data-ab-icon-pause width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" style="display:none;"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z"/></svg>
+      </button>
+      <div class="tb-ab-track">
+        <div class="tb-ab-title">Vocal by TagoBeats</div>
+        <div class="tb-progress"><div data-ab-bar></div></div>
+        <div class="tb-ab-meta">SEPARATE PITCH &amp; FORMANT · INSTANT LOCKSTEP SWITCH</div>
+      </div>
+      <div class="tb-ab-chips" data-ab-chips>
+        <button type="button" class="tb-ab-chip" data-variant="dry" data-active="1">
+          <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8 L22 8" class="tb-ab-ceil"/><path d="M2 8 Q7 4 12 8 T22 8"/></svg>
+          DRY
+        </button>
+        <button type="button" class="tb-ab-chip" data-variant="up" data-active="0">
+          <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 12 L22 12" class="tb-ab-ceil"/><path d="M2 12 L10 4 L15 4 L22 10"/></svg>
+          PITCHED UP
+        </button>
+        <button type="button" class="tb-ab-chip" data-variant="deep" data-active="0">
+          <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 6 L22 6" class="tb-ab-ceil"/><path d="M2 12 Q8 4 14 10 T22 8"/></svg>
+          HARMONY
+        </button>
+      </div>
+    </div>
+  </section>
 
-    players[current].addEventListener('ended', function () {
-      playing = false;
-      keys.forEach(function (k) {
-        players[k].pause();
-        players[k].currentTime = 0;
-      });
-      bar.style.width = '0%';
-      setIcon();
-    });
+  <!-- ====================================================================
+       3. SIGNAL PATH ("klein aber fein": unpinned, scroll-drawn 4-stage SVG)
+       ==================================================================== -->
+  <section class="tb-sec" id="signal-path" aria-labelledby="sig-title">
+    <div class="tb-sec-head-row" data-reveal>
+      <div>
+        <p class="tb-eyebrow">The signal path</p>
+        <h2 id="sig-title">Four stages, built for vocal layers.</h2>
+      </div>
+      <p class="sig-readout" aria-live="off">CHAIN PROGRESS <b data-sig-pct>0%</b></p>
+    </div>
 
-    root.querySelectorAll('.tb-ab-chip').forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        var next = chip.getAttribute('data-variant');
-        if (next === current) return;
-        current = next;
-        applyMutes();
-        root.querySelectorAll('.tb-ab-chip').forEach(function (c) {
-          c.setAttribute('data-active', c === chip ? '1' : '0');
-        });
-      });
-    });
-  });
-})();
-</script>
-<script src="js/tago-pro-teaser.js" defer></script>
+    <div class="sig-board" data-sig-board data-reveal style="--i: 1">
+      <!-- Desktop Horizontal Chain -->
+      <svg class="sig-svg-desktop" data-sig-svg="desktop" viewBox="0 0 1080 250" xmlns="http://www.w3.org/2000/svg" font-family="'Martian Mono',monospace" role="img" aria-label="Signal flow diagram: input, pitch, formant, mix with dry parallel blend, gain and presets, output">
+        <!-- Ghost routes (main + parallel dry blend) -->
+        <g fill="none" stroke="rgba(236,231,222,0.12)" stroke-width="2" stroke-dasharray="3 6">
+          <path d="M 32 112 L 1048 112"/>
+          <path d="M 56 112 L 56 204 L 657 204 L 657 148"/>
+        </g>
+        <text x="356" y="194" font-size="9" fill="rgba(236,231,222,0.34)" text-anchor="middle" letter-spacing="1.4">DRY PARALLEL PATH → MIX</text>
+
+        <!-- Drawn legs -->
+        <g fill="none" stroke="#00FDDC" stroke-width="2.2" stroke-linecap="round">
+          <path data-leg="0" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 32 112 L 270 112"/>
+          <path data-leg="1" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 270 112 L 510 112"/>
+          <path data-leg="2" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 510 112 L 750 112"/>
+          <path data-leg="3" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 750 112 L 1048 112"/>
+        </g>
+
+        <!-- Terminals -->
+        <circle cx="32" cy="112" r="4.5" fill="#00FDDC"/>
+        <text x="32" y="96" font-size="10" fill="rgba(236,231,222,0.52)" text-anchor="middle">IN</text>
+        <circle cx="1048" cy="112" r="4.5" fill="#00FDDC"/>
+        <text x="1048" y="96" font-size="10" fill="rgba(236,231,222,0.52)" text-anchor="middle">OUT</text>
+
+        <!-- 01 PITCH -->
+        <g class="sig-node" data-sig-stage="0" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 01: Pitch plus or minus 12 semitones">
+          <text x="177" y="60" font-size="9" fill="rgba(236,231,222,0.36)" text-anchor="middle">01</text>
+          <rect x="84" y="76" width="186" height="72" rx="6" fill="#171513" stroke="rgba(236,231,222,0.14)"/>
+          <text class="sig-node-title" x="177" y="106" font-size="11.5" font-weight="600" fill="#F2EEE6" text-anchor="middle" letter-spacing="1.3">PITCH (±12 ST)</text>
+          <text x="177" y="128" font-size="9" fill="rgba(236,231,222,0.52)" text-anchor="middle">octave shift</text>
+        </g>
+
+        <!-- 02 FORMANT -->
+        <g class="sig-node" data-sig-stage="1" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 02: Formant control">
+          <text x="417" y="60" font-size="9" fill="rgba(236,231,222,0.36)" text-anchor="middle">02</text>
+          <rect x="324" y="76" width="186" height="72" rx="6" fill="#171513" stroke="rgba(0,253,220,0.34)"/>
+          <text class="sig-node-title" x="417" y="106" font-size="11.5" font-weight="600" fill="#00FDDC" text-anchor="middle" letter-spacing="1.3">FORMANT</text>
+          <text x="417" y="128" font-size="9" fill="rgba(236,231,222,0.52)" text-anchor="middle">vocal character</text>
+        </g>
+
+        <!-- 03 MIX -->
+        <g class="sig-node" data-sig-stage="2" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 03: Mix parallel blend">
+          <text x="657" y="60" font-size="9" fill="rgba(236,231,222,0.36)" text-anchor="middle">03</text>
+          <rect x="564" y="76" width="186" height="72" rx="6" fill="#171513" stroke="rgba(236,231,222,0.14)"/>
+          <text class="sig-node-title" x="657" y="106" font-size="11.5" font-weight="600" fill="#F2EEE6" text-anchor="middle" letter-spacing="1.3">MIX</text>
+          <text x="657" y="128" font-size="9" fill="rgba(236,231,222,0.52)" text-anchor="middle">parallel blend</text>
+        </g>
+
+        <!-- 04 GAIN & PRESETS -->
+        <g class="sig-node" data-sig-stage="3" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 04: Gain and Presets">
+          <text x="902" y="60" font-size="9" fill="rgba(236,231,222,0.36)" text-anchor="middle">04</text>
+          <rect x="804" y="76" width="196" height="72" rx="6" fill="#171513" stroke="rgba(236,231,222,0.14)"/>
+          <text class="sig-node-title" x="902" y="106" font-size="11.5" font-weight="600" fill="#F2EEE6" text-anchor="middle" letter-spacing="1.2">GAIN &amp; PRESETS</text>
+          <text x="902" y="128" font-size="9" fill="rgba(236,231,222,0.52)" text-anchor="middle">slot into the mix</text>
+        </g>
+
+        <!-- Rider Dot -->
+        <g class="sig-rider" transform="translate(32 112)">
+          <circle r="11" fill="#00FDDC" opacity="0.22"/>
+          <circle r="4.5" fill="#F2EEE6"/>
+        </g>
+      </svg>
+
+      <!-- Mobile Vertical Chain -->
+      <svg class="sig-svg-mobile" data-sig-svg="mobile" viewBox="0 0 380 488" xmlns="http://www.w3.org/2000/svg" font-family="'Martian Mono',monospace" role="img" aria-label="Signal flow diagram: pitch, formant, mix with dry blend, gain and presets">
+        <g fill="none" stroke="rgba(236,231,222,0.12)" stroke-width="2" stroke-dasharray="3 6">
+          <path d="M 128 26 L 128 456"/>
+          <path d="M 128 40 L 292 40 L 292 285 L 232 285"/>
+        </g>
+        <text x="304" y="168" font-size="9" fill="rgba(236,231,222,0.34)" letter-spacing="1.2">DRY</text>
+
+        <g fill="none" stroke="#00FDDC" stroke-width="2.2" stroke-linecap="round">
+          <path data-leg="0" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 128 26 L 128 118"/>
+          <path data-leg="1" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 128 118 L 128 218"/>
+          <path data-leg="2" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 128 218 L 128 318"/>
+          <path data-leg="3" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M 128 318 L 128 456"/>
+        </g>
+
+        <circle cx="128" cy="26" r="4.5" fill="#00FDDC"/>
+        <text x="152" y="30" font-size="10" fill="rgba(236,231,222,0.52)">IN</text>
+        <circle cx="128" cy="456" r="4.5" fill="#00FDDC"/>
+        <text x="152" y="460" font-size="10" fill="rgba(236,231,222,0.52)">OUT</text>
+
+        <!-- 01 PITCH -->
+        <g class="sig-node" data-sig-stage="0" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 01: Pitch plus or minus 12 semitones">
+          <rect x="24" y="52" width="208" height="66" rx="6" fill="#171513" stroke="rgba(236,231,222,0.14)"/>
+          <text class="sig-node-title" x="128" y="80" font-size="11.5" font-weight="600" fill="#F2EEE6" text-anchor="middle" letter-spacing="1.2">01 · PITCH (±12 ST)</text>
+          <text x="128" y="100" font-size="9" fill="rgba(236,231,222,0.52)" text-anchor="middle">octave shift</text>
+        </g>
+
+        <!-- 02 FORMANT -->
+        <g class="sig-node" data-sig-stage="1" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 02: Formant control">
+          <rect x="24" y="152" width="208" height="66" rx="6" fill="#171513" stroke="rgba(0,253,220,0.34)"/>
+          <text class="sig-node-title" x="128" y="180" font-size="11.5" font-weight="600" fill="#00FDDC" text-anchor="middle" letter-spacing="1.2">02 · FORMANT</text>
+          <text x="128" y="200" font-size="9" fill="rgba(236,231,222,0.52)" text-anchor="middle">vocal character</text>
+        </g>
+
+        <!-- 03 MIX -->
+        <g class="sig-node" data-sig-stage="2" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 03: Mix parallel blend">
+          <rect x="24" y="252" width="208" height="66" rx="6" fill="#171513" stroke="rgba(236,231,222,0.14)"/>
+          <text class="sig-node-title" x="128" y="280" font-size="11.5" font-weight="600" fill="#F2EEE6" text-anchor="middle" letter-spacing="1.2">03 · MIX</text>
+          <text x="128" y="300" font-size="9" fill="rgba(236,231,222,0.52)" text-anchor="middle">parallel blend</text>
+        </g>
+
+        <!-- 04 GAIN & PRESETS -->
+        <g class="sig-node" data-sig-stage="3" data-lit="0" data-current="0" role="button" tabindex="0" aria-label="Stage 04: Gain and Presets">
+          <rect x="24" y="352" width="208" height="66" rx="6" fill="#171513" stroke="rgba(236,231,222,0.14)"/>
+          <text class="sig-node-title" x="128" y="380" font-size="11" font-weight="600" fill="#F2EEE6" text-anchor="middle" letter-spacing="1.0">04 · GAIN &amp; PRESETS</text>
+          <text x="128" y="400" font-size="9" fill="rgba(236,231,222,0.52)" text-anchor="middle">slot into the mix</text>
+        </g>
+
+        <!-- Rider Dot -->
+        <g class="sig-rider" transform="translate(128 26)">
+          <circle r="11" fill="#00FDDC" opacity="0.22"/>
+          <circle r="4.5" fill="#F2EEE6"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="sig-footer" aria-live="polite" data-reveal style="--i: 2">
+      <div class="sig-steps">
+        <div class="sig-step-num" data-sig-num>01 / 04</div>
+        <div class="sig-stepbars" role="group" aria-label="Signal path stages">
+          <button type="button" class="sig-stepbar" data-active="1" aria-pressed="true" aria-label="Stage 1: Pitch"><span></span></button>
+          <button type="button" class="sig-stepbar" data-active="0" aria-pressed="false" aria-label="Stage 2: Formant"><span></span></button>
+          <button type="button" class="sig-stepbar" data-active="0" aria-pressed="false" aria-label="Stage 3: Mix"><span></span></button>
+          <button type="button" class="sig-stepbar" data-active="0" aria-pressed="false" aria-label="Stage 4: Gain and Presets"><span></span></button>
+        </div>
+        <div class="sig-step-sub" data-sig-sub>OCTAVE RANGE</div>
+      </div>
+      <div class="sig-step-copy">
+        <h3 data-sig-name>PITCH (±12 ST)</h3>
+        <p data-sig-body>Shifts a vocal up or down a full octave, with per-semitone level compensation so the output stays steady while you sweep.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       4. WHAT IT DOES (2x2 Hairline Specs)
+       ==================================================================== -->
+  <section class="tb-sec" id="features" aria-label="What TagoPitch does">
+    <div class="tb-sec-head-row" data-reveal>
+      <div>
+        <p class="tb-eyebrow">What it does</p>
+        <h2>Four controls that matter.</h2>
+      </div>
+      <span class="tb-sec-meta">ZERO BLOAT · LIGHT ON CPU</span>
+    </div>
+
+    <div class="tb-specs" data-reveal style="--i: 1">
+      <div class="tb-spec">
+        <b>01 · PITCH, ±12 SEMITONES</b>
+        <span>Shift a vocal a full octave up or down. Per-semitone level compensation keeps the output volume steady while you sweep.</span>
+      </div>
+      <div class="tb-spec">
+        <b>02 · INDEPENDENT FORMANT</b>
+        <span>Move the character without moving the pitch, or fix the character while the pitch shifts. That is what keeps big shifts sounding like a voice.</span>
+      </div>
+      <div class="tb-spec">
+        <b>03 · MIX AND GAIN</b>
+        <span>Blend the shifted signal against the dry vocal for instant parallel layers, with output gain to slot it into the mix.</span>
+      </div>
+      <div class="tb-spec">
+        <b>04 · PRESETS</b>
+        <span>Deep voice, octave up and more, one click away. Good starting points for ad-libs, doubles and pitched hooks.</span>
+      </div>
+    </div>
+
+    <p class="tc-writeup-link" data-reveal style="--i: 2">Curious how it was built? Read the full write-up: <a href="https://robinbusse.dev/writing/tagopitch">Building TagoPitch →</a></p>
+  </section>
+
+  <!-- ====================================================================
+       5. ALSO BY TAGO (Calm Pro Showcase Card + Free TagoClip link)
+       ==================================================================== -->
+  <section class="tb-sec" id="also-by-tago" aria-label="TagoClip Pro">
+    <div class="tb-sec-head-row" data-reveal>
+      <div>
+        <p class="tb-eyebrow">Also by Tago</p>
+        <h2>Making drums and <span>808s</span>?</h2>
+      </div>
+      <span class="tb-sec-meta">FROM THE MAKER OF TAGOPITCH</span>
+    </div>
+
+    <article class="pro-card" data-reveal style="--i: 1">
+      <div class="pro-card__media">
+        <div class="pro-card__stage">
+          <img class="pro-card__poster" src="uploads_opt/TagoClipPro_mail_still.jpg" alt="TagoClip Pro interface with live clipped waveform" loading="lazy" decoding="async">
+          <iframe data-tb-pro-demo="" data-src="demos/tagoclip-pro-ui/index.html?embed=1" title="TagoClip Pro live interface" tabindex="-1" loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="pro-card__body">
+        <div class="pro-card__spec">MACOS 11+ AU/VST3/AAX · WINDOWS VST3 · $49 ONE-TIME</div>
+        <h3>TagoClip Pro</h3>
+        <p>The FL soft clip sound in every DAW, on a modern engine with a live clipped waveform, ADAA up to 4x, a true peak ceiling after mix and level-matched auto gain.</p>
+        <div class="pro-card__cta">
+          <a href="/tagoclip-pro?utm_source=tagopitch-page&amp;utm_medium=site&amp;utm_campaign=pro-card" class="tb-btn">SEE TAGOCLIP PRO <span aria-hidden="true">→</span></a>
+          <span class="pro-card__note">7-DAY FREE TRIAL · NO ACCOUNT</span>
+        </div>
+      </div>
+    </article>
+
+    <p class="tp-free-pointer" data-reveal style="--i: 2">Want to start with the free clipper first? <a href="/tagoclip">Grab TagoClip Free →</a></p>
+  </section>
+
+  <!-- ====================================================================
+       6. BYLINE + FAQ (mirrors FAQPage JSON-LD)
+       ==================================================================== -->
+  <section class="tb-sec" id="faq" aria-label="FAQ">
+    <div class="tb-byline" data-reveal><span></span>BUILT BY ROBIN BUSSE · AUDIO ENGINEERING · 7+ YEARS MIXING TRAP</div>
+    <div data-reveal style="--i: 1">
+      <p class="tb-eyebrow">FAQ</p>
+      <div class="tb-faq">
+        <details>
+          <summary>Is TagoPitch a free formant shifter?</summary>
+          <p>Yes. Pitch (±12 semitones) and formant run independently, so you can shift a vocal without turning it into a chipmunk or bend the vocal character without changing the key.</p>
+        </details>
+        <details>
+          <summary>Which DAWs and formats are supported?</summary>
+          <p>macOS 11 (Big Sur) or newer in AU, VST3 and AAX (Pro Tools), and 64-bit Windows in VST3.</p>
+        </details>
+        <details>
+          <summary>Is it really free?</summary>
+          <p>Yes. No trial, no time limit and no account required. Leave your email and the download link lands in your inbox.</p>
+        </details>
+        <details>
+          <summary>What else is in the Tago plugin line?</summary>
+          <p><a href="/tagoclip">TagoClip</a> is a free soft clipper for 808s and drums cloned from the Fruity Soft Clipper curve, and <a href="/tagoclip-pro?utm_source=tagopitch-page&amp;utm_medium=site&amp;utm_campaign=faq">TagoClip Pro</a> adds a live clipped waveform, ADAA up to 4x, a true peak ceiling and auto gain.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       7. CLOSING DOWNLOAD CARD (Symmetrical Centered Layout)
+       ==================================================================== -->
+  <section class="tb-sec" id="download" aria-label="Download TagoPitch">
+    <div class="tb-final" data-reveal>
+      <div class="tb-final__inner">
+        <p class="tb-eyebrow">TagoPitch · V1.1.0 · Free</p>
+        <h2>Grab TagoPitch <span>Free.</span></h2>
+        <p class="tb-final__lead">No trial, no account, no expiration. Drop your email and the download links for macOS and Windows land straight in your inbox.</p>
+
+        <div class="tc-gate" data-lead-gate="closing">
+          <form data-lead-form novalidate>
+            <div class="tc-gate__row">
+              <input type="email" name="email" required autocomplete="email" placeholder="your@email.com" aria-label="Email for TagoPitch download" data-lead-email>
+              <button type="submit" class="tb-btn" data-lead-send>
+                <span data-btn-label>SEND LINK</span> <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="tc-gate__fine">We'll mail you the download link, plus occasional tips, updates and news on Tago plugins. Unsubscribe anytime. <a href="/privacy">Privacy</a></div>
+          </form>
+
+          <div class="tc-gate__msg" role="status" hidden data-lead-msg></div>
+
+          <div class="tc-after" hidden data-lead-after>
+            <p class="tc-after__status">✓ SENT. CHECK YOUR INBOX (AND SPAM, JUST IN CASE).</p>
+            <h3>While you wait: need a clipper for drums and 808s?</h3>
+            <p>TagoClip Pro brings the FL soft clip curve to any DAW with a live clipped waveform, cleaner ADAA 4x, a true peak ceiling and level-matched auto gain.</p>
+            <div class="tc-after__actions">
+              <a href="/tagoclip-pro?utm_source=tagopitch-page&amp;utm_medium=site&amp;utm_campaign=while-you-wait" class="tb-btn">TRY TAGOCLIP PRO (7 DAYS) <span aria-hidden="true">→</span></a>
+              <a href="/tagoclip" class="tb-btn-ghost">GET TAGOCLIP FREE →</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="tb-final-pro"><a href="/tagoclip-pro?utm_source=tagopitch-page&amp;utm_medium=site&amp;utm_campaign=closing-card">Or check out TagoClip Pro (7-day free trial) →</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="tb-footer">
+  <div class="tb-footer__top">
+    <a href="/" class="tb-footer__brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="6" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.75"/>
+        <rect x="25" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="1"/>
+        <rect x="44" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.75"/>
+        <rect x="6" y="25" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+        <rect x="25" y="25" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.88"/>
+        <rect x="44" y="25" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+        <rect x="6" y="44" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+        <rect x="25" y="44" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.7"/>
+        <rect x="44" y="44" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+      </svg>
+      <span>TAGOBEATS</span>
+    </a>
+    <div class="tb-footer-links">
+      <a href="/">HOME</a>
+      <a href="/tagoclip">TAGOCLIP</a>
+      <a href="/tagoclip-pro?utm_source=tagopitch-page&amp;utm_medium=site&amp;utm_campaign=footer">TAGOCLIP PRO</a>
+      <a href="/imprint">IMPRINT</a>
+      <a href="/privacy">PRIVACY</a>
+    </div>
+  </div>
+  <p class="tb-footer__legal">TagoPitch by Robin Busse (TagoBeats). Built with Signalsmith Stretch.</p>
+</footer>
+
+<script src="js/lenis.min.js" defer></script>
+<script src="js/tagopitch-v2-scroll.js" defer></script>
 <script src="js/tagoclip-pro-hero.js" defer></script>
 <script src="js/tago-feedback.js" data-product="tagopitch" defer></script>
 </body>

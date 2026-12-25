@@ -286,7 +286,9 @@
       frame.addEventListener("load", function () {
         frame.style.opacity = "1";
       }, { once: true });
-      frame.src = src;
+      // After the page itself, so the demo does not compete with the poster.
+      if (document.readyState === "complete") frame.src = src;
+      else window.addEventListener("load", function () { frame.src = src; }, { once: true });
     });
   }
 

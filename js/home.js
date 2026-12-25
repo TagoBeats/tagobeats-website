@@ -465,7 +465,25 @@
     });
   }
 
+  // Plugin demos load after the page itself and one after the other, so they
+  // neither compete with the hero image nor boot in the middle of a scroll.
+  function setupDemos() {
+    var frames = [].slice.call(document.querySelectorAll("iframe[data-src]"));
+    var idle = window.requestIdleCallback || function (fn) { setTimeout(fn, 200); };
+    function next() {
+      var frame = frames.shift();
+      if (!frame) return;
+      idle(function () {
+        frame.addEventListener("load", next, { once: true });
+        frame.src = frame.getAttribute("data-src");
+      }, { timeout: 1500 });
+    }
+    if (document.readyState === "complete") next();
+    else window.addEventListener("load", next, { once: true });
+  }
+
   function init() {
+    setupDemos();
     setupScroll();
     setupNavAndSpy();
     setupHoloStickers();

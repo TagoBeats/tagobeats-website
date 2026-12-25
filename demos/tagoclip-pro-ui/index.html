@@ -4,11 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TagoClip</title>
-    <!-- Absolute paths on purpose: Vercel's cleanUrls serves this file as
-         /demos/tagoclip-pro-ui (no trailing slash), where ./assets would
-         resolve to /demos/assets and 404. Keep this after a UI rebuild. -->
-    <script type="module" crossorigin src="/demos/tagoclip-pro-ui/assets/index-NhupD_JA.js"></script>
-    <link rel="stylesheet" crossorigin href="/demos/tagoclip-pro-ui/assets/index-HW-FhaTt.css">
+    <script>
+      (function () {
+        if (!("IntersectionObserver" in window)) return;
+        var raf = window.requestAnimationFrame.bind(window), caf = window.cancelAnimationFrame.bind(window);
+        var held = {}, nextId = -1, visible = true;
+        window.requestAnimationFrame = function (fn) {
+          if (visible) return raf(fn);
+          held[nextId] = fn;
+          return nextId--;
+        };
+        window.cancelAnimationFrame = function (id) {
+          if (id < 0) delete held[id]; else caf(id);
+        };
+        new IntersectionObserver(function (e) {
+          visible = e[e.length - 1].isIntersecting;
+          if (!visible) return;
+          var fns = held;
+          held = {};
+          Object.keys(fns).forEach(function (id) { raf(fns[id]); });
+        }).observe(document.documentElement);
+      })();
+    </script>
+    <script type="module" crossorigin src="/demos/tagoclip-pro-ui/assets/index-Cxu-ajJO.js"></script>
+    <link rel="stylesheet" crossorigin href="/demos/tagoclip-pro-ui/assets/index-DbQC-kEB.css">
   </head>
   <body>
     <div id="root"></div>

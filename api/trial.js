@@ -42,7 +42,7 @@ async function redis(commands) {
 }
 
 function link(href, label) {
-  return `<a href="${href}" style="color:#00FDDC;text-decoration:none;font-weight:bold;">${label}</a>`
+  return `<a href="${href}" style="color:#F2EEE6;text-decoration:underline;font-weight:bold;">${label}</a>`
 }
 
 // Sent right away. Launch data (11.11.2026): everyone who signed up downloaded,

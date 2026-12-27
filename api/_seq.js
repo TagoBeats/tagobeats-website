@@ -97,7 +97,8 @@ async function cancelStored(email) {
 // backgrounds alone. So every background and the card frame is a gradient,
 // never a plain colour or a border, and every text block sits in g(), two
 // wrappers whose blend modes invert Gmail's inversion back. "u + .body" only
-// matches inside Gmail, other clients ignore it.
+// matches inside Gmail, other clients ignore it. Inside g() only grey or cream
+// text (teal comes out red), and no g() on teal buttons (the label vanishes).
 //
 // paragraphs: pre-escaped HTML strings. opts.preheader: hidden inbox preview.
 // opts.cta {url,label}: button under the paragraphs. opts.after: paragraphs
@@ -115,7 +116,7 @@ function wrapHtml(paragraphs, unsubUrl, opts = {}) {
   const cta = opts.cta
     ? `<tr><td style="padding:4px 32px 20px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-                <td align="center" bgcolor="#00FDDC" style="${bg('#00FDDC')}border-radius:3px;"><a href="${opts.cta.url}" style="display:block;padding:16px 20px;text-decoration:none;">${g(`<span style="${font}font-size:13px;font-weight:bold;letter-spacing:1.5px;color:#0A0908;">${opts.cta.label}&nbsp;&nbsp;&rarr;</span>`, true)}</a></td>
+                <td align="center" bgcolor="#00FDDC" style="${bg('#00FDDC')}border-radius:3px;"><a href="${opts.cta.url}" style="display:block;padding:16px 20px;text-decoration:none;${font}font-size:13px;font-weight:bold;letter-spacing:1.5px;color:#0A0908;">${opts.cta.label}&nbsp;&nbsp;&rarr;</a></td>
               </tr></table>
             </td></tr>`
     : ''
@@ -152,7 +153,7 @@ function wrapHtml(paragraphs, unsubUrl, opts = {}) {
           </table>
         </td></tr>
         <tr><td style="padding:18px 4px 0;">
-          ${g(`<div style="${font}font-size:12px;line-height:1.6;color:#7A756C;">Robin (TagoBeats) &middot; <a href="https://tagobeats.com" style="color:#00FDDC;text-decoration:none;">tagobeats.com</a><br>
+          ${g(`<div style="${font}font-size:12px;line-height:1.6;color:#7A756C;">Robin (TagoBeats) &middot; <a href="https://tagobeats.com" style="color:#C9C3B8;text-decoration:none;">tagobeats.com</a><br>
           <a href="${unsubUrl}" style="color:#7A756C;text-decoration:underline;">Unsubscribe</a></div>`)}
         </td></tr>
       </table>

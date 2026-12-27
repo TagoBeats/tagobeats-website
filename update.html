@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Download the new Tago plugins | TagoBeats</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TagoClip 1.3, TagoPitch 1.2 and TagoClip Pro 1.2 for Mac and Windows. One click per plugin.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://tagobeats.com/update">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<!-- Landing page for update mails, not linked from the site: the free plugins
+     sit behind the mail gate there, and everyone who gets here is on the list.
+     On a release, bump versions and links here together with api/lead.js. -->
+<script>if (/Windows/i.test(navigator.userAgent)) document.documentElement.className = 'is-win';</script>
+<style>
+@font-face { font-family:'Archivo'; font-weight:400; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
+@font-face { font-family:'Archivo'; font-weight:800; font-display:swap; src:url("fonts/archivo-3babba83.woff2") format('woff2'); }
+@font-face { font-family:'Martian Mono'; font-weight:100 800; font-display:swap; src:url("fonts/martian-mono-var.woff2") format('woff2'); }
+:root { --acc:#00FDDC; --hi:#F2EEE6; --dim:rgba(236,231,222,0.68); --hair:rgba(236,231,222,0.11); --mono:'Martian Mono',ui-monospace,monospace; --pad:clamp(20px,5.5vw,108px); }
+* { box-sizing:border-box; }
+body { margin:0; background:#12100E; color:#ECE7DE; font-family:'Archivo',sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+:focus-visible { outline:2px solid var(--acc); outline-offset:3px; }
+nav, main, footer { max-width:1320px; margin:0 auto; padding-left:var(--pad); padding-right:var(--pad); }
+nav { padding-top:26px; }
+.brand { display:inline-flex; align-items:center; gap:11px; text-decoration:none; color:var(--hi); font-weight:800; font-size:14px; letter-spacing:0.16em; }
+.brand svg { width:22px; height:22px; }
+main { padding-top:clamp(44px,7vh,84px); }
+h1 { margin:0 0 14px; font-size:clamp(36px,5vw,60px); font-weight:800; letter-spacing:-0.04em; line-height:1.02; color:var(--hi); }
+.lead { margin:0; max-width:54ch; font-size:16.5px; color:var(--dim); }
+.phone { display:none; margin:22px 0 0; padding:14px 16px; border-radius:10px; background:#1A1815; box-shadow:inset 0 0 0 1px var(--hair); font-size:15px; }
+.phone b { color:var(--hi); }
+@media (hover:none) and (pointer:coarse) { .phone { display:block; } }
+.cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin:clamp(30px,5vh,48px) 0 0; }
+.card { display:flex; flex-direction:column; border-radius:14px; background:#1A1815; border:1px solid var(--hair); overflow:hidden; }
+.shot { display:flex; align-items:center; aspect-ratio:1.42; padding:18px; background:#0E0D0B; }
+.shot img { display:block; width:100%; height:auto; border-radius:8px; }
+.body { display:flex; flex-direction:column; flex:1; padding:22px 22px 24px; }
+.meta { display:flex; justify-content:space-between; margin:0 0 10px; font-family:var(--mono); font-size:11px; letter-spacing:0.12em; color:var(--dim); }
+h2 { margin:0 0 8px; font-size:26px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; color:var(--hi); }
+.txt { margin:0 0 22px; font-size:15px; color:var(--dim); }
+.btns { display:flex; gap:10px; margin-top:auto; }
+.btn { flex:1; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 10px; border-radius:999px; text-decoration:none; font-weight:800; font-size:13px; letter-spacing:0.08em; color:var(--hi); box-shadow:inset 0 0 0 1px rgba(236,231,222,0.24); transition:transform .2s cubic-bezier(0.16,1,0.3,1); }
+.btn:hover { transform:translateY(-2px); }
+html:not(.is-win) .mac, .is-win .win { background:var(--acc); color:#0A0908; box-shadow:none; }
+.is-win .win { order:-1; }
+.how { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 56px; margin:clamp(40px,6vh,64px) 0 0; padding-top:30px; border-top:1px solid var(--hair); }
+.how h3 { margin:0 0 8px; font-size:17px; font-weight:800; color:var(--hi); }
+.how p { margin:0 0 10px; font-size:15px; color:var(--dim); }
+.how code { font-family:var(--mono); font-size:12.5px; color:var(--hi); overflow-wrap:anywhere; }
+.help { margin:26px 0 0; font-size:15px; color:var(--dim); }
+footer { display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:clamp(48px,8vh,88px); padding-top:24px; padding-bottom:44px; font-family:var(--mono); font-size:11px; letter-spacing:0.12em; }
+footer a { color:var(--dim); text-decoration:none; }
+footer a:hover { color:var(--acc); }
+@media (max-width:940px) {
+  .cards { grid-template-columns:minmax(0,1fr); max-width:520px; }
+  .shot { aspect-ratio:auto; }
+  .how { grid-template-columns:minmax(0,1fr); }
+}
+@media (prefers-reduced-motion:reduce) { .btn { transition:none; } }
+</style>
+</head>
+<body>
+<nav aria-label="Home">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="6" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.75"/>
+      <rect x="25" y="6" width="14" height="14" rx="4" fill="#00FDDC"/>
+      <rect x="44" y="6" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.75"/>
+      <rect x="6" y="25" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+      <rect x="25" y="25" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.88"/>
+      <rect x="44" y="25" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+      <rect x="6" y="44" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+      <rect x="25" y="44" width="14" height="14" rx="4" fill="#00FDDC" fill-opacity="0.7"/>
+      <rect x="44" y="44" width="14" height="14" rx="4" fill="#ECE7DE" fill-opacity="0.1"/>
+    </svg>
+    <span>TAGOBEATS</span>
+  </a>
+</nav>
+<main>
+  <h1>Get the new versions.</h1>
+  <p class="lead">Pick your system and the download starts right away. Install it over the old version, your settings and presets stay.</p>
+  <p class="phone">On your phone right now? Open <b>tagobeats.com/update</b> on your computer.</p>
+
+  <section class="cards" aria-label="Downloads">
+    <article class="card">
+      <div class="shot"><img src="uploads_opt/TagoClip_800.jpg?v=7" width="1240" height="760" alt="TagoClip in the new look"></div>
+      <div class="body">
+        <p class="meta"><span>V1.3.0</span><span>FREE</span></p>
+        <h2>TagoClip</h2>
+        <p class="txt">The FL soft clip curve for your 808s and drums.</p>
+        <div class="btns">
+          <a class="btn mac" href="https://github.com/TagoBeats/TagoClip/releases/download/v1.3.0/TagoClip-1.3.0.dmg" aria-label="Download TagoClip 1.3.0 for Mac">MAC <span aria-hidden="true">↓</span></a>
+          <a class="btn win" href="https://github.com/TagoBeats/TagoClip/releases/download/v1.3.0/TagoClip-v1.3.0-Windows-VST3.zip" aria-label="Download TagoClip 1.3.0 for Windows">WINDOWS <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="shot"><img src="uploads_opt/TagoPitch_800.jpg?v=3" width="1120" height="720" alt="TagoPitch in the new look"></div>
+      <div class="body">
+        <p class="meta"><span>V1.2.0</span><span>FREE</span></p>
+        <h2>TagoPitch</h2>
+        <p class="txt">Pitch and formant, separated. Made for vocals.</p>
+        <div class="btns">
+          <a class="btn mac" href="https://github.com/TagoBeats/TagoPitch/releases/download/v1.2.0/TagoPitch-1.2.0.pkg" aria-label="Download TagoPitch 1.2.0 for Mac">MAC <span aria-hidden="true">↓</span></a>
+          <a class="btn win" href="https://github.com/TagoBeats/TagoPitch/releases/download/v1.2.0/TagoPitch-v1.2.0-Windows-VST3.zip" aria-label="Download TagoPitch 1.2.0 for Windows">WINDOWS <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="shot"><img src="uploads_opt/TagoClipPro_still.webp" width="1200" height="624" alt="TagoClip Pro in the new look"></div>
+      <div class="body">
+        <p class="meta"><span>V1.2.0</span><span>7 DAYS FREE</span></p>
+        <h2>TagoClip Pro</h2>
+        <p class="txt">You own it? This is your free update. New here? Open the plugin and click Start 7-day trial. No account, no card.</p>
+        <div class="btns">
+          <a class="btn mac" href="https://tagobeats.moonbase.sh/api/customer/inventory/products/tagoclip-pro/download/1.2.0/0d125f0f-f91f-43ea-8ec7-bfbcfd389848" aria-label="Download TagoClip Pro 1.2.0 for Mac">MAC <span aria-hidden="true">↓</span></a>
+          <a class="btn win" href="https://tagobeats.moonbase.sh/api/customer/inventory/products/tagoclip-pro/download/1.2.0/c111464c-1a42-435c-9795-5035a3bbba5b" aria-label="Download TagoClip Pro 1.2.0 for Windows">WINDOWS <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="how" aria-label="How to install">
+    <div>
+      <h3>Install on Mac</h3>
+      <p>Close your DAW, open the file, run the installer and pick the formats you want (AU, VST3, AAX). Needs macOS 11 or newer.</p>
+    </div>
+    <div>
+      <h3>Install on Windows</h3>
+      <p>TagoClip and TagoPitch: close your DAW, unzip the file and drop the .vst3 into <code>C:\Program Files\Common Files\VST3</code></p>
+      <p>TagoClip Pro: run the installer. It isn't signed yet, so Windows asks once. Click More info, then Run anyway.</p>
+    </div>
+  </section>
+  <p class="help">Something doesn't work? Write me at <a href="mailto:info@tagobeats.com">info@tagobeats.com</a>, I'll help you.</p>
+</main>
+<footer>
+  <a href="/">HOME</a>
+  <a href="/imprint">IMPRINT</a>
+  <a href="/privacy">PRIVACY</a>
+</footer>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

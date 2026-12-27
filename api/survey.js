@@ -81,7 +81,7 @@ function codeMail(code) {
             <tr><td style="padding:28px 32px 14px;">${g(lines.map(p).join(''))}</td></tr>
             <tr><td style="padding:0 32px 22px;">
               <div style="${bg('#26231F')}border-radius:3px;padding:16px 20px;text-align:center;">
-                ${g(`<span style="${font}font-size:22px;font-weight:bold;letter-spacing:3px;color:#00FDDC;">${code}</span>`, true)}
+                ${g(`<span style="${font}font-size:22px;font-weight:bold;letter-spacing:3px;color:#F2EEE6;">${code}</span>`, true)}
               </div>
             </td></tr>
             <tr><td style="padding:0 32px 26px;">
@@ -91,7 +91,7 @@ function codeMail(code) {
           </table>
         </td></tr>
         <tr><td style="padding:18px 4px 0;">
-          ${g(`<div style="${font}font-size:12px;line-height:1.6;color:#7A756C;">Robin (TagoBeats) &middot; <a href="https://tagobeats.com" style="color:#00FDDC;text-decoration:none;">tagobeats.com</a><br>You got this mail because you filled in the feedback form. You are not on any mailing list.</div>`)}
+          ${g(`<div style="${font}font-size:12px;line-height:1.6;color:#7A756C;">Robin (TagoBeats) &middot; <a href="https://tagobeats.com" style="color:#C9C3B8;text-decoration:none;">tagobeats.com</a><br>You got this mail because you filled in the feedback form. You are not on any mailing list.</div>`)}
         </td></tr>
       </table>
     </td></tr>

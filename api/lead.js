@@ -112,8 +112,10 @@ function downloadEmail(product, unsubUrl) {
       <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;width:100%;">
 
         <tr><td style="padding:0 4px 18px;">
-          <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background-color:#00FDDC;background-image:linear-gradient(#00FDDC,#00FDDC);"></span>
-          <span style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;letter-spacing:3px;color:#ECE7DE;">&nbsp;TAGOBEATS</span>
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td style="vertical-align:middle;line-height:0;padding-right:10px;"><img src="https://tagobeats.com/uploads_opt/Tago_mail_mark.png?v=1" alt="" width="26" height="26" style="width:26px;height:26px;display:block;border:0;"></td>
+            <td style="vertical-align:middle;"><div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;letter-spacing:3px;line-height:26px;color:#ECE7DE;">TAGOBEATS</div></td>
+          </tr></table>
         </td></tr>
 
         <tr><td class="tb-card" bgcolor="#1A1815" style="background-color:#1A1815;background-image:linear-gradient(#1A1815,#1A1815);border:1px solid #2A2723;border-radius:10px;overflow:hidden;">

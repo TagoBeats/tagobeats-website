@@ -140,8 +140,10 @@ function wrapHtml(paragraphs, unsubUrl, opts = {}) {
     <tr><td align="center" style="padding:32px 16px;">
       <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;width:100%;">
         <tr><td style="padding:0 4px 18px;">
-          <span style="display:inline-block;width:8px;height:8px;border-radius:50%;${bg('#00FDDC')}"></span>
-          ${g(`<span style="${font}font-size:14px;font-weight:bold;letter-spacing:3px;color:#ECE7DE;">&nbsp;TAGOBEATS</span>`, true)}
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td style="vertical-align:middle;line-height:0;padding-right:10px;"><img src="https://tagobeats.com/uploads_opt/Tago_mail_mark.png?v=1" alt="" width="26" height="26" style="width:26px;height:26px;display:block;border:0;"></td>
+            <td style="vertical-align:middle;">${g(`<div style="${font}font-size:14px;font-weight:bold;letter-spacing:3px;line-height:26px;color:#ECE7DE;">TAGOBEATS</div>`)}</td>
+          </tr></table>
         </td></tr>
         <tr><td style="${bg('#2A2723')}padding:1px;border-radius:10px;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="tb-card" bgcolor="#1A1815" style="${bg('#1A1815')}border-radius:9px;">

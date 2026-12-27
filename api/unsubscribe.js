@@ -6,10 +6,12 @@ const { RESEND_API, TIMEOUT_MS, redis, cancelStored } = require('./_seq')
 //   - a mailto: fallback for older clients
 //   - this https endpoint for Gmail/Apple one-click
 // Gmail sends a background POST (List-Unsubscribe-Post: List-Unsubscribe=One-Click)
-// with the recipient's address in ?e=. A human clicking the link hits GET and
-// sees a small confirmation page. Both mark the contact unsubscribed in our
-// own store (tago:unsub) and, as long as it still holds the address, in the
-// Resend audience.
+// with the recipient's address in ?e= and is unsubscribed right away.
+// A human clicking the link hits GET and sees a page with one button, which
+// posts back here with &ui=1. GET itself changes nothing: mail scanners open
+// every link in a mail, and since 2026-12-28 that must not opt anyone out.
+// Both POSTs mark the contact unsubscribed in our own store (tago:unsub) and,
+// as long as it still holds the address, in the Resend audience.
 //
 // The own store is the one that counts: past Resend's 1,000-contact free tier
 // cap, new addresses only exist in Upstash, so a Resend-only opt-out would be
@@ -93,7 +95,11 @@ function page(body) {
     font-family:-apple-system,Segoe UI,Arial,sans-serif;display:grid;place-items:center}
   .card{max-width:420px;padding:40px 32px;text-align:center;line-height:1.6}
   h1{font-size:20px;margin:0 0 10px} p{color:#B5AFA4;font-size:15px;margin:0}
+  p{overflow-wrap:anywhere}
   a{color:#00FDDC;text-decoration:none}
+  button{margin-top:24px;padding:14px 28px;border:0;border-radius:8px;background:#00FDDC;color:#0A0908;
+    font:600 16px/1.2 -apple-system,Segoe UI,Arial,sans-serif;cursor:pointer}
+  button:focus-visible{outline:2px solid #ECE7DE;outline-offset:3px}
 </style></head><body><div class="card">${body}</div></body></html>`
 }
 
@@ -101,15 +107,18 @@ module.exports = async function handler(req, res) {
   const email = String((req.query && req.query.e) || '').trim().toLowerCase()
   const valid = EMAIL_RE.test(email)
 
+  // The button on our own page posts with ui=1 and gets a page back.
+  const fromPage = req.method === 'POST' && !!req.query && req.query.ui === '1'
+
   // Gmail/Apple one-click: POST, no UI expected. Always 200 so the client
   // never reports the unsubscribe as failed.
-  if (req.method === 'POST') {
+  if (req.method === 'POST' && !fromPage) {
     res.setHeader('Cache-Control', 'no-store')
     if (valid) await markUnsubscribed(email).catch(() => {})
     return res.status(200).json({ ok: true })
   }
 
-  if (req.method !== 'GET') {
+  if (req.method !== 'GET' && !fromPage) {
     return res.status(405).send('Method not allowed')
   }
 
@@ -117,6 +126,10 @@ module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')
   if (!valid) {
     return res.status(400).send(page('<h1>Invalid link</h1><p>This unsubscribe link is malformed.</p>'))
+  }
+  if (!fromPage) {
+    return res.status(200).send(page(`<h1>Unsubscribe?</h1><p>This stops all Tago plugin mails to ${esc(email)}.</p>
+<form method="post" action="/api/unsubscribe?e=${encodeURIComponent(email).replace(/'/g, '%27')}&amp;ui=1"><button type="submit">Unsubscribe</button></form>`))
   }
   const ok = await markUnsubscribed(email).catch(() => false)
   if (!ok) {

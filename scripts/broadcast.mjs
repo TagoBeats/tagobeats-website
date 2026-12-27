@@ -176,6 +176,15 @@ if (dryRun) {
   process.exit(0)
 }
 
+// Templates that differ per recipient name the segments they need
+// (`segments: ['tagoclip']`) and get the ones this address is in as the third
+// argument of render().
+const segmentNames = template.segments || []
+const segmentSets = segmentNames.length
+  ? (await upstash(segmentNames.map((s) => ['SMEMBERS', `tago:contacts:${s}`]))).map((members) => new Set(members))
+  : []
+const segmentsOf = (email) => segmentNames.filter((_, i) => segmentSets[i].has(email))
+
 // 2. Send in batches of 100, the maximum /emails/batch accepts.
 const chunk = (arr, size) => Array.from({ length: Math.ceil(arr.length / size) }, (_, i) => arr.slice(i * size, i * size + size))
 let sent = 0
@@ -184,7 +193,7 @@ let failed = 0
 for (const [index, batch] of chunk(recipients, 100).entries()) {
   const payload = batch.map((email) => {
     const unsubUrl = `https://tagobeats.com/api/unsubscribe?e=${encodeURIComponent(email)}`
-    const { text, html } = template.render(email, unsubUrl)
+    const { text, html } = template.render(email, unsubUrl, segmentsOf(email))
     return {
       from: template.from || 'TagoBeats <plugins@robinbusse.dev>',
       to: [email],

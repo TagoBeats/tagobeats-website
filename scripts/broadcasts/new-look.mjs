@@ -15,6 +15,8 @@ const HERO = 'https://tagobeats.com/uploads_opt/Tago_mail_newlook.jpg?v=1'
 const HERO_ALT = 'The new interfaces of TagoClip Pro, TagoClip and TagoPitch'
 const MARK = 'https://tagobeats.com/uploads_opt/Tago_mail_mark.png?v=1'
 const UPDATE = 'https://tagobeats.com/update?utm_source=newsletter&utm_medium=email&utm_campaign=new-look'
+// ?p=pitch puts TagoPitch first on the page, for people who only have that one.
+const UPDATE_PITCH = 'https://tagobeats.com/update?p=pitch&utm_source=newsletter&utm_medium=email&utm_campaign=new-look'
 const BUTTON = 'https://tagobeats.com/uploads_opt/Tago_mail_btn_update.png?v=1'
 
 const HELLO = 'I hope you had a nice Christmas, or just a few good days off if you don\'t celebrate it. Before the year is over I have some news and a free update for you, plus one quick question :)'
@@ -31,7 +33,8 @@ const REPLY = 'Just hit reply, one line is enough. I read all of them.'
 const TEASER = 'I\'m asking because I\'m working on a new plugin for exactly that. If you want to try an early version, tell me in the same reply.'
 const OUTRO = 'Thanks for using my plugins this year, and have a good start into 2027!'
 
-function render(unsubUrl) {
+function render(unsubUrl, segments = []) {
+  const update = segments.includes('tagopitch') && !segments.includes('tagoclip') ? UPDATE_PITCH : UPDATE
   const text = [
     'Hey,',
     '',
@@ -42,7 +45,7 @@ function render(unsubUrl) {
     'Also new:',
     ...ALSO.map(([h, b]) => `${h} ${b}`),
     '',
-    `Get the update: ${UPDATE}`,
+    `Get the update: ${update}`,
     GET,
     TRIAL,
     '',
@@ -106,7 +109,7 @@ function render(unsubUrl) {
         <tr><td style="${bg('#2A2723')}padding:1px;border-radius:10px;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="tb-card" bgcolor="#1A1815" style="${bg('#1A1815')}border-radius:9px;">
             <tr><td style="padding:0;line-height:0;">
-              <a href="${UPDATE}"><img src="${HERO}" alt="${HERO_ALT}" width="558" style="width:100%;max-width:558px;height:auto;display:block;border:0;border-radius:9px 9px 0 0;"></a>
+              <a href="${update}"><img src="${HERO}" alt="${HERO_ALT}" width="558" style="width:100%;max-width:558px;height:auto;display:block;border:0;border-radius:9px 9px 0 0;"></a>
             </td></tr>
             <tr><td style="padding:28px 32px 30px;">
               ${g(`<div style="${font}font-size:24px;font-weight:800;letter-spacing:-0.5px;color:#F2EEE6;padding-bottom:16px;line-height:1.3;">A new look for all three plugins</div>
@@ -118,7 +121,7 @@ function render(unsubUrl) {
                 <div style="${font}font-size:14px;line-height:1.7;color:#C9C3B8;">${alsoRows}</div>`)}
               </div>
 
-              <a href="${UPDATE}" style="display:block;${bg('#00FDDC')}border-radius:3px;text-align:center;text-decoration:none;line-height:0;">
+              <a href="${update}" style="display:block;${bg('#00FDDC')}border-radius:3px;text-align:center;text-decoration:none;line-height:0;">
                 <img src="${BUTTON}" alt="GET THE UPDATE" width="240" height="52" style="width:240px;height:52px;border:0;${font}font-size:15px;font-weight:bold;line-height:52px;color:#0A0908;">
               </a>
 
@@ -159,5 +162,6 @@ export default {
   subject: 'Some news before the year ends',
   replyTo: 'info@tagobeats.com',
   from: 'Robin from TagoBeats <plugins@robinbusse.dev>',
-  render: (email, unsubUrl) => render(unsubUrl),
+  segments: ['tagoclip', 'tagopitch'],
+  render: (email, unsubUrl, segments) => render(unsubUrl, segments),
 }

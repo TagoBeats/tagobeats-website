@@ -28,6 +28,11 @@
 //   --to <a@x.com,b@y.com>               send to exactly these addresses instead of a segment
 //                                        (unsub, bounced and the sent log still apply)
 //   --limit <n>                          send to the first n recipients (warm-up wave)
+//   --at <ISO time with zone>            let Resend send it at this time, e.g. 2026-12-28T01:48:00+10:00.
+//                                        Runs on their side, this computer can be off. Until then an
+//                                        unsubscribe cancels the mail: the Resend ID goes into
+//                                        tago:seq:<email>, which api/unsubscribe.js already reads.
+//   --cancel-scheduled                   call off everything planned with --at for this template
 //   --dry-run                            resolve the audience and print it, send nothing
 //
 // A template is an .mjs file with a default export:
@@ -83,6 +88,14 @@ const limit = flag('limit') ? Number(flag('limit')) : null
 const excludeFile = flag('exclude-file')
 const sampleSize = flag('sample') ? Number(flag('sample')) : null
 const seed = flag('seed', template.id)
+const sendAt = has('at') ? new Date(flag('at')) : null
+if (sendAt) {
+  const ahead = sendAt - Date.now()
+  if (!/(Z|[+-]\d\d:\d\d)$/.test(flag('at')) || !(ahead > 5 * 60e3 && ahead < 29 * 86400e3)) {
+    throw new Error('--at needs a time with zone, 5 minutes to 29 days ahead')
+  }
+}
+const scheduledKey = `tago:scheduled:${template.id}` // HASH email -> Resend ID
 
 // Small seeded PRNG (mulberry32 over an FNV-1a hash of the seed), so --sample is
 // reproducible without a dependency.
@@ -99,6 +112,7 @@ function seededRandom(text) {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const chunk = (arr, size) => Array.from({ length: Math.ceil(arr.length / size) }, (_, i) => arr.slice(i * size, i * size + size))
 
 async function upstash(commands) {
   const res = await fetch(`${UPSTASH_URL}/pipeline`, {
@@ -108,6 +122,55 @@ async function upstash(commands) {
   })
   if (!res.ok) throw new Error(`Upstash failed: ${res.status} ${await res.text()}`)
   return (await res.json()).map((r) => r.result)
+}
+
+const resendHeaders = {
+  Authorization: `Bearer ${RESEND_KEY}`,
+  'Content-Type': 'application/json',
+  'User-Agent': 'tagobeats-broadcast/1.0',
+}
+
+// Resend allows 10 requests per second. Returns the addresses that are off.
+async function cancelMails(entries) {
+  const off = []
+  for (const part of chunk(entries, 5)) {
+    await Promise.all(part.map(async ([email, id]) => {
+      const res = await fetch(`https://api.resend.com/emails/${id}/cancel`, { method: 'POST', headers: resendHeaders })
+      if (res.ok) off.push(email)
+      else console.error(`Cancel failed: ${res.status} ${id}`)
+    }))
+    await sleep(700)
+  }
+  return off
+}
+
+if (has('cancel-scheduled')) {
+  const [flat] = await upstash([['HGETALL', scheduledKey]])
+  const entries = chunk(flat || [], 2)
+  console.log(`Cancelling ${entries.length} scheduled mails, about ${Math.ceil(entries.length / 5)} seconds`)
+  const off = await cancelMails(entries)
+  for (const part of chunk(off, 500)) {
+    await upstash([['HDEL', scheduledKey, ...part], ['SREM', `tago:sent:${template.id}`, ...part]])
+  }
+  console.log(`Cancelled ${off.length} of ${entries.length}`)
+  process.exit(off.length === entries.length ? 0 : 1)
+}
+
+// Keeps the IDs where the unsubscribe endpoint looks for them. An address that
+// already has a planned follow-up mail there keeps it.
+async function rememberScheduled(pairs) {
+  const ttl = Math.ceil((sendAt - Date.now()) / 1000) + 3600
+  const old = await upstash(pairs.map(([email]) => ['GET', `tago:seq:${email}`]))
+  await upstash([
+    ['HSET', scheduledKey, ...pairs.flat()],
+    ['EXPIRE', scheduledKey, ttl + 86400],
+    ...pairs.map(([email, id], i) => {
+      const key = `tago:seq:${email}`
+      if (!old[i] || old[i] === 'pending') return ['SET', key, JSON.stringify({ ids: [id], at: new Date().toISOString() }), 'EX', ttl, 'NX']
+      const stored = JSON.parse(old[i])
+      return ['SET', key, JSON.stringify({ ...stored, ids: [...(stored.ids || []), id] }), 'KEEPTTL']
+    }),
+  ])
 }
 
 // 1. Resolve the audience.
@@ -186,11 +249,12 @@ const segmentSets = segmentNames.length
 const segmentsOf = (email) => segmentNames.filter((_, i) => segmentSets[i].has(email))
 
 // 2. Send in batches of 100, the maximum /emails/batch accepts.
-const chunk = (arr, size) => Array.from({ length: Math.ceil(arr.length / size) }, (_, i) => arr.slice(i * size, i * size + size))
 let sent = 0
 let failed = 0
 
-for (const [index, batch] of chunk(recipients, 100).entries()) {
+const queue = chunk(recipients, 100)
+for (let index = 0; queue.length; index++) {
+  const batch = queue.shift()
   const payload = batch.map((email) => {
     const unsubUrl = `https://tagobeats.com/api/unsubscribe?e=${encodeURIComponent(email)}`
     const { text, html } = template.render(email, unsubUrl, segmentsOf(email))
@@ -201,6 +265,7 @@ for (const [index, batch] of chunk(recipients, 100).entries()) {
       subject: template.subject,
       text,
       html,
+      ...(sendAt ? { scheduled_at: sendAt.toISOString() } : {}),
       headers: {
         'List-Unsubscribe': `<${unsubUrl}>, <mailto:plugins@robinbusse.dev?subject=unsubscribe>`,
         'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
@@ -210,13 +275,23 @@ for (const [index, batch] of chunk(recipients, 100).entries()) {
 
   const res = await fetch('https://api.resend.com/emails/batch', {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${RESEND_KEY}`,
-      'Content-Type': 'application/json',
-      'User-Agent': 'tagobeats-broadcast/1.0',
-    },
+    headers: resendHeaders,
     body: JSON.stringify(payload),
   })
+
+  // One malformed address makes Resend refuse the whole batch. Halve it until
+  // only that address is left, and skip it.
+  if (res.status === 422 && batch.length > 1) {
+    queue.unshift(...chunk(batch, Math.ceil(batch.length / 2)))
+    await sleep(300)
+    continue
+  }
+  if (res.status === 422) {
+    failed++
+    console.error(`Skipped, Resend refuses it: ${batch[0]} ${await res.text()}`)
+    await sleep(300)
+    continue
+  }
 
   if (!res.ok) {
     failed += batch.length
@@ -231,10 +306,23 @@ for (const [index, batch] of chunk(recipients, 100).entries()) {
   if (!testTo) {
     for (const part of chunk(batch, 500)) await upstash([['SADD', `tago:sent:${template.id}`, ...part]])
   }
+  if (sendAt) {
+    const { data } = await res.json()
+    if (data?.length !== batch.length) throw new Error(`Batch ${index + 1}: expected ${batch.length} IDs, got ${data?.length}`)
+    await rememberScheduled(batch.map((email, i) => [email, data[i].id]))
+  }
   sent += batch.length
-  console.log(`Batch ${index + 1}: ${sent}/${recipients.length} sent`)
+  console.log(`Batch ${index + 1}: ${sent}/${recipients.length} ${sendAt ? 'scheduled' : 'sent'}`)
   await sleep(700)
 }
 
-console.log(`\nDone. Sent ${sent}, failed ${failed}.`)
+// Someone may have unsubscribed while this was running.
+if (sendAt) {
+  const [unsub, flat] = await upstash([['SMEMBERS', 'tago:unsub'], ['HGETALL', scheduledKey]])
+  const gone = new Set(unsub)
+  const late = chunk(flat || [], 2).filter(([email]) => gone.has(email))
+  if (late.length) console.log(`Unsubscribed meanwhile, cancelled: ${(await cancelMails(late)).length} of ${late.length}`)
+}
+
+console.log(`\nDone. ${sendAt ? `Scheduled for ${sendAt.toISOString()}:` : 'Sent'} ${sent}, failed ${failed}.`)
 if (!testTo) console.log(`Sent log: tago:sent:${template.id}`)

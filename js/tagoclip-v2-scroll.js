@@ -330,8 +330,10 @@
   function setupABPlayers() {
     var SOURCES = {
       beat: {
-        dry: "uploads_opt/audio/tagoclip_beat_dry.mp3",
-        clipped: "uploads_opt/audio/tagoclip_beat_clipped.mp3"
+        dry: "uploads_opt/audio/tagoclip_bounce-it_dry.mp3",
+        drive3: "uploads_opt/audio/tagoclip_bounce-it_drive3.mp3",
+        drive5: "uploads_opt/audio/tagoclip_bounce-it_drive5.mp3",
+        drive8: "uploads_opt/audio/tagoclip_bounce-it_drive8.mp3"
       }
     };
 

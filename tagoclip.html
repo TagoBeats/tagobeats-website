@@ -1159,7 +1159,7 @@ body {
       <span class="tb-sec-meta">DRY VS TAGOCLIP · LOCKSTEP A/B</span>
     </div>
 
-    <p class="tb-lede" data-reveal style="--i: 1">Hit play, then flip between dry and clipped while it runs.</p>
+    <p class="tb-lede" data-reveal style="--i: 1">Hit play, then flip between dry and three drive settings while it runs. The peak level stays the same, it just gets louder.</p>
 
     <div class="tb-card tb-ab" data-ab-player data-ab-id="beat" data-reveal style="--i: 2">
       <button type="button" class="tb-play-btn" data-ab-play aria-label="Play demo">
@@ -1167,18 +1167,26 @@ body {
         <svg data-ab-icon-pause width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" style="display:none;"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z"/></svg>
       </button>
       <div class="tb-ab-track">
-        <div class="tb-ab-title">808 beat by TagoBeats</div>
+        <div class="tb-ab-title">Bounce It by TagoBeats</div>
         <div class="tb-progress"><div data-ab-bar></div></div>
-        <div class="tb-ab-meta">FL SOFT CLIP CURVE · INSTANT LOCKSTEP SWITCH</div>
+        <div class="tb-ab-meta">FL SOFT CLIP CURVE · SAME PEAK LEVEL</div>
       </div>
       <div class="tb-ab-chips" data-ab-chips>
         <button type="button" class="tb-ab-chip" data-variant="dry" data-active="1">
           <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 2 L22 2" class="tb-ab-ceil"/><path d="M2 14 L22 2"/></svg>
           DRY
         </button>
-        <button type="button" class="tb-ab-chip" data-variant="clipped" data-active="0">
+        <button type="button" class="tb-ab-chip" data-variant="drive3" data-active="0">
           <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 2 L22 2" class="tb-ab-ceil"/><path d="M2 14 L13 5 Q16 2 22 2"/></svg>
-          TAGOCLIP
+          DRIVE 3
+        </button>
+        <button type="button" class="tb-ab-chip" data-variant="drive5" data-active="0">
+          <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 2 L22 2" class="tb-ab-ceil"/><path d="M2 14 L13 5 Q16 2 22 2"/></svg>
+          DRIVE 5
+        </button>
+        <button type="button" class="tb-ab-chip" data-variant="drive8" data-active="0">
+          <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 2 L22 2" class="tb-ab-ceil"/><path d="M2 14 L13 5 Q16 2 22 2"/></svg>
+          DRIVE 8
         </button>
       </div>
     </div>
@@ -1583,7 +1591,7 @@ body {
 </footer>
 
 <script src="js/lenis.min.js" defer></script>
-<script src="js/tagoclip-v2-scroll.js" defer></script>
+<script src="js/tagoclip-v2-scroll.js?v=2" defer></script>
 <script src="js/tagoclip-pro-hero.js" defer></script>
 <script src="js/tago-feedback.js" data-product="tagoclip" defer></script>
 </body>

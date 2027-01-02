@@ -13,10 +13,10 @@ const TRIAL_SET = 'tago:contacts:tagoclip-pro-trial'
 const PRODUCTS = {
   tagopitch: {
     name: 'TagoPitch',
-    metaLine: 'V1.2.0 &middot; MACOS 11+ AU/VST3/AAX &middot; WINDOWS VST3 &middot; FREE',
+    metaLine: 'V1.2.1 &middot; MACOS 11+ AU/VST3/AAX &middot; WINDOWS VST3 &middot; FREE',
     image: 'https://tagobeats.com/uploads_opt/TagoPitch_800.jpg?v=3',
-    mac: 'https://github.com/TagoBeats/TagoPitch/releases/download/v1.2.0/TagoPitch-1.2.0.pkg',
-    win: 'https://github.com/TagoBeats/TagoPitch/releases/download/v1.2.0/TagoPitch-v1.2.0-Windows-VST3.zip',
+    mac: 'https://github.com/TagoBeats/TagoPitch/releases/download/v1.2.1/TagoPitch-1.2.1.pkg',
+    win: 'https://github.com/TagoBeats/TagoPitch/releases/download/v1.2.1/TagoPitch-v1.2.1-Windows-VST3.zip',
     macInstallText: 'run the .pkg and pick the formats you want',
     macInstallHtml: 'run the .pkg and pick the formats you want (AU + VST3 + AAX, notarized).',
   },
